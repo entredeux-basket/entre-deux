@@ -1,0 +1,108 @@
+"""The matches of a club, and what changed since the last time we looked."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass, replace
+from datetime import date, datetime
+from pathlib import Path
+
+# What the website prints instead of a score.
+STATUSES = {"ARR": "arrêté", "REM": "remis", "NJ": "non joué"}
+
+
+@dataclass(frozen=True)
+class Match:
+    number: str
+    series: str
+    home: str
+    away: str
+    round: str = ""
+    date: str = ""  # 2027-01-08, empty as long as nothing is planned
+    time: str = ""  # 19:00
+    venue: str = ""
+    score: str = ""  # 57-56
+    status: str = ""  # forfait, remis, arrêté or non joué
+    moved_from: str = ""  # the previous date and time
+    revision: int = 0
+    changed: str = ""
+
+    @classmethod
+    def from_row(cls, row: dict) -> Match:
+        day = row["date"] and datetime.strptime(row["date"], "%d/%m/%Y").date().isoformat()
+        score = re.match(r"(\d+) - (\d+)", row["score"])
+        # 0-0 is how a friendly shows up when nobody entered the result.
+        points = "-".join(score.groups()) if score and any(map(int, score.groups())) else ""
+        if row["forfeit"]:
+            status = "forfait"
+        elif row["postponed"]:
+            status = "remis"
+        else:
+            status = STATUSES.get(row["score"], "")
+        return cls(
+            number=row["number"],
+            series=row["series"],
+            home=row["home"],
+            away=row["away"],
+            round=row["round"],
+            date=day,
+            time="" if row["time"] == "00:00" else row["time"],
+            venue=row["venue"],
+            score=points,
+            status=status,
+        )
+
+    @property
+    def key(self) -> str:
+        """Match numbers start over every season, and a season runs from July to June."""
+        if not self.date:
+            return self.number
+        day = date.fromisoformat(self.date)
+        return f"{self.number}-{day.year if day.month >= 7 else day.year - 1}"
+
+
+class SuspiciousRead(Exception):
+    """The page loaded, but what it shows is hard to believe."""
+
+
+def merge(known: list[Match], read: list[Match], now: datetime) -> list[Match]:
+    """Take over a fresh reading, keeping track of the matches that changed."""
+    today = now.date().isoformat()
+    before = sum(match.date >= today for match in known)
+    after = sum(match.date >= today for match in read)
+    if before >= 10 and after < before / 2:
+        raise SuspiciousRead(f"{after} matchs à venir, contre {before} à la lecture précédente")
+    if not read:
+        return known
+
+    previous = {match.key: match for match in known}
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    merged = [_follow(previous.get(match.key), match, stamp) for match in read]
+    return sorted(merged, key=lambda match: (match.date or "9999", match.time, match.number))
+
+
+def _follow(old: Match | None, new: Match, stamp: str) -> Match:
+    if old is None:
+        return replace(new, changed=stamp)
+    same = replace(new, moved_from=old.moved_from, revision=old.revision, changed=old.changed)
+    if same == old:
+        return old
+    if old.date != new.date or (old.time and old.time != new.time):
+        same = replace(same, moved_from=f"{old.date} {old.time}".strip())
+    return replace(same, revision=old.revision + 1, changed=stamp)
+
+
+def load(path: Path) -> list[Match]:
+    if not path.exists():
+        return []
+    return [Match(**row) for row in json.loads(path.read_text(encoding="utf-8"))]
+
+
+def save(path: Path, matches: list[Match]) -> None:
+    """One match per line, so that the history of the file reads like a list of changes."""
+    lines = []
+    for match in matches:
+        filled = {name: value for name, value in asdict(match).items() if value}
+        lines.append(json.dumps(filled, ensure_ascii=False))
+    path.write_text("[\n" + ",\n".join(lines) + "\n]\n", encoding="utf-8")

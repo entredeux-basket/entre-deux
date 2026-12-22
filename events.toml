@@ -1,0 +1,10 @@
+# Dates that are announced without any match, such as 3x3 days. They go into the calendars of
+# all the teams of the province that can take part.
+
+[[event]]
+date = 2027-05-15
+name = "Coupe 3x3 de Namur"
+note = "Sur inscription du club avant le 15 mars. Les horaires viennent plus tard."
+source = "https://www.cpnamur.be/programme-des-coupes-3x3/"
+province = "namur"
+youngest = 12

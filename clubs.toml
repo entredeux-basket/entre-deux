@@ -1,0 +1,9 @@
+# The clubs we follow. Add one from the website, or by hand: the id is the club_id that shows
+# in the address on awbb.be/competitions-awbb once the club is selected.
+#
+# The name decides the address of the calendars, so changing it breaks existing subscriptions.
+
+[[club]]
+id = 1477
+name = "BC Fernelmont"
+province = "namur"

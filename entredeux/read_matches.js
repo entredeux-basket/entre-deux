@@ -1,0 +1,37 @@
+// Runs inside the AWBB calendar page. The list by series is the one we want: each block starts
+// with the full name of the series, where the list by date only has a code.
+() => {
+  const text = (node) => (node ? node.textContent.replace(/\s+/g, " ").trim() : "");
+
+  const team = (row, side) => {
+    const cell = row.querySelector(`.${side}-team-name`).cloneNode(true);
+    const forfeit = cell.querySelector(".status-forfeit");
+    if (forfeit) forfeit.remove();
+    return { name: text(cell), forfeit: Boolean(forfeit) };
+  };
+
+  const match = (row, series) => {
+    const cell = (name) => text(row.querySelector(`td.game-${name}`));
+    const [home, away] = [team(row, "home"), team(row, "away")];
+    return {
+      series,
+      number: cell("reference"),
+      round: cell("round"),
+      date: cell("date"),
+      time: cell("time"),
+      venue: cell("venue"),
+      home: home.name,
+      away: away.name,
+      score: cell("score"),
+      forfeit: home.forfeit || away.forfeit,
+      postponed: Boolean(row.querySelector("td.game-date.postponed")),
+    };
+  };
+
+  return [...document.querySelectorAll(".bps-full-calendar")]
+    .filter((block) => !block.querySelector(".game-serie-short-name"))
+    .flatMap((block) => {
+      const series = text(block.querySelector("h4"));
+      return [...block.querySelectorAll("tr.bps-game-row")].map((row) => match(row, series));
+    });
+};
