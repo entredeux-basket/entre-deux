@@ -1,6 +1,7 @@
-// Runs inside the AWBB calendar page. The list by series is the one we want: each block starts
-// with the full name of the series, where the list by date only has a code.
-() => {
+// Runs inside the AWBB calendar page, on one of its two lists: "series" or "dates". The list by
+// series is made of blocks that start with the full name of a series, where the list by date only
+// has a column with a code.
+(list) => {
   const text = (node) => (node ? node.textContent.replace(/\s+/g, " ").trim() : "");
 
   const team = (row, side) => {
@@ -29,7 +30,7 @@
   };
 
   return [...document.querySelectorAll(".bps-full-calendar")]
-    .filter((block) => !block.querySelector(".game-serie-short-name"))
+    .filter((block) => (list === "dates") === Boolean(block.querySelector(".game-serie-short-name")))
     .flatMap((block) => {
       const series = text(block.querySelector("h4"));
       return [...block.querySelectorAll("tr.bps-game-row")].map((row) => match(row, series));

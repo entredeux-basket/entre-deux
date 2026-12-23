@@ -45,8 +45,22 @@ PROVINCES = {
     ),
 }
 
+# Where each organiser lists its cups. The first two letters of a match number tell them apart.
+# The Belgian cup is missing: its page works in another way.
+CUPS = {
+    "AW": "https://www.awbb.be/coupe-awbb/",
+    "BW": "https://www.basket-brabant.be/coupes-2024-2025/",
+    "HA": "https://baskethainaut.be/competitions/coupes-provinciales/calendrier-des-coupes/",
+    "LG": "https://www.awbb.be/calendriers-et-resultats-liege/",
+    "LU": "https://www.basketlux.be/coupes-provinciales-2024-2025/",
+    "NA": "https://www.cpnamur.be/competitions/coupes-provinciales/calendrier-resultats/",
+}
+
 # Seconds between two pages. All of these websites ask for it in their robots.txt.
 PAUSE = 10
+
+# Milliseconds to wait for a page to fill itself in.
+PATIENCE = 45_000
 
 READ_MATCHES = Path(__file__).with_name("read_matches.js").read_text(encoding="utf-8")
 
@@ -63,6 +77,10 @@ def calendar_url(club_id: int) -> str:
     return f"{CALENDAR}?club_id={club_id}&serie_tab=ranking"
 
 
+def series_url(series_id: int) -> str:
+    return f"{CALENDAR}?serie_id={series_id}"
+
+
 class Website:
     def __init__(self, page: Page) -> None:
         self._page = page
@@ -71,21 +89,17 @@ class Website:
     def list_clubs(self, url: str) -> list[str]:
         """Names in the "Par club" menu of a provincial calendar."""
         self._open(url)
-        options = self._club_options()
+        options = self._options("Par club")
         options.first.wait_for(state="attached")
         return [name.strip() for name in options.all_text_contents()]
 
     def find_club(self, name: str) -> int:
-        """Pick a club in the menu and return its number, which then shows in the address."""
         self._open(CALENDAR)
-        option = self._club_options().filter(has_text=re.compile(rf"^\s*{re.escape(name)}\s*$"))
-        option.first.wait_for(state="attached")
-        menu = self._page.get_by_placeholder("Par club")
-        menu.focus()
-        menu.fill(name)
-        option.first.click()
-        self._page.wait_for_url(re.compile(r"[?&]club_id=\d+"), wait_until="commit")
-        return int(parse_qs(urlsplit(self._page.url).query)["club_id"][0])
+        return self._pick("Par club", name, "club_id")
+
+    def find_series(self, url: str, name: str) -> int:
+        self._open(url)
+        return self._pick("Par série", name, "serie_id")
 
     def read_matches(self, club_id: int) -> list[Match]:
         """Every match of a club this season, all teams and competitions together."""
@@ -99,18 +113,34 @@ class Website:
             if tables and not rows:
                 return []
             raise
-        return [Match.from_row(row) for row in self._page.evaluate(READ_MATCHES)]
+        return [Match.from_row(row) for row in self._page.evaluate(READ_MATCHES, "series")]
+
+    def read_series(self, series_id: int, name: str) -> list[Match]:
+        """Every match of a series. On its own, a series only shows up in the list by date."""
+        self._open(series_url(series_id))
+        self._page.locator("tr.bps-game-row").first.wait_for(state="attached")
+        rows = self._page.evaluate(READ_MATCHES, "dates")
+        return [Match.from_row({**row, "series": name}) for row in rows]
 
     def _open(self, url: str) -> None:
         time.sleep(max(0.0, self._next_visit - time.monotonic()))
         self._page.goto(url, wait_until="domcontentloaded")
         self._next_visit = time.monotonic() + PAUSE
 
-    def _club_options(self) -> Locator:
-        menu = self._page.locator(".multiselect").filter(
-            has=self._page.get_by_placeholder("Par club")
-        )
-        return menu.locator("li.multiselect__element")
+    def _options(self, menu: str) -> Locator:
+        box = self._page.locator(".multiselect").filter(has=self._page.get_by_placeholder(menu))
+        return box.locator("li.multiselect__element")
+
+    def _pick(self, menu: str, name: str, parameter: str) -> int:
+        """Pick a name in a menu and return its number, which then shows in the address."""
+        option = self._options(menu).filter(has_text=re.compile(rf"^\s*{re.escape(name)}\s*$"))
+        option.first.wait_for(state="attached")
+        field = self._page.get_by_placeholder(menu)
+        field.focus()
+        field.fill(name)
+        option.first.click()
+        self._page.wait_for_url(re.compile(rf"[?&]{parameter}=\d+"), wait_until="commit")
+        return int(parse_qs(urlsplit(self._page.url).query)[parameter][0])
 
 
 @contextmanager
@@ -120,7 +150,7 @@ def visit(contact: str) -> Iterator[Website]:
         browser = playwright.chromium.launch(channel="chrome")
         chrome = browser.new_page().evaluate("navigator.userAgent")
         page = browser.new_page(user_agent=f"{chrome} entre-deux (+{contact})", locale="fr-BE")
-        page.set_default_timeout(45_000)
+        page.set_default_timeout(PATIENCE)
         page.route("**/*", _skip_media)
         yield Website(page)
         browser.close()

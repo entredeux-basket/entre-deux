@@ -12,6 +12,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import date
 
 from .matches import Match
 
@@ -75,14 +76,22 @@ class Team:
 
     @property
     def label(self) -> str:
+        return f"{self.group} {self.variant}".strip()
+
+    @property
+    def group(self) -> str:
         if self.age == SENIORS:
-            words = ["Dames" if self.women else "Messieurs"]
-        else:
-            words = [f"U{self.age}"]
-            if self.women:
-                words.append("filles")
-            elif 12 < self.age < 21:
-                words.append("garçons")
+            return "Dames" if self.women else "Messieurs"
+        return f"U{self.age}"
+
+    @property
+    def variant(self) -> str:
+        """What sets a team apart within its group."""
+        words = []
+        if self.age != SENIORS and self.women:
+            words.append("filles")
+        elif 12 < self.age < 21:
+            words.append("garçons")
         if self.letter:
             words.append(self.letter)
         if self.regional:
@@ -102,6 +111,17 @@ class Fixture:
     kind: str
     at_home: bool
     certain: bool = True
+
+
+def is_provisional(match: Match) -> bool:
+    """A cup match waits for its date on the Monday before its weekend, at midnight or 18:00."""
+    return (
+        bool(match.date)
+        and date.fromisoformat(match.date).weekday() == 0
+        and match.time in ("", "18:00")
+        and not (match.score or match.status)
+        and Series.parse(match.series).kind == "coupe"
+    )
 
 
 def by_team(matches: list[Match], club: str) -> dict[Team, list[Fixture]]:

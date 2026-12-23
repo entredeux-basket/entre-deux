@@ -1,7 +1,7 @@
 # entre-deux
 
 Les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
-jour : championnat, coupe, amicaux et scores.
+jour : championnat, coupe, amicaux et scores. Et pour chaque coupe, le tableau complet.
 
 L'AWBB publie les calendriers sur son site, mais ne propose pas de s'y abonner. Il faut donc
 retourner voir la page à chaque tirage de coupe et à chaque match déplacé. Ici, on choisit sa
@@ -20,7 +20,9 @@ Il n'y a pas de serveur, GitHub fait tout le travail.
    les U16 : c'est le nom de la série qui tranche.
 4. Il compare avec la lecture précédente, gardée dans `data/`. Un match déplacé conserve son
    identifiant, donc l'agenda corrige l'événement au lieu d'en ajouter un deuxième.
-5. Il écrit un fichier `.ics` par équipe et la page web. GitHub Pages met le tout en ligne.
+5. Il lit en entier les coupes que jouent ces clubs et reconstitue le tableau, que l'AWBB ne publie
+   que sous forme de liste. Une équipe qui réapparaît a gagné son match précédent.
+6. Il écrit un fichier `.ics` par équipe et les pages web. GitHub Pages met le tout en ligne.
 
 Si la page de l'AWBB est en panne ou change de forme, les agendas gardent les derniers matchs
 connus et GitHub envoie un e-mail au propriétaire du dépôt.
@@ -32,14 +34,36 @@ connus et GitHub envoie un e-mail au propriétaire du dépôt.
 3. Dans l'onglet **Actions**, autoriser les workflows, ouvrir **Agendas** et cliquer sur
    **Run workflow**.
 
-Le site apparaît quelques minutes plus tard sur `https://<compte>.github.io/entre-deux/`.
+Le site apparaît sur `https://<compte>.github.io/entre-deux/`. La première lecture prend une
+dizaine de minutes, le temps de retrouver chaque coupe. Les suivantes durent une à deux minutes.
+
+## Changer les couleurs
+
+Tout se passe dans `theme.toml`. On y colle l'adresse d'une palette de [coolors.co](https://coolors.co),
+puis on dit quelle couleur va où, par son numéro dans la palette :
+
+```toml
+palette = "https://coolors.co/8da7be-554640-cde6f5-87919e-707078"
+
+[colours]
+wall = 1    # le mur
+shade = 4   # ses coins à l'ombre
+light = 3   # la lumière de la fenêtre
+text = 2    # le texte
+ball = 2    # le ballon et le parcours de l'équipe
+```
+
+Pour essayer avant de choisir, il y a **Essayer d'autres couleurs** en bas du site. Rien ne change
+pour les autres visiteurs, et un bouton copie les lignes à mettre dans `theme.toml`.
+
+La palette donne les teintes, et `style.css` règle la clarté de chacune. Le texte reste donc lisible
+avec n'importe quelles couleurs, y compris en mode sombre.
 
 ## Suivre un autre club
 
-Le plus simple est de le choisir sur le site et de cliquer sur **Ajouter ce club**. Une issue déjà
-remplie s'ouvre, il suffit de l'envoyer. L'ajout est automatique pour le propriétaire du dépôt et
-ses collaborateurs. Les demandes des autres restent ouvertes, et le propriétaire peut les accepter
-avec **Actions > Agendas > Run workflow**, en indiquant le nom du club.
+Le plus simple est de le choisir sur le site et de cliquer sur **Demander ce club**. Une issue déjà
+remplie s'ouvre, il suffit de l'envoyer. L'ajout est automatique pour ceux qui peuvent écrire dans
+le dépôt. Les demandes des autres restent ouvertes, et le propriétaire peut les accepter avec **Actions > Agendas > Run workflow**, en indiquant le nom du club.
 
 Pour ne plus suivre un club, il faut retirer ses lignes de `clubs.toml`.
 
@@ -69,6 +93,10 @@ pytest
 - **Les amicaux sont parfois ambigus.** La fédération ne dit pas si « Amicaux Seniors » concerne les
   dames ou les messieurs. Quand deux équipes portent la même lettre, le match apparaît chez les deux
   avec la mention « à vérifier ».
+- **Une date de coupe peut être provisoire.** Tant qu'un match n'est pas fixé, l'AWBB le place au
+  lundi qui précède, à minuit ou à 18 h. Le site et l'agenda indiquent alors la semaine entière.
+- **Certaines coupes n'ont pas de tableau.** La Coupe de Belgique est publiée autrement, et les
+  poules de la Coupe AWBB sont de petits championnats. Leurs matchs sont bien dans l'agenda.
 - **Le 3x3 n'a pas de calendrier par équipe.** Les dates annoncées sont notées à la main dans
   `events.toml`.
 - **GitHub endort les dépôts inactifs.** Après 60 jours sans changement, par exemple en été, il
@@ -78,7 +106,8 @@ pytest
 
 Le programme ne lit que ce que tout visiteur peut voir. Il laisse dix secondes entre deux pages,
 comme le demande leur `robots.txt`, ne charge pas les images et indique l'adresse de ce dépôt dans
-ses visites. Il n'ouvre que les clubs que quelqu'un a choisis. Si l'AWBB préfère que ça s'arrête, une
+ses visites. Il n'ouvre que les clubs que quelqu'un a choisis, et ne relit une coupe que lorsqu'un
+de ses matchs a dû se jouer, ou une fois par semaine. Si l'AWBB préfère que ça s'arrête, une
 issue suffit.
 
 ## Dans le code
@@ -88,7 +117,9 @@ issue suffit.
 | `entredeux/awbb.py`, `read_matches.js` | Ouvrir les pages et lire les tableaux |
 | `entredeux/matches.py` | Comparer avec la lecture précédente |
 | `entredeux/teams.py` | Attribuer chaque match à la bonne équipe |
+| `entredeux/cups.py` | Reconstituer le tableau des coupes |
 | `entredeux/ics.py` | Écrire les agendas |
+| `entredeux/theme.py` | Lire la palette |
 | `entredeux/website.py`, `web/` | Construire le site |
 
 Code sous [licence MIT](LICENSE). La police Encode Sans est sous

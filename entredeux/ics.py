@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from .teams import Fixture, slug
+from .teams import Fixture, is_provisional, slug
 
 BRUSSELS = ZoneInfo("Europe/Brussels")
 MATCH_LENGTH = timedelta(minutes=105)
@@ -48,6 +48,11 @@ def match_event(fixture: Fixture, source: str) -> list[str]:
         details[0] += f", tour {match.round}"
     if match.moved_from:
         details.append(f"Déplacé, prévu d'abord {spell_out(match.moved_from)}")
+    if waiting := is_provisional(match):
+        details.append(
+            "Pas encore fixé. En attendant, l'AWBB indique "
+            f"{spell_out(f'{match.date} {match.time}'.strip())}."
+        )
     if not fixture.certain:
         details.append("L'AWBB ne précise pas quelle équipe du club joue ce match.")
     description = "\n".join([*details, source])
@@ -59,7 +64,7 @@ def match_event(fixture: Fixture, source: str) -> list[str]:
         f"SEQUENCE:{match.revision}",
         f"DTSTAMP:{_compact(match.changed)}",
         f"LAST-MODIFIED:{_compact(match.changed)}",
-        *_when(match.date, match.time),
+        *(_week(match.date) if waiting else _when(match.date, match.time)),
         f"SUMMARY:{_escape(title(fixture))}",
         f"LOCATION:{_escape(full_venue(match.venue))}",
         f"DESCRIPTION:{_escape(description)}",
@@ -92,6 +97,8 @@ def title(fixture: Fixture) -> str:
     text = f"{match.home} {match.score.replace('-', '–') or '–'} {match.away}"
     if match.status:
         text += f" ({match.status})"
+    elif is_provisional(match):
+        text += " (date à fixer)"
     return f"{kind} : {text}" if kind else text
 
 
@@ -112,13 +119,21 @@ def spell_out(moment: str) -> str:
     return f"{text} à {time}" if time else text
 
 
+def _week(monday: str) -> list[str]:
+    return [*_days(monday, 7), "TRANSP:TRANSPARENT"]
+
+
+def _days(day: str, count: int) -> list[str]:
+    first = date.fromisoformat(day)
+    return [
+        f"DTSTART;VALUE=DATE:{first:%Y%m%d}",
+        f"DTEND;VALUE=DATE:{first + timedelta(days=count):%Y%m%d}",
+    ]
+
+
 def _when(day: str, time: str) -> list[str]:
     if not time:
-        first = date.fromisoformat(day)
-        return [
-            f"DTSTART;VALUE=DATE:{first:%Y%m%d}",
-            f"DTEND;VALUE=DATE:{first + timedelta(days=1):%Y%m%d}",
-        ]
+        return _days(day, 1)
     start = datetime.fromisoformat(f"{day} {time}").replace(tzinfo=BRUSSELS).astimezone(UTC)
     return [f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{start + MATCH_LENGTH:%Y%m%dT%H%M%SZ}"]
 

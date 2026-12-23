@@ -47,6 +47,17 @@ def test_a_moved_match_says_so():
     assert "prévu d'abord le vendredi 15 janvier à 21:00" in "".join(event)
 
 
+def test_a_cup_match_without_a_real_date_takes_the_week():
+    waiting = fixture("coupe", series="Coupe Dames", date="2027-02-08", time="18:00")
+    event = match_event(waiting, "")
+    assert "DTSTART;VALUE=DATE:20270208" in event
+    assert "DTEND;VALUE=DATE:20270215" in event
+    assert title(waiting).endswith(" (date à fixer)")
+
+    planned = match_event(fixture("coupe", series="Coupe Dames", date="2027-02-12"), "")
+    assert "DTSTART;VALUE=DATE:20270212" not in planned
+
+
 def test_file_format():
     event = match_event(fixture(venue="Hall; de, Fernelmont"), "https://example.org/" + "é" * 80)
     text = calendar("BC Fernelmont Dames A", [event])

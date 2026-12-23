@@ -8,10 +8,12 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from .awbb import PROVINCES, calendar_url
+from . import cups, theme
+from .awbb import PROVINCES, calendar_url, series_url
+from .cups import Cup
 from .ics import calendar, day_event, full_venue, match_event
 from .matches import Match
-from .teams import Fixture, Team, by_team, slug
+from .teams import Fixture, Team, by_team, is_provisional, slug
 
 PAGE = Path(__file__).resolve().parent.parent / "web"
 
@@ -33,14 +35,25 @@ def build(
     target: Path,
     clubs: list[Club],
     directory: dict[str, list[str]],
+    followed_cups: list[Cup],
     events: list[dict],
+    colours: dict,
     repository: str,
     now: datetime,
 ) -> None:
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(PAGE, target)
+    (target / "theme.css").write_text(theme.stylesheet(colours), encoding="utf-8")
+    _write_json(target / "theme.json", colours)
+
+    rounds: dict[str, str] = {}
+    (target / "coupes").mkdir()
+    for cup in followed_cups:
+        rounds |= cups.round_names(cup)
+        content = {**cups.describe(cup), "source": series_url(cup.id)}
+        _write_json(target / "coupes" / f"{cup.code.lower()}.json", content)
     for club in clubs:
-        _write_club(target / club.folder, club, events)
+        _write_club(target / club.folder, club, events, rounds)
 
     index = {
         "updated": now.isoformat(timespec="seconds"),
@@ -53,7 +66,7 @@ def build(
     _write_json(target / "index.json", index)
 
 
-def _write_club(folder: Path, club: Club, events: list[dict]) -> None:
+def _write_club(folder: Path, club: Club, events: list[dict], rounds: dict[str, str]) -> None:
     folder.mkdir()
     source = calendar_url(club.id)
     teams = []
@@ -71,8 +84,10 @@ def _write_club(folder: Path, club: Club, events: list[dict]) -> None:
             {
                 "slug": name,
                 "name": team.label,
+                "group": team.group,
+                "variant": team.variant,
                 "series": _latest_series(fixtures),
-                "matches": [_describe(fixture) for fixture in fixtures],
+                "matches": [_describe(fixture, rounds) for fixture in fixtures],
                 "days": [{**day, "date": day["date"].isoformat()} for day in days],
             }
         )
@@ -92,18 +107,22 @@ def _latest_series(fixtures: list[Fixture]) -> str:
     return championship[-1].match.series if championship else ""
 
 
-def _describe(fixture: Fixture) -> dict:
+def _describe(fixture: Fixture, rounds: dict[str, str]) -> dict:
     match = fixture.match
+    round_name = rounds.get(match.number, "")
+    waiting = is_provisional(match)
     return {
         "date": match.date,
-        "time": match.time,
+        "time": "" if waiting else match.time,
+        "week": waiting,
         "home": match.home,
         "away": match.away,
         "atHome": fixture.at_home,
         "venue": full_venue(match.venue),
         "series": match.series,
         "kind": fixture.kind,
-        "round": match.round,
+        "round": round_name or (match.round and f"tour {match.round}"),
+        "cup": cups.code(match).lower() if round_name else "",
         "score": match.score,
         "status": match.status,
         "movedFrom": match.moved_from,

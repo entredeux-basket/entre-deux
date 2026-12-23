@@ -54,12 +54,17 @@ class Match:
         )
 
     @property
-    def key(self) -> str:
-        """Match numbers start over every season, and a season runs from July to June."""
+    def season(self) -> int | None:
+        """The year it starts in. A season runs from July to June."""
         if not self.date:
-            return self.number
+            return None
         day = date.fromisoformat(self.date)
-        return f"{self.number}-{day.year if day.month >= 7 else day.year - 1}"
+        return day.year if day.month >= 7 else day.year - 1
+
+    @property
+    def key(self) -> str:
+        """Match numbers start over every season."""
+        return f"{self.number}-{self.season}" if self.date else self.number
 
 
 class SuspiciousRead(Exception):
@@ -96,13 +101,21 @@ def _follow(old: Match | None, new: Match, stamp: str) -> Match:
 def load(path: Path) -> list[Match]:
     if not path.exists():
         return []
-    return [Match(**row) for row in json.loads(path.read_text(encoding="utf-8"))]
+    return from_rows(json.loads(path.read_text(encoding="utf-8")))
 
 
 def save(path: Path, matches: list[Match]) -> None:
+    path.write_text(to_lines(matches) + "\n", encoding="utf-8")
+
+
+def from_rows(rows: list[dict]) -> list[Match]:
+    return [Match(**row) for row in rows]
+
+
+def to_lines(matches: list[Match]) -> str:
     """One match per line, so that the history of the file reads like a list of changes."""
     lines = []
     for match in matches:
         filled = {name: value for name, value in asdict(match).items() if value}
         lines.append(json.dumps(filled, ensure_ascii=False))
-    path.write_text("[\n" + ",\n".join(lines) + "\n]\n", encoding="utf-8")
+    return "[\n" + ",\n".join(lines) + "\n]"

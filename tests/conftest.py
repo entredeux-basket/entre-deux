@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from entredeux import awbb
+from entredeux.cups import Cup
 from entredeux.matches import Match, merge
 
 HERE = Path(__file__).parent
@@ -25,6 +26,15 @@ def matches(rows) -> list[Match]:
     return merge([], [Match.from_row(row) for row in rows], NOW)
 
 
+@pytest.fixture
+def cup() -> Cup:
+    """The whole women's cup of Namur on the same day, with the quarter-finals still to play."""
+    rows = json.loads((HERE / "coupe-dames.json").read_text(encoding="utf-8"))
+    name = "Coupe Dames Namur"
+    matches = [Match.from_row({**row, "series": name, "postponed": False}) for row in rows]
+    return Cup(6450, "NA202", name, "2026-12-22", matches)
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -36,7 +46,10 @@ def local_page():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=HERE))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with pytest.MonkeyPatch.context() as patch:
-        patch.setattr(awbb, "CALENDAR", f"http://127.0.0.1:{server.server_port}/page.html")
+        page = f"http://127.0.0.1:{server.server_port}/page.html"
+        patch.setattr(awbb, "CALENDAR", page)
+        patch.setitem(awbb.CUPS, "NA", page)
         patch.setattr(awbb, "PAUSE", 0)
+        patch.setattr(awbb, "PATIENCE", 1500)
         yield
     server.shutdown()

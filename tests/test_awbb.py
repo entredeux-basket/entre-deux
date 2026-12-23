@@ -33,6 +33,10 @@ def test_reads_every_match(website, rows):
     assert (forfeit.away, forfeit.status) == ("BC Givet-Doische B", "forfait")
 
 
+def test_reads_a_whole_cup(website, cup):
+    assert website.find_series(awbb.CUPS["NA"], "Coupe Dames Namur") == 6450
+    assert website.read_series(6450, "Coupe Dames Namur") == cup.matches
+
+
 def test_club_without_matches(website):
-    website._page.set_default_timeout(800)
     assert website.read_matches(1400) == []

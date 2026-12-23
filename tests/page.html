@@ -3,36 +3,46 @@
 <title>Stand-in for the AWBB calendar page</title>
 <!-- Same markup as the real page, and the same habit of filling itself in bit by bit. -->
 
-<div class="multiselect"><input placeholder="Par série"><ul></ul></div>
-<div class="multiselect" id="clubs">
-  <input placeholder="Par club" style="width: 0; padding: 0; border: 0">
-  <ul style="display: none"></ul>
-</div>
+<style>
+  .multiselect input { width: 0; padding: 0; border: 0; }
+  .multiselect ul { display: none; }
+  .multiselect:focus-within input { width: 200px; }
+  .multiselect:focus-within ul { display: block; }
+</style>
+<div class="multiselect" id="series"><input placeholder="Par série"><ul></ul></div>
+<div class="multiselect" id="clubs"><input placeholder="Par club"><ul></ul></div>
 <div id="lists"></div>
 
 <script type="module">
   const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
   const parameters = new URL(location).searchParams;
 
-  // The menu of clubs
-  const names = ["BC Boninne", "BC Centre Gaume", "BC Centre Gaume Tintigny", "BC Fernelmont"];
-  const ids = { "BC Centre Gaume": 1400, "BC Fernelmont": 1477 };
-  const [input, menu] = document.querySelectorAll("#clubs input, #clubs ul");
-  await pause(150);
-  for (const name of names) {
-    const item = document.createElement("li");
-    item.className = "multiselect__element";
-    item.innerHTML = `<span class="multiselect__option"><span>${name}</span></span> <!---->`;
-    item.addEventListener("click", () => {
-      parameters.set("club_id", ids[name] ?? 1);
-      history.pushState(null, "", `?${parameters}`);
+  // The menus
+  const fill = (id, parameter, options) => {
+    const [input, menu] = document.querySelectorAll(`#${id} input, #${id} ul`);
+    for (const [name, value] of Object.entries(options)) {
+      const item = document.createElement("li");
+      item.className = "multiselect__element";
+      item.innerHTML = `<span class="multiselect__option"><span>${name}</span></span> <!---->`;
+      item.addEventListener("mousedown", (event) => event.preventDefault());
+      item.addEventListener("click", () => {
+        parameters.set(parameter, value);
+        history.pushState(null, "", `?${parameters}`);
+      });
+      menu.append(item);
+    }
+    input.addEventListener("input", () => {
+      for (const item of menu.children) item.hidden = !item.textContent.includes(input.value);
     });
-    menu.append(item);
-  }
-  input.addEventListener("focus", () => { menu.style.display = "block"; input.style.width = "200px"; });
-  input.addEventListener("input", () => {
-    for (const item of menu.children) item.hidden = !item.textContent.includes(input.value);
+  };
+  await pause(150);
+  fill("clubs", "club_id", {
+    "BC Boninne": 1,
+    "BC Centre Gaume": 1400,
+    "BC Centre Gaume Tintigny": 1,
+    "BC Fernelmont": 1477,
   });
+  fill("series", "serie_id", { "Coupe Dames Namur": 6450, "Coupe de Namur Messieurs": 6449 });
 
   // The two lists of matches
   const row = (match, code) => {
@@ -51,6 +61,11 @@
     <table><thead><tr>${code ? '<th class="game-serie-short-name">Serie</th>' : ""}
       <th class="game-reference">Num.</th></tr></thead>
     <tbody>${matches.map((match) => row(match, code)).join("")}</tbody></table></div>`;
+
+  if (parameters.get("serie_id") === "6450") {
+    const matches = await (await fetch("coupe-dames.json")).json();
+    document.getElementById("lists").innerHTML = block("Calendrier complet", matches, "CNAMD");
+  }
 
   if (parameters.get("club_id")) {
     const all = await (await fetch("fernelmont.json")).json();

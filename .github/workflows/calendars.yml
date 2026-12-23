@@ -24,21 +24,47 @@ permissions:
   id-token: write
 
 jobs:
-  update:
-    # Anyone can ask for a club with an issue. It is only automatic for those who run this repository.
-    if: >-
-      github.event_name != 'issues' || (
-        startsWith(github.event.issue.title, 'Ajouter ') &&
-        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
-      )
+  # Anyone can ask for a club with an issue. It is only automatic for those who can write to this
+  # repository. We look at all the open requests, because GitHub drops runs that wait for too long.
+  requests:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Ajouter ')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      clubs: ${{ steps.list.outputs.clubs }}
+    steps:
+      - name: List the requested clubs
+        id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          API: repos/${{ github.repository }}
+        run: |
+          {
+            echo "clubs<<END_OF_LIST"
+            gh api --paginate "$API/issues?state=open" --jq '
+              .[] | select(.pull_request == null and (.title | startswith("Ajouter ")))
+                  | [.number, .user.login, .title[8:]] | @tsv' |
+            while IFS=$'\t' read -r issue author club; do
+              role=$(gh api "$API/collaborators/$author/permission" --jq .permission < /dev/null || true)
+              if [ "$role" = admin ] || [ "$role" = write ]; then printf '%s\t%s\n' "$issue" "$club"; fi
+            done
+            echo "END_OF_LIST"
+          } >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: requests
+    if: github.event_name != 'issues' || needs.requests.outputs.clubs != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The branch as it is now. By default we would get it as it was before waiting in line,
+          # without the clubs that the previous run has added.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -49,13 +75,15 @@ jobs:
         id: read
         continue-on-error: true
         env:
-          CLUB: ${{ inputs.club || github.event.issue.title }}
+          CLUB: ${{ inputs.club }}
+          REQUESTS: ${{ needs.requests.outputs.clubs }}
         run: |
-          if [ -n "$CLUB" ]; then
-            python -m entredeux --add "${CLUB#Ajouter }"
-          else
-            python -m entredeux
-          fi
+          clubs=()
+          if [ -n "$CLUB" ]; then clubs+=("--add=$CLUB"); fi
+          while IFS=$'\t' read -r _ club; do
+            if [ -n "$club" ]; then clubs+=("--add=$club"); fi
+          done <<< "$REQUESTS"
+          python -m entredeux "${clubs[@]}"
 
       - name: Save what changed
         run: |
@@ -73,20 +101,27 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: deploy
 
-      - name: Answer the request
-        if: always() && github.event_name == 'issues'
+      - name: Answer the requests
+        if: always() && needs.requests.outputs.clubs != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE: ${{ github.event.issue.number }}
-          DONE: ${{ steps.read.outcome == 'success' && steps.deploy.outcome == 'success' }}
+          REQUESTS: ${{ needs.requests.outputs.clubs }}
+          NEW: ${{ github.event.issue.number }}
+          DEPLOYED: ${{ steps.deploy.outcome }}
           PAGE: ${{ steps.deploy.outputs.page_url }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ "$DONE" = true ]; then
-            gh issue close "$ISSUE" --comment "C'est fait, le club est sur $PAGE"
-          else
-            gh issue comment "$ISSUE" --body "Quelque chose a coincé, le détail est ici : $RUN"
-          fi
+          while IFS=$'\t' read -r issue club; do
+            if ! grep -qF "\"$club\"" data/directory.json; then
+              gh issue close "$issue" --reason "not planned" \
+                --comment "« $club » n'est pas dans la liste des clubs de l'AWBB."
+            elif [ "$DEPLOYED" = success ] && grep -qxF "name = \"$club\"" clubs.toml; then
+              gh issue close "$issue" --comment "C'est fait, le club est sur $PAGE"
+            elif [ "$issue" = "$NEW" ]; then
+              gh issue comment "$issue" \
+                --body "Quelque chose a coincé, je réessaie à la prochaine lecture. Le détail : $RUN"
+            fi
+          done <<< "$REQUESTS"
 
       # GitHub sends an e-mail when a run fails. That is how we find out that the AWBB page changed.
       - name: Report a failed reading
