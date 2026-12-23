@@ -7,3 +7,13 @@
 id = 1477
 name = "BC Fernelmont"
 province = "namur"
+
+[[club]]
+id = 1384
+name = "RBC Libramont"
+province = "luxembourg"
+
+[[club]]
+id = 1347
+name = "Royal BC Saint-Hubert"
+province = "luxembourg"
