@@ -96,7 +96,7 @@ function refereeLine({ referees = [], number = "" }, upcoming) {
 
 function calendarLine(match) {
   if (match.week || !match.time || match.sides.some(({ team }) => !team)) return null;
-  return line("calendar", "Ajouter à son agenda", "Ce match seulement, tel qu'il est prévu aujourd'hui", [
+  return line("calendar", "Ajouter à son agenda", "Seulement ce match tel qu'il est prévu aujourd'hui", [
     link(googleEvent(match), "Google"),
     element("a", { href: `matchs/${match.number}.ics` }, "Apple"),
   ]);
