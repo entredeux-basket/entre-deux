@@ -115,7 +115,7 @@ svg { fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round
 .net {
   --shape: url("net.svg");
   --unit: max(100vw / 1600, 100vh / 1000);
-  transform-origin: calc(309 * var(--unit)) calc(50% + 108 * var(--unit)); /* the rim */
+  transform-origin: calc(285 * var(--unit)) calc(50% + 100 * var(--unit)); /* the rim */
 }
 
 /* Header */
@@ -273,7 +273,11 @@ b { font-weight: 640; }
 
 .rows { margin-top: 1.3rem; }
 
-.rows li { display: grid; grid-template-columns: 1.25rem 1fr auto; align-items: center; gap: 0.8rem; padding-block: 0.5rem; }
+/* The right-hand side goes below when both do not fit on a line. */
+.rows li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.5rem 0 0.5rem 2.05rem; }
+
+/* Safari stretches them without a size. */
+.rows svg { position: absolute; top: 0.6rem; left: 0; width: 1.25rem; height: 1.25rem; }
 
 .rows a { text-decoration: none; }
 
@@ -282,8 +286,6 @@ b { font-weight: 640; }
 .links { display: flex; gap: 0.9rem; font-weight: 620; }
 
 .links button { padding: 0; }
-
-.cup-row { position: relative; }
 
 .cup-row a::after { content: ""; position: absolute; inset: 0; }
 
