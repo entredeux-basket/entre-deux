@@ -11,18 +11,17 @@ Projet personnel, sans lien avec l'AWBB. En cas de doute, c'est son site qui fai
 
 ## Comment ça marche
 
-Il n'y a pas de serveur, GitHub fait tout le travail.
 
 1. Quatre fois par jour, GitHub Actions lance le programme.
 2. Le programme ouvre dans Chrome la page publique de chaque club suivi, sur
    [awbb.be](https://www.awbb.be/competitions-awbb/), et lit le tableau des matchs.
-3. Il retrouve l'équipe concernée. « BC Fernelmont A » peut désigner les dames, les messieurs ou
-   les U16 : c'est le nom de la série qui tranche.
+3. Il retrouve l'équipe concernée. « RBC Saint-Hubert A » peut désigner les dames, les messieurs ou
+   les U16 : on utilise le nom de la série pour savoir.
 4. Il compare avec la lecture précédente, gardée dans `data/`. Un match déplacé conserve son
    identifiant, donc l'agenda corrige l'événement au lieu d'en ajouter un deuxième.
 5. Il lit en entier les coupes que jouent ces clubs et reconstitue le tableau, que l'AWBB ne publie
    que sous forme de liste. Une équipe qui réapparaît a gagné son match précédent.
-6. Il écrit un fichier `.ics` par équipe et les pages web. GitHub Pages met le tout en ligne.
+6. Il écrit un fichier `.ics` par équipe et les pages web.
 
 Si la page de l'AWBB est en panne ou change de forme, les agendas gardent les derniers matchs
 connus et GitHub envoie un e-mail au propriétaire du dépôt.

@@ -4,14 +4,13 @@
 #
 # To try things out first, use "Essayer d'autres couleurs" at the bottom of the website.
 
-palette = "https://coolors.co/8da7be-554640-cde6f5-87919e-707078"
-
-# false for plain colours, with nothing but the texture of the wall
-gradient = true
+palette = "https://coolors.co/1e212b-4d8b31-ffc800-ff8427-ffffff"
+gradient = false
 
 [colours]
-wall = 1
-shade = 4
+wall = 5
+shade = 1
 light = 3
-text = 2
-ball = 2
+text = 1
+ball = 4
+
