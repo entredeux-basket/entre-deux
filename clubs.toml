@@ -22,3 +22,8 @@ province = "luxembourg"
 id = 1376
 name = "Floréal BCCA Neufchâteau"
 province = "luxembourg"
+
+[[club]]
+id = 1424
+name = "Anderlecht BB"
+province = "brabant"

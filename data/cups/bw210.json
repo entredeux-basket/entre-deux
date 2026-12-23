@@ -1,0 +1,17 @@
+{"id": 6679, "code": "BW210", "name": "CU12", "read": "2026-12-23", "matches": [
+{"number": "BW210007", "series": "CU12", "home": "Royal IV Brussels A", "away": "B55 Academy XL", "date": "2026-12-05", "time": "14:00", "venue": "CS Palais du Midi", "score": "27-34"},
+{"number": "BW210004", "series": "CU12", "home": "B.B.C Braine-Le-Château A", "away": "Ass.Sp.St.Augustin A", "date": "2026-12-19", "time": "16:30", "venue": "Ecole Fondamentale BLC", "score": "73-42"},
+{"number": "BW210001", "series": "CU12", "home": "CRBB The Runners", "away": "Royal Excelsior Brussels A", "date": "2027-01-20", "time": "16:30", "venue": "LIRL"},
+{"number": "BW210002", "series": "CU12", "home": "Royal La Chenaie Uccle BC", "away": "R. Rebond Ottignies-LLN E", "date": "2027-01-24", "time": "22:00", "venue": "SO de Saint-Job"},
+{"number": "BW210003", "series": "CU12", "home": "Uccle Europe B", "away": "Basket Academy VLV", "date": "2027-01-24", "time": "22:00", "venue": "HE2B Campus DeFré"},
+{"number": "BW210005", "series": "CU12", "home": "RBC Éclair A", "away": "Royal IV Brussels A", "date": "2027-01-24", "time": "22:00", "venue": "SO Neder-Over-Hembeek"},
+{"number": "BW210006", "series": "CU12", "home": "Anderlecht BB A", "away": "Ganshoren Dames Basket A", "date": "2027-01-24", "time": "22:00"},
+{"number": "BW210008", "series": "CU12", "home": "R. Rebond Ottignies-LLN B", "away": "Anderlecht BB", "date": "2027-01-24", "time": "22:00"},
+{"number": "BW210009", "series": "CU12", "home": "Vainqueur BW210001", "away": "Vainqueur BW210002", "date": "2027-02-21", "time": "22:00"},
+{"number": "BW210010", "series": "CU12", "home": "Vainqueur BW210003", "away": "B.B.C Braine-Le-Château A", "date": "2027-02-21", "time": "22:00"},
+{"number": "BW210011", "series": "CU12", "home": "Vainqueur BW210005", "away": "Vainqueur BW210006", "date": "2027-02-21", "time": "22:00"},
+{"number": "BW210012", "series": "CU12", "home": "B55 Academy XL", "away": "Vainqueur BW210008", "date": "2027-02-21", "time": "22:00"},
+{"number": "BW210013", "series": "CU12", "home": "Vainqueur BW210009", "away": "Vainqueur BW210010", "date": "2027-03-14", "time": "22:00", "venue": "CS des Coquerées"},
+{"number": "BW210014", "series": "CU12", "home": "Vainqueur BW210011", "away": "Vainqueur BW210012", "date": "2027-03-14", "time": "22:00", "venue": "CS des Coquerées"},
+{"number": "BW210015", "series": "CU12", "home": "Vainqueur BW210013", "away": "Vainqueur BW210014", "date": "2027-04-11", "time": "22:00", "venue": "Hall des Sports de Neerstalle"}
+]}
