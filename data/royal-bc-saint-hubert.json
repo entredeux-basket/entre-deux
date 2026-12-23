@@ -253,7 +253,6 @@
 {"number": "LU176014", "series": "U10 Mixtes Tour 2 B", "home": "Royal BC Saint-Hubert", "away": "BC Habay", "round": "5", "date": "2027-01-23", "time": "09:00", "venue": "Hall des Sports Michaël Paquay", "changed": "2026-12-22T23:20:48Z"},
 {"number": "LU180145", "series": "U09 mixte", "home": "RBC Centre Gaume La Rulles A", "away": "Royal BC Saint-Hubert B", "round": "14", "date": "2027-01-23", "time": "09:00", "venue": "Salle des Sports Rulles", "changed": "2026-12-22T23:20:48Z"},
 {"number": "LU157014", "series": "U12 Mixtes T2 B", "home": "Royal BC Saint-Hubert C", "away": "Rebond Musson B", "round": "5", "date": "2027-01-23", "time": "09:15", "venue": "Hall des Sports Michaël Paquay", "changed": "2026-12-22T23:20:48Z"},
-{"number": "LU156014", "series": "U12 Mixtes T2 A", "home": "Floréal BCCA Neufchâteau A", "away": "Royal BC Saint-Hubert B", "round": "5", "date": "2027-01-23", "time": "11:15", "venue": "Hall Sportif Communal", "changed": "2026-12-22T23:20:48Z"},
 {"number": "LU220006", "series": "Coupe U18H", "home": "BC Florenville", "away": "Royal BC Saint-Hubert A", "round": "2", "date": "2027-01-23", "time": "11:15", "venue": "CS Florenville", "changed": "2026-12-22T23:20:48Z"},
 {"number": "LU180150", "series": "U09 mixte", "home": "RBC Libramont A", "away": "Royal BC Saint-Hubert A", "round": "14", "date": "2027-01-23", "time": "13:30", "venue": "Hall des Sports", "changed": "2026-12-22T23:20:48Z"},
 {"number": "LU190144", "series": "U08 mixte", "home": "RBC Libramont A", "away": "Royal BC Saint-Hubert A", "round": "14", "date": "2027-01-23", "time": "15:30", "venue": "Hall des Sports", "changed": "2026-12-22T23:20:48Z"},
@@ -374,5 +373,6 @@
 {"number": "LU157029", "series": "U12 Mixtes T2 B", "home": "RBC Centre Gaume La Rulles A", "away": "Royal BC Saint-Hubert C", "round": "10", "date": "2027-04-17", "time": "15:30", "venue": "Salle des Sports Rulles", "changed": "2026-12-22T23:20:48Z"},
 {"number": "LU176029", "series": "U10 Mixtes Tour 2 B", "home": "BC Florenville", "away": "Royal BC Saint-Hubert", "round": "10", "date": "2027-04-18", "time": "09:30", "venue": "CS Florenville", "changed": "2026-12-22T23:20:48Z"},
 {"number": "LU141030", "series": "U16 Dames Tour2", "home": "Bertrix Basket", "away": "Royal BC Saint-Hubert", "round": "10", "date": "2027-04-18", "time": "11:00", "venue": "CS Communal Bertrix", "changed": "2026-12-22T23:20:48Z"},
+{"number": "LU156014", "series": "U12 Mixtes T2 A", "home": "Floréal BCCA Neufchâteau A", "away": "Royal BC Saint-Hubert B", "round": "5", "date": "2027-04-24", "time": "09:30", "venue": "Hall Sportif Communal", "moved_from": "2027-01-23 11:15", "revision": 1, "changed": "2026-12-23T11:39:57Z"},
 {"number": "AW101136", "series": "R2 Hommes A", "home": "Royal Canter Schaerbeek A", "away": "Royal BC Saint-Hubert A", "round": "20", "date": "2027-04-25", "time": "17:00", "venue": "SO Kinetix", "changed": "2026-12-22T23:20:48Z"}
 ]
