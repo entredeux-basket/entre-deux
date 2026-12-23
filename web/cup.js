@@ -191,4 +191,10 @@ if (cup) {
   $("name").textContent = "Coupe introuvable";
   $("state").textContent = "Elle n'est peut-être pas encore lue. Reviens par la page de ton équipe.";
 }
+if (search.get("club")) {
+  const page = new URLSearchParams({ club: search.get("club"), equipe: search.get("page") ?? "" });
+  $("back").href = `./?${page}`;
+  $("back").textContent = `Retour à ${search.get("club")}`;
+  $("back").hidden = false;
+}
 setUpColours();

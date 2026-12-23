@@ -44,6 +44,7 @@ puis on dit quelle couleur va où, par son numéro dans la palette :
 
 ```toml
 palette = "https://coolors.co/8da7be-554640-cde6f5-87919e-707078"
+gradient = true    # false pour des couleurs unies
 
 [colours]
 wall = 1    # le mur

@@ -27,3 +27,9 @@ def test_gives_each_colour_a_place():
     assert "--wall: #8da7be;" in css
     assert "--light: #8da7be;" in css  # the third of two colours is the first one again
     assert "--ball: #e08a3c;" in css
+
+
+def test_gradient():
+    theme = {"palette": "8da7be", "colours": {}}
+    assert "--gradient: 1;" in stylesheet(theme)
+    assert "--gradient: 0;" in stylesheet({**theme, "gradient": False})

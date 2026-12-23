@@ -44,6 +44,12 @@
   }
 }
 
+/* With the gradient turned off in theme.toml, each surface keeps to its first colour. */
+:root {
+  --wall-end: color-mix(in oklab, var(--corner) calc(var(--gradient) * 100%), var(--plaster));
+  --panel-end: color-mix(in oklab, var(--glass-end) calc(var(--gradient) * 100%), var(--glass-top));
+}
+
 * { box-sizing: border-box; }
 
 [hidden] { display: none !important; }
@@ -72,14 +78,15 @@ svg { fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round
 
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
-/* The room: a wall, the sun through the high windows of a sports hall, the shadow of a net */
+/* The room: a wall, the sun through a window, and the shadow of the hoop that stands outside */
 
 .room {
   position: fixed;
   z-index: -1;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(118deg, var(--corner), var(--plaster) 42%, var(--plaster) 60%, var(--corner));
+  --paint: linear-gradient(118deg, var(--wall-end), var(--plaster) 42%, var(--plaster) 60%, var(--wall-end));
+  background: var(--paint);
 }
 
 .room::before,
@@ -93,16 +100,22 @@ svg { fill: none; stroke: currentcolor; stroke-width: 1.6; stroke-linecap: round
 
 .room::after { background: url("plaster.webp"); background-size: 13rem; mix-blend-mode: soft-light; opacity: 0.3; }
 
+/* A shadow is a place the sun does not reach, so these two show the bare wall again. All three
+   drawings share the same frame, and the window cuts the hoop off at its edges. */
+.board,
 .net {
+  --shape: url("hoop.svg");
   position: absolute;
-  top: 34vh;
-  left: clamp(-3rem, 9vw - 3rem, 9rem);
-  width: clamp(11rem, 17vw, 17rem);
-  aspect-ratio: 240 / 300;
-  background: var(--corner);
-  mask: url("net.svg") center / contain no-repeat;
-  opacity: 0.85;
-  transform-origin: 50% 10%;
+  inset: 0;
+  background: var(--paint);
+  mask: var(--shape) left center / cover, url("window.svg") left center / cover;
+  mask-composite: intersect;
+}
+
+.net {
+  --shape: url("net.svg");
+  --unit: max(100vw / 1600, 100vh / 1000);
+  transform-origin: calc(309 * var(--unit)) calc(50% + 108 * var(--unit)); /* the rim */
 }
 
 /* Header */
@@ -112,6 +125,8 @@ header { padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 0; }
 .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 620; text-decoration: none; }
 
 .brand svg { width: 1.5rem; stroke-width: 3; }
+
+#back { margin-left: 1.5rem; }
 
 body:not(.cup) h1 {
   position: absolute;
@@ -144,7 +159,7 @@ main#stage {
   padding: 1.6rem 1.75rem 1.5rem;
   border: 1px solid var(--edge);
   border-radius: 2.25rem;
-  background: linear-gradient(170deg, var(--glass-top) 20%, var(--glass-end));
+  background: linear-gradient(170deg, var(--glass-top) 20%, var(--panel-end));
   -webkit-backdrop-filter: blur(26px) saturate(1.15);
   backdrop-filter: blur(26px) saturate(1.15);
   box-shadow: 0 1.6rem 3.5rem -0.8rem oklch(from var(--shade) 0.3 0.03 h / 0.42);
@@ -314,7 +329,7 @@ footer button:first-child { margin-left: 0; }
 
 .cup header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.6rem 2rem; }
 
-.cup .brand { grid-column: 1 / -1; justify-self: start; }
+.cup .path { display: flex; align-items: center; grid-column: 1 / -1; }
 
 .cup h1 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem); font-stretch: 88%; font-weight: 270; line-height: 1.15; }
 
@@ -402,7 +417,7 @@ footer button:first-child { margin-left: 0; }
   padding: 1.25rem 1.4rem;
   border: 1px solid var(--edge);
   border-radius: 1.5rem;
-  background: linear-gradient(170deg, var(--glass-top), var(--glass-end));
+  background: linear-gradient(170deg, var(--glass-top), var(--panel-end));
   -webkit-backdrop-filter: blur(26px);
   backdrop-filter: blur(26px);
   color: inherit;
@@ -424,6 +439,16 @@ footer button:first-child { margin-left: 0; }
 
 .swatches input:checked { outline: 2.5px solid var(--ink); outline-offset: 1.5px; }
 
+.switch { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; cursor: pointer; }
+
+.switch input { appearance: none; width: 2.3rem; height: 1.35rem; margin: 0; padding: 0.17rem; border-radius: 1rem; background: var(--rule); cursor: pointer; transition: background 0.2s; }
+
+.switch input::before { content: ""; display: block; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: translate 0.2s; }
+
+.switch input:checked { background: var(--glow); }
+
+.switch input:checked::before { translate: 0.95rem; }
+
 .colours p { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; font-weight: 620; }
 
 .colours p button { padding: 0; }
@@ -442,7 +467,7 @@ footer button:first-child { margin-left: 0; }
   .list li { grid-template-columns: 6.1rem 1fr auto; gap: 0 0.7rem; font-stretch: 95%; }
   body:not(.cup, .open) main#stage { padding-bottom: 7rem; }
   .cup header { grid-template-columns: 1fr; gap: 1rem; }
-  .cup .brand { grid-column: 1; }
+  .cup .path { grid-column: 1; }
   .bracket { --column: 12.6rem; }
   .tie { font-stretch: 79%; }
 }

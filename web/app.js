@@ -6,6 +6,7 @@ import {
 
 const [province, club, slider] = [$("province"), $("club"), $("season")];
 const SHORT_LIST = 5; // results shown before asking for more
+const SUGGESTED = 3; // clubs offered to someone who has not picked one yet
 
 const site = await load("index.json");
 let current = null; // the selected club
@@ -61,7 +62,7 @@ function showNobody(name) {
   $("opponent").textContent = name
     ? "Envoie la demande sur GitHub, le club arrive ici quelques minutes après l'accord du propriétaire."
     : "";
-  const followed = name ? [] : Object.keys(site.followed);
+  const followed = name ? [] : Object.keys(site.followed).slice(0, SUGGESTED);
   $("groups").className = "tiles wide";
   $("groups").replaceChildren(...followed.map((name) => tile(name, false, () => { select(name); showClub(); })));
   $("variants").replaceChildren();
@@ -285,7 +286,8 @@ function venue(name) {
 
 function cupPage(match) {
   const ours = (match.atHome ? match.home : match.away).replace(/ \(\+\d+\)$/, "");
-  return `coupe.html?${new URLSearchParams({ coupe: match.cup, equipe: ours })}`;
+  const back = { club: current.name, page: team.slug };
+  return `coupe.html?${new URLSearchParams({ coupe: match.cup, equipe: ours, ...back })}`;
 }
 
 function showCups() {
@@ -315,7 +317,7 @@ function offerCalendar(path) {
   };
 }
 
-// The address bar and the browser both keep the last team, to share it or to come back to it.
+// The address bar keeps the team, to share it or to bookmark it.
 
 function remember() {
   const search = new URLSearchParams();
@@ -323,20 +325,6 @@ function remember() {
   if (team) search.set("equipe", team.slug);
   history.replaceState(null, "", club.value ? `?${search}` : location.pathname);
   document.title = team ? `${current.name} ${team.name}` : "entre-deux";
-  try {
-    if (team) localStorage.setItem("last", search);
-  } catch {
-    // Private browsing: too bad, the site asks for the club again next time.
-  }
-}
-
-function lastVisit() {
-  if (location.search) return location.search;
-  try {
-    return localStorage.getItem("last") ?? "";
-  } catch {
-    return "";
-  }
 }
 
 function mostCommon(names) {
@@ -349,7 +337,7 @@ const capitalize = (text) => text && text[0].toUpperCase() + text.slice(1);
 // Start
 
 fill(province, [["", site.provinces.map(({ name }, index) => [name, index])]], "Province");
-const wanted = new URLSearchParams(lastVisit());
+const wanted = new URLSearchParams(location.search);
 select(wanted.get("club"));
 showClub(wanted.get("equipe"));
 

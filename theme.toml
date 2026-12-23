@@ -6,6 +6,9 @@
 
 palette = "https://coolors.co/8da7be-554640-cde6f5-87919e-707078"
 
+# false for plain colours, with nothing but the texture of the wall
+gradient = true
+
 [colours]
 wall = 1
 shade = 4

@@ -22,6 +22,7 @@ def read_palette(source: str) -> list[str]:
 def stylesheet(theme: dict) -> str:
     palette = read_palette(theme["palette"])
     lines = [f"  --{role}: {_pick(palette, choice)};" for role, choice in theme["colours"].items()]
+    lines.append(f"  --gradient: {int(theme.get('gradient', True))};")
     return "\n".join([":root {", *lines, "}", ""])
 
 

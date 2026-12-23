@@ -7,12 +7,13 @@ const ROLES = { wall: "Mur", shade: "Ombre", light: "Lumière", text: "Texte", b
 
 const codes = (source) => source.toLowerCase().match(/(?<![0-9a-f])[0-9a-f]{6}(?![0-9a-f])/g) ?? [];
 
-function apply({ palette, colours }) {
+function apply({ palette, colours, gradient = true }) {
   const found = codes(palette);
   for (const [role, choice] of Object.entries(colours)) {
     const code = typeof choice === "string" ? codes(choice)[0] : found[(choice - 1) % found.length];
     document.documentElement.style.setProperty(`--${role}`, `#${code}`);
   }
+  document.documentElement.style.setProperty("--gradient", Number(gradient));
 }
 
 function recall() {
@@ -46,6 +47,11 @@ function open(original) {
 
   const source = element("input", { type: "url", value: theme.palette, spellcheck: false });
   const grid = element("div", { className: "swatches" });
+  const gradient = element("input", {
+    type: "checkbox",
+    role: "switch",
+    onchange: () => update({ gradient: gradient.checked }),
+  });
   const button = (text, onclick) => element("button", { type: "button", onclick }, text);
   const copy = button("Copier pour theme.toml", async () => {
     await navigator.clipboard.writeText(toToml(theme));
@@ -61,6 +67,7 @@ function open(original) {
   };
 
   function show() {
+    gradient.checked = theme.gradient ?? true;
     const palette = codes(theme.palette);
     grid.replaceChildren(...Object.entries(ROLES).map(([role, name]) =>
       element("fieldset", {}, element("legend", {}, name), ...palette.map((code, index) => {
@@ -84,6 +91,7 @@ function open(original) {
     element("form", { method: "dialog" }, element("button", { ariaLabel: "Fermer" }, "×")),
     element("label", {}, "Colle une palette de coolors.co", source),
     grid,
+    element("label", { className: "switch" }, "Dégradé", gradient),
     element("p", {},
       button("Mélanger", () => {
         const pick = () => 1 + Math.floor(Math.random() * codes(theme.palette).length);
@@ -102,7 +110,7 @@ function open(original) {
   panel.show();
 }
 
-function toToml({ palette, colours }) {
+function toToml({ palette, colours, gradient = true }) {
   const lines = Object.entries(colours).map(([role, choice]) => `${role} = ${JSON.stringify(choice)}`);
-  return [`palette = ${JSON.stringify(palette)}`, "", "[colours]", ...lines, ""].join("\n");
+  return [`palette = ${JSON.stringify(palette)}`, `gradient = ${gradient}`, "", "[colours]", ...lines, ""].join("\n");
 }
