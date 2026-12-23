@@ -1,0 +1,12 @@
+{"id": 6461, "code": "LU230", "name": "Coupe U14H", "read": "2026-12-23", "matches": [
+{"number": "LU230007", "series": "Coupe U14H", "home": "RB Alliance Arlon B", "away": "Rebond Musson", "round": "1", "date": "2026-08-30", "time": "12:30", "venue": "CS la Spetz", "score": "68-63"},
+{"number": "LU230006", "series": "Coupe U14H", "home": "Royal BC Saint-Hubert A", "away": "BC Habay A", "round": "1", "date": "2026-10-10", "time": "11:30", "venue": "Hall des Sports Michaël Paquay", "score": "63-52"},
+{"number": "LU230008", "series": "Coupe U14H", "home": "RBC Libramont A", "away": "Lorrain Saint Mard", "round": "1", "date": "2026-10-11", "time": "09:30", "venue": "Hall des Sports", "score": "48-65"},
+{"number": "LU230009", "series": "Coupe U14H", "home": "Bertrix Basket", "away": "Nuts Bastogne A", "round": "2", "date": "2026-12-07", "time": "18:00", "venue": "CS Communal Bertrix", "score": "0-20", "status": "forfait"},
+{"number": "LU230010", "series": "Coupe U14H", "home": "BC Centre Gaume B", "away": "Basket Club Foxes Léglise", "round": "2", "date": "2026-12-12", "time": "11:00", "venue": "Salle asbl Loisirs", "status": "arrêté"},
+{"number": "LU230012", "series": "Coupe U14H", "home": "RB Alliance Arlon B", "away": "Lorrain Saint Mard", "round": "2", "date": "2026-12-13", "time": "10:30", "venue": "Salle ITELA", "score": "50-82"},
+{"number": "LU230011", "series": "Coupe U14H", "home": "BC Sarrasins Chantemelle A", "away": "Royal BC Saint-Hubert A", "round": "2", "date": "2026-12-13", "time": "11:00", "score": "103-54"},
+{"number": "LU230013", "series": "Coupe U14H", "home": "Nuts Bastogne A", "away": "Vainqueur LU230010", "round": "3", "date": "2027-02-08", "time": "18:00"},
+{"number": "LU230014", "series": "Coupe U14H", "home": "Lorrain Saint Mard", "away": "BC Sarrasins Chantemelle A", "round": "3", "date": "2027-02-13", "time": "15:00", "venue": "CS Communal"},
+{"number": "LU230015", "series": "Coupe U14H", "home": "Vainqueur LU230013", "away": "Vainqueur LU230014", "round": "4", "date": "2027-03-15", "time": "18:00"}
+]}

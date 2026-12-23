@@ -1,0 +1,8 @@
+{"id": 6459, "code": "LU220", "name": "Coupe U18H", "read": "2026-12-23", "matches": [
+{"number": "LU220002", "series": "Coupe U18H", "home": "BC Habay", "away": "BC Centre Gaume B", "round": "1", "date": "2026-12-13", "time": "11:00", "venue": "CS Le Pachis", "score": "65-85"},
+{"number": "LU220003", "series": "Coupe U18H", "home": "BC Florenville", "away": "Junior Arlonais A", "date": "2026-12-13", "time": "11:30", "venue": "CS Florenville", "score": "83-66"},
+{"number": "LU220004", "series": "Coupe U18H", "home": "Royal BC Saint-Hubert A", "away": "Rebond Musson", "date": "2026-12-13", "time": "17:00", "venue": "Hall des Sports Michaël Paquay", "score": "20-0", "status": "forfait"},
+{"number": "LU220006", "series": "Coupe U18H", "home": "BC Florenville", "away": "Royal BC Saint-Hubert A", "round": "2", "date": "2027-01-23", "time": "11:15", "venue": "CS Florenville"},
+{"number": "LU220005", "series": "Coupe U18H", "home": "Nuts Bastogne", "away": "BC Centre Gaume B", "round": "2", "date": "2027-02-08", "time": "18:00"},
+{"number": "LU220007", "series": "Coupe U18H", "date": "2027-03-20", "venue": "CS Messancy"}
+]}
