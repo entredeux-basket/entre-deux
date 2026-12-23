@@ -3,8 +3,6 @@
 Les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
 jour : championnat, coupe, amicaux et scores.
 
-![Le site, ouvert sur la P1 Dames de Fernelmont](docs/site.png)
-
 L'AWBB publie les calendriers sur son site, mais ne propose pas de s'y abonner. Il faut donc
 retourner voir la page à chaque tirage de coupe et à chaque match déplacé. Ici, on choisit sa
 province, son club et son équipe, on s'abonne une fois, et l'agenda suit.
