@@ -16,6 +16,9 @@
   "Athénée Royal de Bomal": {
    "BC Bomal": "rue Nofiot, 1, 6941 Bomal-sur-Ourthe"
   },
+  "B55": {
+   "B55 Academy XL": "avenue du Commerce 18D, 1420 Braine-l'Alleud"
+  },
   "CO Max Audain": {
    "B.C. L'9 Flénu-Frameries": "Rue du Chapitre 3, 7080 Frameries"
   },
@@ -39,12 +42,14 @@
    "Royal Castors Braine": "Rue Wilbault Bouchart, 1, 7620 BLEHARIES"
   },
   "CS Ceria": {
-   "Bxl360": "Sentier de la Drève, 16, 1070 Anderlecht"
+   "Bxl360": "Sentier de la Drève, 16, 1070 Anderlecht",
+   "Women's BC": "Sentier de la Drève, 16, 1070 Anderlecht"
   },
   "CS Comblain-au-Pont": {
    "Mailleux Comblain": "Rue du Moulin 4, 4170 Comblain-au-Pont"
   },
   "CS Communal": {
+   "Basket Saint Mard": "Rue du Stade 1, 6762 Saint-Mard",
    "Lorrain Saint Mard": "Rue du Stade 1, 6762 Saint-Mard"
   },
   "CS Communal Bertrix": {
@@ -232,6 +237,9 @@
   "Ecole de la Troque": {
    "Cristal SGH": "Rue Basse Marihaye, 350, 4100 Seraing"
   },
+  "Ecole du Centre": {
+   "Châlet Woluwé St.Pierre": "Avenue Charles Thielemans 30, 1150 Woluwe-Saint-Pierre"
+  },
   "Ecoles 7&8 (Ixelles)": {
    "B55 Academy XL": "Avenue du Bois de la Cambre 211, 1050 Ixelles"
   },
@@ -239,6 +247,7 @@
    "BC Féminin Quaregnon": "Rue Modeste Derbaix, 7390 Quaregnon"
   },
   "Gaston Reiff": {
+   "AS Mazy-Spy": "Rue Ernest Laurent, 215, 1420 Braine-l'Alleud",
    "BC Sprimont": "Rue Ernest Laurent, 215, 1420 Braine-l'Alleud",
    "Basket Namur Capitale": "Rue Ernest Laurent, 215, 1420 Braine-l'Alleud",
    "CEP Fleurus": "Rue Ernest Laurent, 215, 1420 Braine-l'Alleud",
@@ -259,11 +268,15 @@
   "HO": {
    "Basket Entité Courcelles": "Avenue de l'Europe 1, 6183 Trazegnies",
    "Condroz Modave Basketball": "Tige de Hestreux 1, 4577 Vierset-Barse",
+   "Mailleux Comblain": "Esplanade du Fair-Play, 2, 4920 Aywaille",
    "RBC 4A Aywaille-Hamoir": "Esplanade du Fair-Play, 2, 4920 Aywaille",
    "Royal Mosa Athletic Club": "rue d'Ougrée 71, 4031 Angleur"
   },
   "HO Centenaire": {
    "Cristal SGH": "Avenue du Centenaire 39, 4102 Ougrée"
+  },
+  "HO Corroy": {
+   "AS Mazy-Spy": "rue Maison d'Orbais 25, 5032 Corroy-le-Chateau"
   },
   "HO Huy": {
    "Union Huy Basket": "Avenue de la Croix Rouge 4, 4500 Huy"
@@ -283,8 +296,17 @@
   "HO Templiers": {
    "RBC Haneffe": "Rue des Templiers 23, 4357 Haneffe"
   },
+  "HO Tilff": {
+   "RB Tilff": "Rue du Chera 9, 4130 Tilff"
+  },
   "HO Trooz": {
    "Royal BC.Prayon": "Rue de L'Eglise, 22, 4870 Trooz"
+  },
+  "HO Vaux Sous Chèvremont": {
+   "Ninane Chaudfontaine": "rue de la Vesdre 14, 4051 Vaux Sous Chèvremont"
+  },
+  "HO Wanze": {
+   "RBC Wanze": "Rue Géo Warzée 19, 4520 Wanze"
   },
   "HO d'Eghezée": {
    "RBC Éghezée": "Rue de la Gare 5, 5310 Eghezée"
@@ -346,9 +368,11 @@
   },
   "Hall Sportif Communal": {
    "BC Sprimont": "rue des Tanneries, 6840 Neufchateau",
+   "Basket Club Foxes Léglise": "rue des Tanneries, 6840 Neufchateau",
    "Basket Namur Capitale": "rue des Tanneries, 6840 Neufchateau",
    "Floréal BCCA Neufchâteau": "rue des Tanneries, 6840 Neufchateau",
    "Liège Panthers": "rue des Tanneries, 6840 Neufchateau",
+   "Mailleux Comblain": "rue des Tanneries, 6840 Neufchateau",
    "R. Rebond Ottignies-LLN": "rue des Tanneries, 6840 Neufchateau",
    "R.B.C. Belgrade": "rue des Tanneries, 6840 Neufchateau",
    "RE Pont-de-Loup": "rue des Tanneries, 6840 Neufchateau"
@@ -421,6 +445,9 @@
   "Pôle Ballon": {
    "ABC Waremme": "Chaussée Romaine 71, 4300 Waremme"
   },
+  "RumXcube": {
+   "Royal Castors Braine": "Place Roosevelt 1, 7610 Rumes"
+  },
   "SO De Petit-enghien": {
    "JSE Enghien": "Place, 10, 7850 Petit-Enghien"
   },
@@ -447,13 +474,18 @@
    "Genappe Lothier": "Rue Couture Mathy 5, 1470 Genappe"
   },
   "SO de Saint-Job": {
+   "Racing BCS Uccle": "Place de Saint-Job 20, 1180 Uccle",
    "Royal La Chenaie Uccle BC": "Place de Saint-Job 20, 1180 Uccle"
   },
   "SO de l'Aubier": {
-   "Avenir Evere BC": "Rue des Deux Maison 34, 1140 Evere"
+   "Avenir Evere BC": "Rue des Deux Maison 34, 1140 Evere",
+   "Evere Basketball Academy": "Rue des Deux Maison 34, 1140 Evere"
   },
   "Salle André Robert": {
    "CEP Fleurus": "Rue de Bonsecours 16, 6220 Fleurus"
+  },
+  "Salle Ath. Jupille": {
+   "Lg. Atlas Ath. Jupille": "Voie du Herdier, 4020 Jupille"
   },
   "Salle Bailly": {
    "RSW Liège Basket": "Place Sainte-Walburge 1, 4000 Liège"
@@ -639,6 +671,7 @@
    "BC Sprimont B": ["maillot vert et short vert", ""],
    "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
    "JSE Enghien": ["maillot noir et short noir", ""],
+   "Royal Canter Schaerbeek A": ["maillot bordeaux et short bordeaux", ""],
    "Spirou Basket B": ["maillot rouge et short rouge", "(Jeu de réserve : maillot blanc et short blanc)"]
   },
   "AW123": {
@@ -661,6 +694,7 @@
    "DPK Carnières Morlanwelz": ["maillot noir et short noir", "(Jeu de réserve : maillot bleu et short noir)"],
    "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
    "RBC Visé": ["maillot bleu et short bleu", ""],
+   "RE Pont-de-Loup": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "Royal Canter Schaerbeek A": ["maillot bordeaux et short bordeaux", ""],
    "Royal Gallia BC Beez": ["maillot rouge et short rouge", ""]
   },
@@ -699,6 +733,7 @@
   },
   "AW149": {
    "BC Belleflamme B": ["maillot vert et short vert", ""],
+   "BC École Européenne A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "Floréal BCCA Neufchâteau A": ["maillot vert et short vert", ""],
    "JS Dottignies": ["maillot noir et short noir", ""],
    "Nuts Bastogne": ["maillot rouge et short rouge", ""],
@@ -706,9 +741,42 @@
   },
   "AW152": {
    "BC Malonne": ["maillot vert et short vert", ""],
+   "BC Mons Capitale": ["maillot noir et short noir", ""],
+   "East Belgium BCA B": ["maillot blanc et short blanc", ""],
    "Junior Arlonais 1": ["maillot noir et short noir", ""],
    "RBC Alleur": ["maillot noir et short noir", ""],
    "RBC Libramont 1": ["maillot mauve et short mauve", ""]
+  },
+  "AW162": {
+   "B55 Academy XL A": ["maillot noir liseré magenta et short noir liseré magenta", ""],
+   "BC Sprimont B": ["maillot vert et short vert", ""],
+   "ESL United": ["maillot blanc et short blanc", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
+   "Lg. Atlas Ath. Jupille A": ["maillot vert et short vert", ""],
+   "Royal UAA Etterbeek A": ["maillot bleu royal et short bleu royal", "(Jeu de réserve : maillot blanc et short blanc)"]
+  },
+  "AW171": {
+   "BC Fraire-Philippeville A": ["maillot noir et rouge et short noir et rouge", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "DPK Carnières Morlanwelz B": ["maillot noir et short noir", "(Jeu de réserve : maillot bleu et short noir)"],
+   "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
+   "Olympic Mont Sur Marchienne": ["maillot bleu - blanc et short bleu - blanc", ""],
+   "RBC Alleur": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Haneffe": ["maillot noir et short noir", "(Jeu de réserve : maillot rouge et short rouge)"]
+  },
+  "AW173": {
+   "BC Centre Gaume B": ["maillot gris et vert et short gris et vert", ""],
+   "JS Soignies": ["maillot blanc et short blanc", ""],
+   "Lg. Atlas Ath. Jupille A": ["maillot vert et short vert", ""],
+   "RBC Libramont A": ["maillot mauve et short mauve", ""],
+   "Spirou Basket B": ["maillot rouge et short rouge", "(Jeu de réserve : maillot blanc et short blanc)"]
+  },
+  "AW180": {
+   "BC Fraire-Philippeville A": ["maillot noir et rouge et short noir et rouge", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "East Belgium BCA B": ["maillot blanc et short blanc", ""],
+   "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
+   "RB Alliance Arlon A": ["maillot rose et short rose", ""],
+   "Royal Excelsior Brussels A": ["maillot bleu et short bleu", ""],
+   "Spirou Basket B": ["maillot rouge et short rouge", "(Jeu de réserve : maillot blanc et short blanc)"]
   },
   "AW182": {
    "Ardennes Basket A": ["maillot orange et short orange", ""],
@@ -716,6 +784,15 @@
    "Fresh Air B": ["maillot orange et short orange", ""],
    "Olympic Mont Sur Marchienne": ["maillot bleu - blanc et short bleu - blanc", ""],
    "Royal CS Natoye B": ["maillot jaune et short jaune", ""]
+  },
+  "AW184": {
+   "Basket Namur Capitale B": ["maillot rouge et short rouge", ""],
+   "East Belgium BCA B": ["maillot blanc et short blanc", ""],
+   "Floréal BCCA Neufchâteau A": ["maillot vert et short vert", ""],
+   "Liège Panthers B": ["maillot rose et short rose", ""],
+   "RBC Ciney B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Pepinster": ["maillot bleu et short bleu", ""],
+   "Royal Castors Braine B": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"]
   },
   "AW185": {
    "Ganshoren Dames Basket": ["maillot vert et short vert", ""],
@@ -726,8 +803,20 @@
    "Tournai Wapiti": ["maillot bleu et rouge et short bleu et rouge", "(Jeu de réserve : maillot rouge et blanc et short rouge et blanc)"]
   },
   "AW190": {
+   "BC École Européenne A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "Floréal BCCA Neufchâteau A": ["maillot vert et short vert", ""],
-   "RBC Libramont 1": ["maillot mauve et short mauve", ""]
+   "Ganshoren Dames Basket B": ["maillot vert et short vert", ""],
+   "Nuts Bastogne": ["maillot rouge et short rouge", ""],
+   "RBC Libramont 1": ["maillot mauve et short mauve", ""],
+   "Royal Castors Braine A": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"]
+  },
+  "AW194": {
+   "East Belgium BCA B": ["maillot blanc et short blanc", ""],
+   "GGBC Colfontaine": ["maillot noir et short noir", ""],
+   "RB Alliance Arlon A": ["maillot rose et short rose", ""],
+   "RBC Libramont 1": ["maillot mauve et short mauve", ""],
+   "Royal BC.Prayon A": ["maillot rouge et short rouge", ""],
+   "Tournai Wapiti": ["maillot bleu et rouge et short bleu et rouge", "(Jeu de réserve : maillot rouge et blanc et short rouge et blanc)"]
   },
   "AW201": {
    "Châlet Woluwé St.Pierre A": ["maillot bleu et short bleu", ""],
@@ -748,8 +837,38 @@
    "RBC Libramont A": ["maillot mauve et short mauve", ""]
   },
   "AW217": {
+   "AS Mazy-Spy A": ["maillot noir et short noir", ""],
+   "BC Belleflamme A": ["maillot vert et short vert", ""],
+   "BC Fraire-Philippeville A": ["maillot noir et rouge et short noir et rouge", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "BC JS Estaimpuis A": ["maillot rouge et short rouge", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "BC Sprimont B": ["maillot vert et short vert", ""],
+   "BC Verviers A": ["maillot noir et short noir", ""],
+   "CEP Fleurus B": ["maillot noir et short noir", ""],
+   "Châlet Woluwé St.Pierre A": ["maillot bleu et short bleu", ""],
+   "ESL United A": ["maillot blanc et short blanc", "(Jeu de réserve : maillot vert et short vert)"],
    "ESL United B": ["maillot blanc et short blanc", "(Jeu de réserve : maillot rouge et short rouge)"],
-   "Floréal BCCA Neufchâteau B": ["maillot blanc et short blanc", ""]
+   "Floréal BCCA Neufchâteau B": ["maillot blanc et short blanc", ""],
+   "GGBC Colfontaine A": ["maillot noir et short noir", ""],
+   "JSB Maffle A": ["maillot fuschia et vert et short fuschia et vert", ""],
+   "Mailleux Comblain A": ["maillot rouge et short rouge", ""],
+   "Mons Basketball B": ["maillot bordeaux et short bordeaux", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Ninane Chaudfontaine B": ["maillot blanc et short blanc", ""],
+   "Olympic Mont Sur Marchienne A": ["maillot bleu - blanc et short bleu - blanc", ""],
+   "R.B.C. Belgrade B": ["maillot vert et short vert", ""],
+   "RB Tilff A": ["maillot bleu et short bleu", ""],
+   "RBB Gembloux A": ["maillot blanc et short noir", ""],
+   "RBC Centre Gaume La Rulles A": ["maillot jaune et short bleu", ""],
+   "RBC Loyers A": ["maillot rouge et short rouge", ""],
+   "RBC Loyers B": ["maillot rouge et short rouge", ""],
+   "RBC Wanze A": ["maillot rouge et short rouge", ""],
+   "RPC Anderlecht": ["", ""],
+   "Royal CS Natoye A": ["maillot jaune et short jaune", "(Jeu de réserve : maillot bleu et short jaune)"],
+   "Royal Canter Schaerbeek A": ["maillot bordeaux et short bordeaux", ""],
+   "Royal IV Brussels B": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Royal Linthout BC W.S. B": ["maillot noir et short noir", ""],
+   "Royal Nivelles Basketball B": ["maillot rouge et short rouge", ""],
+   "Royal Spa Basket Club A": ["maillot bleu et short bleu", ""],
+   "Uccle Europe B": ["maillot blanc et short blanc", ""]
   },
   "AW221": {
    "Fémina Docherie A": ["maillot mauve et jaune et short mauve et jaune", ""],
@@ -1258,6 +1377,7 @@
   "BW136": {
    "Anderlecht BB B": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
    "B.C.U.Ganshoren": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "BC École Européenne C": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "BCD Wavre B": ["maillot vert et short vert", ""],
    "Basket Academy VLV": ["maillot noir et short noir", "(Jeu de réserve : maillot orange et short orange)"],
    "Fresh Air C": ["maillot orange et short orange", ""],
@@ -1305,47 +1425,139 @@
   },
   "BW172": {
    "Anderlecht BB A": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
+   "B55 Academy XL B": ["maillot noir liseré vert et short noir liseré vert", ""],
+   "Basket Academy VLV B": ["maillot noir et short noir", "(Jeu de réserve : maillot orange et short orange)"],
    "Berchem BBC": ["maillot vert et short vert", "(Jeu de réserve : maillot blanc et short blanc)"],
-   "Royal Canter Schaerbeek C": ["maillot bordeaux et short bordeaux", ""]
+   "RBC Auderghem A": ["maillot mauve et short mauve", ""],
+   "Royal Canter Schaerbeek C": ["maillot bordeaux et short bordeaux", ""],
+   "Royal Excelsior Brussels B": ["maillot bleu et short bleu", ""],
+   "Royal Nivelles Basketball C": ["maillot rouge et short rouge", ""],
+   "Royal Waterloo Basket A": ["maillot vert et short vert", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "United Basket Woluwé C": ["maillot bleu et short bleu", ""]
   },
   "BW174": {
    "Anderlecht BB B": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
+   "Ass.Sp.St.Augustin A": ["maillot noir et short noir liseré magenta", ""],
+   "B55 Academy XL A": ["maillot noir liseré vert et short noir liseré vert", ""],
+   "BC École Européenne A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "Bxl360 A": ["maillot mauve et short mauve", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Châlet Woluwé St.Pierre": ["maillot bleu et short bleu", ""],
+   "Evere Basketball Academy A": ["maillot noir, vert et jaune et short noir, vert et jaune", ""],
+   "Fresh Air B": ["maillot orange et short orange", ""],
+   "RBC Éclair D": ["maillot jaune et short jaune", ""],
+   "Royal Castors Braine A": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"],
    "Uccle Europe B": ["maillot blanc et short blanc", ""]
   },
   "BW181": {
    "Anderlecht BB B": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
+   "BC École Européenne A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "Genappe Lothier B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
    "Royal Castors Braine A": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"],
    "Royal IV Brussels A": ["maillot vert et short vert", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "Royal Nivelles Basketball B": ["maillot rouge et short rouge", ""],
+   "United Basket Woluwé B": ["maillot bleu et short bleu", ""],
    "United Basket Woluwé C": ["maillot bleu et short bleu", ""]
   },
   "BW190": {
    "Anderlecht BB": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
+   "BC École Européenne A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "Ganshoren Dames Basket B": ["maillot vert et short vert", ""],
    "Genappe Lothier": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
-   "RBC Éclair B": ["maillot jaune et short jaune", ""]
+   "RBC Auderghem": ["maillot mauve et short mauve", ""],
+   "RBC Éclair B": ["maillot jaune et short jaune", ""],
+   "Royal Canter Schaerbeek": ["maillot bordeaux et short bordeaux", ""],
+   "Royal Castors Braine A": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"],
+   "Royal IV Brussels A": ["maillot rouge et short rouge", "(Jeu de réserve : maillot vert et short vert)"],
+   "Royal Nivelles Basketball A": ["maillot rouge et short rouge", ""],
+   "Women's BC": ["maillot noir/rose et short blanc/rose", ""]
   },
   "BW193": {
    "Anderlecht BB A": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
+   "Berchem BBC": ["maillot vert et short vert", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Genappe Lothier A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
+   "RBC Auderghem B": ["maillot mauve et short mauve", ""],
+   "Royal Castors Braine A": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"],
    "Royal La Chenaie Uccle BC": ["maillot bleu et short bleu", ""],
    "Royal Nivelles Basketball C": ["maillot rouge et short rouge", ""],
    "Uccle Europe D": ["maillot blanc et short blanc", ""]
   },
   "BW194": {
    "Anderlecht BB A": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
+   "Ass.Sp.St.Augustin A": ["maillot noir et short noir liseré magenta", ""],
    "BCD Wavre A": ["maillot vert et short vert", ""],
    "R. Rebond Ottignies-LLN E": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
    "Royal Canter Schaerbeek B": ["maillot bordeaux et short bordeaux", ""],
-   "Royal Nivelles Basketball B": ["maillot rouge et short rouge", ""]
+   "Royal Castors Braine B": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"],
+   "Royal Nivelles Basketball B": ["maillot rouge et short rouge", ""],
+   "Royal Waterloo Basket A": ["maillot vert et short vert", "(Jeu de réserve : maillot blanc et short blanc)"]
   },
   "BW205": {
+   "ASA Saint-Hubert Boitsfort": ["maillot vert et short vert", ""],
    "Anderlecht BB A": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
-   "Royal UAA Etterbeek A": ["maillot bleu royal et short bleu royal", "(Jeu de réserve : maillot blanc et short blanc)"]
+   "Ass.Sp.St.Augustin A": ["maillot noir et short noir liseré magenta", ""],
+   "B.B.C Braine-Le-Château": ["maillot rouge et short rouge", ""],
+   "B.C.U.Ganshoren": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "BC École Européenne B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "BCD Wavre A": ["maillot vert et short vert", ""],
+   "Bxl360 A": ["maillot mauve et short mauve", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "CRBB The Runners": ["maillot bleu et short bleu", ""],
+   "Fresh Air A": ["maillot orange et short orange", ""],
+   "Genappe Lothier": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
+   "R. Rebond Ottignies-LLN": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
+   "RBC Auderghem A": ["maillot mauve et short mauve", ""],
+   "RBC Éclair B": ["maillot noir et short noir", ""],
+   "Racing BCS Uccle A": ["maillot rouge et short rouge", ""],
+   "Royal BC Wezembeek Oppem": ["maillot blanc et short blanc", ""],
+   "Royal Canter Schaerbeek B": ["maillot bordeaux et short bordeaux", ""],
+   "Royal Castors Braine B": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"],
+   "Royal Excelsior Brussels B": ["maillot bleu et short bleu", ""],
+   "Royal IV Brussels A": ["maillot vert et short vert", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "Royal La Chenaie Uccle BC": ["maillot bleu et short bleu", ""],
+   "Royal Linthout BC W.S. A": ["maillot noir et short noir", ""],
+   "Royal UAA Etterbeek A": ["maillot bleu royal et short bleu royal", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Royal Waterloo Basket A": ["maillot vert et short vert", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Speedy MSG": ["maillot bleu et short bleu", ""],
+   "Uccle Europe C": ["maillot blanc et short blanc", ""]
   },
   "BW207": {
+   "ASA Saint-Hubert Boitsfort": ["maillot vert et short vert", ""],
    "Anderlecht BB A": ["maillot blanc et short blanc", "(Jeu de réserve : maillot noir et short noir)"],
-   "Royal Waterloo Basket A": ["maillot vert et short vert", "(Jeu de réserve : maillot blanc et short blanc)"]
+   "Ass.Sp.St.Augustin A": ["maillot noir et short noir liseré magenta", ""],
+   "B.B.C Braine-Le-Château": ["maillot rouge et short rouge", ""],
+   "B55 Academy XL B": ["maillot noir liseré vert et short noir liseré vert", ""],
+   "BC École Européenne B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "BCD Wavre A": ["maillot vert et short vert", ""],
+   "Basket Academy VLV": ["maillot noir et short noir", "(Jeu de réserve : maillot orange et short orange)"],
+   "CRBB The Runners": ["maillot bleu et short bleu", ""],
+   "Fresh Air A": ["maillot orange et short orange", ""],
+   "Genappe Lothier A": ["maillot blanc et short blanc", "(Jeu de réserve : maillot bleu et short bleu)"],
+   "R. Rebond Ottignies-LLN": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
+   "RBC Auderghem A": ["maillot mauve et short mauve", ""],
+   "RBC Éclair B": ["maillot noir avec ligne jaune et short noir avec ligne jaune", "(Jeu de réserve : maillot jaune et short jaune)"],
+   "Royal BC Wezembeek Oppem": ["maillot blanc et short blanc", ""],
+   "Royal Canter Schaerbeek B": ["maillot bordeaux et short bordeaux", ""],
+   "Royal Castors Braine B": ["maillot bleu foncé et short bleu foncé", "(Jeu de réserve : maillot jaune et short bleu foncé)"],
+   "Royal Excelsior Brussels B": ["maillot bleu et short bleu", ""],
+   "Royal IV Brussels A": ["maillot vert et short vert", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "Royal Linthout BC W.S. A": ["maillot noir et short noir", ""],
+   "Royal Nivelles Basketball B": ["maillot rouge et short rouge", ""],
+   "Royal UAA Etterbeek A": ["maillot bleu royal et short bleu royal", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Royal Waterloo Basket A": ["maillot vert et short vert", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Speedy MSG": ["maillot bleu et short bleu", ""],
+   "Uccle Europe C": ["maillot blanc et short blanc", ""]
+  },
+  "BW210": {
+   "Ass.Sp.St.Augustin A": ["maillot noir et short noir liseré magenta", ""],
+   "B.B.C Braine-Le-Château A": ["maillot rouge et short rouge", ""],
+   "B55 Academy XL": ["maillot noir liseré vert et short noir liseré vert", ""],
+   "Basket Academy VLV": ["maillot noir et short noir", "(Jeu de réserve : maillot orange et short orange)"],
+   "CRBB The Runners": ["maillot bleu et short bleu", ""],
+   "R. Rebond Ottignies-LLN E": ["maillot bleu et short bleu", "(Jeu de réserve : maillot jaune et short jaune)"],
+   "RBC Éclair A": ["maillot noir et short noir", "(Jeu de réserve : maillot jaune et short jaune)"],
+   "Royal Excelsior Brussels A": ["maillot bleu et short bleu", ""],
+   "Royal IV Brussels A": ["maillot rouge et short rouge", "(Jeu de réserve : maillot vert et short vert)"],
+   "Royal La Chenaie Uccle BC": ["maillot bleu et short bleu", ""],
+   "Uccle Europe B": ["maillot blanc et short blanc", ""]
   },
   "LU101": {
    "BC Athus A": ["maillot noir et short noir", "(Jeu de réserve : maillot rouge et short rouge)"],
@@ -1438,13 +1650,17 @@
   },
   "LU130": {
    "BC Centre Gaume B": ["maillot gris et vert et short gris et vert", ""],
+   "BC Sarrasins Chantemelle A": ["maillot noir et short noir", ""],
    "Floréal BCCA Neufchâteau B": ["maillot blanc et short blanc", ""],
+   "Legacy BC": ["maillot noir et short noir", "(Jeu de réserve : maillot bleu clair et short bleu clair)"],
    "RB Alliance Arlon B": ["maillot rose et short rose", ""],
    "Rebond Musson": ["maillot bleu et short bleu", ""]
   },
   "LU131": {
    "BC Centre Gaume C": ["maillot gris et vert et short gris et vert", ""],
+   "BC Habay A": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
    "Lorrain Saint Mard": ["maillot bleu et short bleu", ""],
+   "Nuts Bastogne B": ["maillot rouge et short rouge", ""],
    "RBC Libramont A": ["maillot mauve et short mauve", ""]
   },
   "LU132": {
@@ -1460,6 +1676,17 @@
    "Nuts Bastogne A": ["maillot rouge et short rouge", ""],
    "RB Alliance Arlon B": ["maillot rose et short rose", ""],
    "Royal BC Saint-Hubert A": ["maillot orange et short orange", ""]
+  },
+  "LU134": {
+   "BC Centre Gaume C": ["maillot gris et vert et short gris et vert", ""],
+   "BC Habay B": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
+   "BC Sarrasins Chantemelle A": ["maillot noir et short noir", ""],
+   "Floréal BCCA Neufchâteau B": ["maillot blanc et short blanc", ""],
+   "Legacy BC": ["maillot noir et short noir", "(Jeu de réserve : maillot bleu clair et short bleu clair)"],
+   "Nuts Bastogne B": ["maillot rouge et short rouge", ""],
+   "RBC Libramont A": ["maillot mauve et short mauve", ""],
+   "RBC Libramont B": ["maillot mauve et short mauve", ""],
+   "Rebond Musson": ["maillot bleu et short bleu", ""]
   },
   "LU140": {
    "Bertrix Basket": ["maillot bleu et short bleu", ""],
@@ -1493,7 +1720,10 @@
   },
   "LU151": {
    "BC Centre Gaume Tintigny A": ["maillot vert et short vert", ""],
+   "BC Habay B": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
+   "Basket Club Foxes Léglise A": ["maillot orange et noir et short orange et noir", ""],
    "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
+   "Junior Arlonais A": ["maillot noir et short noir", ""],
    "RBC Centre Gaume La Rulles A": ["maillot jaune et short bleu", ""]
   },
   "LU152": {
@@ -1505,6 +1735,8 @@
   },
   "LU153": {
    "BC Centre Gaume Tintigny B": ["maillot vert et short vert", ""],
+   "BC Florenville A": ["maillot jaune ou bleu (réversible) et short jaune", ""],
+   "Basket Saint Mard": ["maillot bleu et short bleu", ""],
    "Junior Arlonais B": ["maillot noir et short noir", ""],
    "Nuts Bastogne B": ["maillot rouge et short rouge", ""],
    "RBC Libramont A": ["maillot mauve et short mauve", ""]
@@ -1513,12 +1745,15 @@
    "BC E St-Léger B": ["maillot rouge et short rouge", ""],
    "Basket Club Foxes Léglise 1": ["maillot orange et noir et short orange et noir", ""],
    "Legacy BC": ["maillot noir et short noir", "(Jeu de réserve : maillot bleu clair et short bleu clair)"],
+   "RB Alliance Arlon B": ["maillot rose et short rose", ""],
    "RBC Libramont B": ["maillot mauve et short mauve", ""]
   },
   "LU155": {
+   "BC Athus": ["maillot noir et short noir", "(Jeu de réserve : maillot rouge et short rouge)"],
    "BC Florenville B": ["maillot jaune ou bleu (réversible) et short jaune", ""],
    "Bertrix Basket": ["maillot bleu et short bleu", ""],
    "RB Alliance Arlon D": ["maillot rose et short rose", ""],
+   "RBC Centre Gaume La Rulles 1": ["maillot jaune et short bleu", ""],
    "RBC Libramont 2": ["maillot mauve et short mauve", ""]
   },
   "LU156": {
@@ -1537,6 +1772,17 @@
    "Rebond Musson B": ["maillot bleu et short bleu", ""],
    "Royal BC Saint-Hubert C": ["maillot orange et short orange", ""]
   },
+  "LU158": {
+   "Basket Club Foxes Léglise A": ["maillot orange et noir et short orange et noir", ""],
+   "RB Alliance Arlon B": ["maillot rose et short rose", ""],
+   "RBC Libramont A": ["maillot mauve et short mauve", ""]
+  },
+  "LU160": {
+   "BC Habay B": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
+   "Junior Arlonais 1": ["maillot noir et short noir", ""],
+   "Junior Arlonais B": ["maillot noir et short noir", ""],
+   "RBC Libramont C": ["maillot mauve et short mauve", ""]
+  },
   "LU170": {
    "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
    "Nuts Bastogne A": ["maillot rouge et short rouge", ""],
@@ -1551,6 +1797,22 @@
    "Nuts Bastogne B": ["maillot rouge et short rouge", ""],
    "RBC Libramont B": ["maillot mauve et short mauve", ""]
   },
+  "LU175": {
+   "BC Centre Gaume Tintigny": ["maillot vert et short vert", ""],
+   "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
+   "Junior Arlonais A": ["maillot noir et short noir", ""],
+   "Nuts Bastogne B": ["maillot rouge et short rouge", ""],
+   "RB Alliance Arlon A": ["maillot rose et short rose", ""],
+   "Rebond Musson A": ["maillot bleu et short bleu", ""]
+  },
+  "LU176": {
+   "BC Florenville": ["maillot jaune ou bleu (réversible) et short jaune", ""],
+   "BC Habay": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
+   "Junior Arlonais 1": ["maillot noir et short noir", ""],
+   "RB Alliance Arlon B": ["maillot rose et short rose", ""],
+   "RBC Centre Gaume La Rulles": ["maillot jaune et short bleu", ""],
+   "Royal BC Saint-Hubert": ["maillot orange et short orange", ""]
+  },
   "LU180": {
    "BC Athus A": ["maillot noir et short noir", "(Jeu de réserve : maillot rouge et short rouge)"],
    "BC Centre Gaume Tintigny": ["maillot vert et short vert", ""],
@@ -1561,8 +1823,10 @@
    "Junior Arlonais B": ["maillot noir et short noir", ""],
    "Lorrain Saint Mard": ["maillot bleu et short bleu", ""],
    "Nuts Bastogne A": ["maillot rouge et short rouge", ""],
+   "Nuts Bastogne B": ["maillot rouge et short rouge", ""],
    "RB Alliance Arlon": ["maillot rose et short rose", ""],
    "RBC Centre Gaume La Rulles A": ["maillot jaune et short bleu", ""],
+   "RBC Centre Gaume La Rulles B": ["maillot jaune et short bleu", ""],
    "RBC Libramont A": ["maillot mauve et short mauve", ""],
    "Rebond Musson A": ["maillot bleu et short bleu", ""],
    "Rebond Musson B": ["maillot bleu et short bleu", ""],
@@ -1571,30 +1835,39 @@
   },
   "LU190": {
    "BC Bomal": ["maillot bleu et short bleu", ""],
+   "BC Centre Gaume Tintigny": ["maillot vert et short vert", ""],
    "BC E St-Léger A": ["maillot rouge et short rouge", ""],
    "BC E St-Léger B": ["maillot rouge et short rouge", ""],
    "BC Habay": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
    "BC Sarrasins Chantemelle": ["maillot jaune et short noir", ""],
+   "Basket Saint Mard": ["maillot bleu et short bleu", ""],
    "Bertrix Basket": ["maillot bleu et short bleu", ""],
    "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
+   "Junior Arlonais A": ["maillot noir et short noir", ""],
    "Nuts Bastogne A": ["maillot rouge et short rouge", ""],
    "RB Alliance Arlon A": ["maillot rose et short rose", ""],
+   "RB Alliance Arlon B": ["maillot rose et short rose", ""],
    "RBC Libramont A": ["maillot mauve et short mauve", ""],
    "RBC Libramont B": ["maillot mauve et short mauve", ""],
    "Rebond Musson A": ["maillot bleu et short bleu", ""],
+   "Rebond Musson B": ["maillot bleu et short bleu", ""],
    "Royal BC Saint-Hubert A": ["maillot orange et short orange", ""]
   },
   "LU195": {
    "BC Athus A": ["maillot noir et short noir", "(Jeu de réserve : maillot rouge et short rouge)"],
    "BC Centre Gaume Tintigny": ["maillot vert et short vert", ""],
    "BC Florenville": ["maillot jaune ou bleu (réversible) et short jaune", ""],
+   "Basket Club Foxes Léglise": ["maillot orange et noir et short orange et noir", ""],
    "Bertrix Basket": ["maillot bleu et short bleu", ""],
    "Floréal BCCA Neufchâteau A": ["maillot blanc et short blanc", ""],
    "Junior Arlonais A": ["maillot noir et short noir", ""],
+   "Junior Arlonais B": ["maillot noir et short noir", ""],
    "Nuts Bastogne A": ["maillot rouge et short rouge", ""],
    "Nuts Bastogne B": ["maillot rouge et short rouge", ""],
    "RB Alliance Arlon A": ["maillot rose et short rose", ""],
    "RB Alliance Arlon B": ["maillot rose et short rose", ""],
+   "RBC Centre Gaume La Rulles A": ["maillot jaune et short bleu", ""],
+   "RBC Centre Gaume La Rulles B": ["maillot jaune et short bleu", ""],
    "RBC Libramont A": ["maillot mauve et short mauve", ""],
    "RBC Libramont B": ["maillot mauve et short mauve", ""],
    "Rebond Musson A": ["maillot bleu et short bleu", ""],
@@ -1774,6 +2047,17 @@
    "Royal BC Maillen A": ["maillot mauve et blanc et short mauve et blanc", ""],
    "Royal CS Natoye D": ["maillot jaune et short jaune", "(Jeu de réserve : maillot bleu et short jaune)"]
   },
+  "NA122": {
+   "BC Boninne D": ["maillot jaune et short jaune", ""],
+   "BC Fraire-Philippeville A": ["maillot noir et rouge et short noir et rouge", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "BC Sombreffe A": ["maillot bleu et blanc et short bleu et blanc", ""],
+   "Cerfontaine B.C. A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "J.S.La Plante B": ["maillot noir et short noir", ""],
+   "Profondeville Sharks B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot r2 hommes - noir (à domicile) et short r2 hommes - noir (à domicile))"],
+   "RBC Ciney D": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Éghezée A": ["maillot bleu et short bleu", ""],
+   "Royal BC Maillen B": ["maillot mauve et blanc et short mauve et blanc", ""]
+  },
   "NA125": {
    "BC Boninne E": ["maillot jaune et short jaune", ""],
    "BC Fernelmont B": ["maillot rouge et short rouge", ""],
@@ -1810,8 +2094,19 @@
    "RBC Ciney A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "Royal Gallia BC Beez A": ["maillot rouge et short rouge", ""]
   },
+  "NA161": {
+   "BC Malonne": ["maillot vert et short vert", ""],
+   "J.S.La Plante": ["maillot noir et short noir", ""],
+   "NBCLB A": ["maillot blanc et bleu et short bleu", ""],
+   "R.B.C. Belgrade A": ["maillot vert et short vert", ""],
+   "RBB Gembloux A": ["maillot blanc et short noir", ""]
+  },
   "NA178": {
+   "BC Boninne A": ["maillot jaune et short jaune", ""],
+   "BC Boninne B": ["maillot jaune et short jaune", ""],
    "BC Marche": ["maillot vert et short vert", ""],
+   "BC Sombreffe": ["maillot bleu et blanc et short bleu et blanc", ""],
+   "Basket Namur Capitale A": ["maillot rouge et short rouge", ""],
    "RBC Ciney": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "RBC Erpent A": ["", ""],
    "RBC Libramont": ["maillot mauve et short mauve", ""]
@@ -2057,6 +2352,14 @@
    "BC Rochefort": ["maillot rouge et short rouge", ""],
    "RBC Ciney B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
    "RBC Éghezée": ["maillot bleu et short bleu", ""]
+  },
+  "NA663": {
+   "AS Mazy-Spy": ["maillot noir et short noir", ""],
+   "J.S.La Plante": ["maillot noir et short noir", ""],
+   "Profondeville Sharks A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot r2 hommes - noir (à domicile) et short r2 hommes - noir (à domicile))"],
+   "R.B.C. Belgrade B": ["maillot vert et short vert", ""],
+   "RUS Mariembourg A": ["maillot blanc et short blanc", ""],
+   "Royal CS Natoye B": ["maillot jaune et short jaune", "(Jeu de réserve : maillot bleu et short jaune)"]
   },
   "NAHSE11AA": {
    "Antwerp Giants B": ["maillot rouge et short rouge", ""],
