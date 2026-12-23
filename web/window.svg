@@ -8,7 +8,7 @@
     <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
   </defs>
   <!-- Two rows of panes, high up in a sports hall, thrown on the wall at an angle. -->
-  <g filter="url(#soft)" fill="url(#fall)" transform="skewY(17)">
+  <g filter="url(#soft)" fill="url(#fall)" transform="skewY(7)">
     <path d="M-60 60h190v330H-60zM162 60h190v330H162zM384 60h190v330H384z"/>
     <path d="M-60 428h190v330H-60zM162 428h190v330H162zM384 428h190v330H384z"/>
   </g>

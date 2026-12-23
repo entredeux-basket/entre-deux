@@ -4,13 +4,14 @@
 #
 # To try things out first, use "Essayer d'autres couleurs" at the bottom of the website.
 
-palette = "https://coolors.co/1e212b-4d8b31-ffc800-ff8427-ffffff"
+palette = "https://coolors.co/de9151-f34213-2e2e3a-bc5d2e-bbb8b2"
 gradient = false
 
 [colours]
-wall = 5
-shade = 1
-light = 3
-text = 1
-ball = 4
+wall = 2
+shade = 3
+light = 5
+text = 3
+ball = 1
+
 
