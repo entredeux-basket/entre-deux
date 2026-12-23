@@ -1,0 +1,21 @@
+{"id": 6495, "code": "NA207", "name": "Coupe U16 Messieurs", "read": "2026-12-23", "matches": [
+{"number": "NA207007", "series": "Coupe U16 Messieurs", "home": "RBC Loyers B", "away": "Royal BC Maillen", "round": "1", "date": "2026-09-26", "time": "13:00", "venue": "HO de Loyers", "score": "48-71"},
+{"number": "NA207003", "series": "Coupe U16 Messieurs", "home": "RBC Ciney A", "away": "RBC Ciney B", "round": "1", "date": "2026-09-26", "time": "13:15", "venue": "Salle Joseph Laloux", "score": "161-18"},
+{"number": "NA207001", "series": "Coupe U16 Messieurs", "home": "RBC Éghezée", "away": "BC Fraire-Philippeville B", "round": "1", "date": "2026-09-26", "time": "16:00", "venue": "HO d'Eghezée", "score": "46-82"},
+{"number": "NA207009", "series": "Coupe U16 Messieurs", "home": "Andenne Basket A", "away": "BC Rochefort", "round": "1", "date": "2026-09-26", "time": "16:00", "venue": "Andenne Arena", "score": "68-27"},
+{"number": "NA207005", "series": "Coupe U16 Messieurs", "home": "AS Mazy-Spy", "away": "RBC Loyers A", "round": "1", "date": "2026-09-27", "time": "12:00", "venue": "HO Jemeppe-sur-Sambre", "score": "61-32"},
+{"number": "NA207018", "series": "Coupe U16 Messieurs", "home": "RBC Ciney A", "away": "RBB Gembloux A", "round": "2", "date": "2026-10-31", "time": "12:15", "venue": "Salle Joseph Laloux", "score": "13-12"},
+{"number": "NA207017", "series": "Coupe U16 Messieurs", "home": "BC Fraire-Philippeville B", "away": "BC Malonne", "round": "2", "date": "2026-10-31", "time": "13:00", "venue": "CS Philippeville", "score": "90-26"},
+{"number": "NA207023", "series": "Coupe U16 Messieurs", "home": "BC Marche A", "away": "Royal Herbuchenne Dinant B", "round": "2", "date": "2026-10-31", "time": "14:00", "venue": "AR de Marche", "score": "94-34"},
+{"number": "NA207021", "series": "Coupe U16 Messieurs", "home": "Andenne Basket A", "away": "RUS Mariembourg A", "round": "2", "date": "2026-10-31", "time": "15:00", "venue": "Andenne Arena", "score": "20-0", "status": "forfait"},
+{"number": "NA207024", "series": "Coupe U16 Messieurs", "home": "BC Fernelmont A", "away": "Ramillies BC", "round": "2", "date": "2026-10-31", "time": "15:00", "venue": "Hall Sportif de Fernelmont", "score": "49-55"},
+{"number": "NA207022", "series": "Coupe U16 Messieurs", "home": "RBC Erpent A", "away": "BC Marche B", "round": "2", "date": "2026-11-01", "time": "09:00", "venue": "Salle du Collège N-D de la Paix", "score": "139-37"},
+{"number": "NA207020", "series": "Coupe U16 Messieurs", "home": "Royal BC Maillen", "away": "Royal Gallia BC Beez A", "round": "2", "date": "2026-11-01", "time": "11:00", "venue": "CS Maillen", "score": "64-43"},
+{"number": "NA207019", "series": "Coupe U16 Messieurs", "home": "AS Mazy-Spy", "away": "RBB Gembloux B", "round": "2", "date": "2026-11-01", "time": "11:30", "venue": "HO Jemeppe-sur-Sambre", "score": "150-17"},
+{"number": "NA207025", "series": "Coupe U16 Messieurs", "home": "RBC Ciney A", "away": "Royal BC Maillen", "round": "3", "date": "2027-01-18", "venue": "Salle Joseph Laloux"},
+{"number": "NA207026", "series": "Coupe U16 Messieurs", "home": "Ramillies BC", "away": "BC Fraire-Philippeville B", "date": "2027-01-18", "venue": "HS Ramillies"},
+{"number": "NA207028", "series": "Coupe U16 Messieurs", "home": "BC Marche A", "away": "RBC Erpent A", "round": "3", "date": "2027-01-23", "time": "13:00", "venue": "AR de Marche"},
+{"number": "NA207027", "series": "Coupe U16 Messieurs", "home": "AS Mazy-Spy", "away": "Andenne Basket A", "round": "3", "date": "2027-01-24", "time": "11:00", "venue": "HO Jemeppe-sur-Sambre"},
+{"number": "NA207030", "series": "Coupe U16 Messieurs", "home": "Vainqueur NA207027", "away": "Vainqueur NA207028", "round": "4", "date": "2027-03-08"},
+{"number": "NA207029", "series": "Coupe U16 Messieurs", "home": "Vainqueur NA207025", "away": "Vainqueur NA207026", "round": "4", "date": "2027-06-08"}
+]}

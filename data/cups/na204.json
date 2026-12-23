@@ -1,0 +1,11 @@
+{"id": 6492, "code": "NA204", "name": "Coupe U19 Dames", "read": "2026-12-23", "matches": [
+{"number": "NA204002", "series": "Coupe U19 Dames", "home": "Cerfontaine B.C. A", "away": "Royal BC Maillen A", "round": "1", "date": "2026-10-31", "time": "14:00", "venue": "HO du Fouery", "score": "44-72"},
+{"number": "NA204001", "series": "Coupe U19 Dames", "home": "Royal BC Maillen B", "away": "BC Marche", "round": "1", "date": "2026-10-31", "time": "14:30", "venue": "CS Maillen", "score": "41-72"},
+{"number": "NA204003", "series": "Coupe U19 Dames", "home": "BC Fernelmont A", "away": "BC Boninne A", "round": "1", "date": "2026-10-31", "time": "17:00", "venue": "Hall Sportif de Fernelmont", "score": "22-110"},
+{"number": "NA204012", "series": "Coupe U19 Dames", "home": "NBCLB", "away": "RBC Éghezée", "round": "2", "date": "2027-01-18", "venue": "Hall Sportif de La Bruyère", "score": "0-20", "status": "forfait"},
+{"number": "NA204010", "series": "Coupe U19 Dames", "home": "Royal BC Maillen A", "away": "Ramillies BC", "round": "2", "date": "2027-01-23", "time": "10:30", "venue": "CS Maillen"},
+{"number": "NA204011", "series": "Coupe U19 Dames", "home": "BC Marche", "away": "RBB Gembloux", "round": "2", "date": "2027-01-23", "time": "15:00", "venue": "AR de Marche"},
+{"number": "NA204009", "series": "Coupe U19 Dames", "home": "BC Boninne A", "away": "RBC Ciney C", "round": "2", "date": "2027-01-24", "time": "11:00", "venue": "CS de Beez"},
+{"number": "NA204013", "series": "Coupe U19 Dames", "home": "Vainqueur NA204009", "away": "Vainqueur NA204010", "round": "3", "date": "2027-03-08"},
+{"number": "NA204014", "series": "Coupe U19 Dames", "home": "Vainqueur NA204011", "away": "RBC Éghezée", "date": "2027-03-08"}
+]}
