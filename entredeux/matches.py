@@ -16,8 +16,8 @@ STATUSES = {"ARR": "arrêté", "REM": "remis", "NJ": "non joué"}
 class Match:
     number: str
     series: str
-    home: str
-    away: str
+    home: str = ""  # both are empty in a cup match, until the draw
+    away: str = ""
     round: str = ""
     date: str = ""  # 2027-01-08, empty as long as nothing is planned
     time: str = ""  # 19:00
@@ -30,7 +30,10 @@ class Match:
 
     @classmethod
     def from_row(cls, row: dict) -> Match:
-        day = row["date"] and datetime.strptime(row["date"], "%d/%m/%Y").date().isoformat()
+        # A match that was given to a team without being played has dashes for a date and a time.
+        day, time = (row[name].strip("-") for name in ("date", "time"))
+        if day:
+            day = datetime.strptime(day, "%d/%m/%Y").date().isoformat()
         score = re.match(r"(\d+) - (\d+)", row["score"])
         # 0-0 is how a friendly shows up when nobody entered the result.
         points = "-".join(score.groups()) if score and any(map(int, score.groups())) else ""
@@ -47,7 +50,7 @@ class Match:
             away=row["away"],
             round=row["round"],
             date=day,
-            time="" if row["time"] == "00:00" else row["time"],
+            time="" if time == "00:00" else time,
             venue=row["venue"],
             score=points,
             status=status,

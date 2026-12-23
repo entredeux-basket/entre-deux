@@ -97,8 +97,8 @@ function showTeam(wanted) {
   remember();
 }
 
-const isOver = (entry) => entry.date && (entry.date < today || Boolean(entry.score));
-const moment = ({ date, time }) => `${date || "9999"} ${time ?? ""}`;
+const isOver = (entry) => Boolean(entry.score) || (entry.date && entry.date < today);
+const moment = ({ date, time, score }) => `${date || (score ? "0000" : "9999")} ${time ?? ""}`;
 const byDate = (a, b) => moment(a).localeCompare(moment(b));
 
 // Teams, first by age, then within an age
@@ -117,7 +117,7 @@ function showTiles() {
   $("groups").replaceChildren(...groups.map((group) =>
     tile(group, group === team.group, pick(current.teams.find((team) => team.group === group)))));
   $("variants").replaceChildren(...(within.length > 1 ? within : []).map((other) =>
-    tile(other.variant || "seule", other === team, pick(other))));
+    tile(other.variant || other.group, other === team, pick(other))));
 }
 
 // The net on the wall moves when a team is picked.

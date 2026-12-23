@@ -54,6 +54,33 @@ def test_both_teams_withdrew():
     assert (last.home.team, last.home.before.winner) == ("", "")
 
 
+def test_match_given_without_being_played():
+    given = Match("NA202002", "Coupe Dames", "A", "B", score="20-0")
+    first = match(1, "C", "D", "50-40", day="2026-08-22")
+    (last,) = draw([match(33, "C", "A", day="2026-09-26"), given, first])
+    assert [side.before.match for side in last.sides] == [first, given]
+
+
+def test_going_through_without_an_opponent():
+    alone = match(2, "Vainqueur NA202001", "A", day="2026-09-21")
+    (last,) = draw([alone, match(3, "A", "B", "60-50")])
+    assert last.home.before.match == alone
+    assert last.home.before.is_over
+
+
+def test_a_club_that_changes_letter():
+    """BC Malonne A won its match, and the draw then calls it BC Malonne B."""
+    won = match(1, "BC Malonne A", "Ramillies BC", "87-12", day="2026-09-01", round="3")
+    (last,) = draw([won, match(2, "RBC Ciney B", "BC Malonne B", round="4")])
+    assert last.away.before.match == won
+    assert last.away.before.winner == "BC Malonne A"
+
+
+def test_two_teams_of_a_club_in_the_same_round():
+    ties = [match(n, f"BC Malonne {'ABC'[n]}", f"RBC {n}", "60-50", round="1") for n in range(3)]
+    assert len(draw(ties)) == 3
+
+
 def test_round_that_is_still_to_be_drawn():
     ties = draw([match(n, f"Home {n}", f"Away {n}", "60-50") for n in range(4)])
     assert len(ties) == 4
@@ -87,6 +114,7 @@ def test_reads_a_cup_only_when_needed(cup):
 
 def test_saves_and_loads(cup, tmp_path):
     path = tmp_path / "cups" / "na202.json"
+    cup.matches.append(match(63, "", "", day="2027-04-05"))  # a final before the draw
     cups.save(path, cup)
     assert cups.load(path) == cup
     assert len(path.read_text(encoding="utf-8").splitlines()) == len(cup.matches) + 2

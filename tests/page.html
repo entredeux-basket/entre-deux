@@ -64,6 +64,8 @@
 
   if (parameters.get("serie_id") === "6450") {
     const matches = await (await fetch("coupe-dames.json")).json();
+    // The real page also shows the places that nobody takes.
+    matches.push({ ...matches[0], number: "NA202001", home: "bye-1", away: "bye-2" });
     document.getElementById("lists").innerHTML = block("Calendrier complet", matches, "CNAMD");
   }
 

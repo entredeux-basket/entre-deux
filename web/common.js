@@ -56,7 +56,7 @@ const dayOnly = format({ day: "numeric", month: "short" });
 // A cup match that is not planned yet only has the week it will be played in.
 
 export function formatDay(match) {
-  if (!match.date) return "à fixer";
+  if (!match.date) return match.score ? "non joué" : "à fixer";
   return match.week ? `sem. du ${dayOnly(match.date)}` : shortDay(match.date);
 }
 

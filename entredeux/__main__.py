@@ -62,7 +62,11 @@ def main(arguments: list[str] | None = None) -> int:
                 if not refresh(website, club, now):
                     failed.add(club["id"])
             for ours in cup_matches().values():
-                refresh_cup(website, ours, now.date())
+                try:
+                    refresh_cup(website, ours, now.date())
+                except Exception:
+                    # Whatever we find in a cup, it must not hold back the calendars.
+                    log.exception("%s: not read", ours[0].series)
 
     clubs = [
         Club(**club, matches=load(matches_file(club)), up_to_date=club["id"] not in failed)
@@ -134,7 +138,7 @@ def refresh_cup(website: Website, ours: list[Match], today: date) -> None:
     code, name = cups.code(ours[0]), ours[0].series
     path = cup_file(code)
     known = cups.load(path)
-    if known and known.matches[0].season != ours[0].season:
+    if known and cups.season(known.matches) != cups.season(ours):
         known = None  # last year's cup had the same code, but it was another series
     if known and not cups.is_outdated(known, ours, today):
         return

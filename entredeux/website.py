@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import shutil
 from dataclasses import dataclass
 from datetime import datetime
@@ -14,6 +15,8 @@ from .cups import Cup
 from .ics import calendar, day_event, full_venue, match_event
 from .matches import Match
 from .teams import Fixture, Team, by_team, is_provisional, slug
+
+log = logging.getLogger(__name__)
 
 PAGE = Path(__file__).resolve().parent.parent / "web"
 
@@ -49,8 +52,14 @@ def build(
     rounds: dict[str, str] = {}
     (target / "coupes").mkdir()
     for cup in followed_cups:
-        rounds |= cups.round_names(cup)
-        content = {**cups.describe(cup), "source": series_url(cup.id)}
+        try:
+            names, tree = cups.round_names(cup), cups.describe(cup)
+        except Exception:
+            # Same here: the calendars matter more than the trees.
+            log.exception("%s: no tree", cup.name)
+            continue
+        rounds |= names
+        content = {**tree, "source": series_url(cup.id)}
         _write_json(target / "coupes" / f"{cup.code.lower()}.json", content)
     for club in clubs:
         _write_club(target / club.folder, club, events, rounds)

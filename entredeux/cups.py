@@ -15,7 +15,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from .matches import Match, from_rows, to_lines
-from .teams import Series, is_provisional
+from .teams import Series, is_provisional, split_name
 
 TEAM = re.compile(r"(?P<name>.*?)(?: \(\+(?P<bonus>\d+)\))?")
 WINNER_OF = re.compile(r"Vainqueur (\w+)")
@@ -41,6 +41,10 @@ class Cup:
     matches: list[Match]
 
 
+def season(matches: list[Match]) -> int | None:
+    return next((match.season for match in matches if match.date), None)
+
+
 def code(match: Match) -> str:
     return match.number[:-3]
 
@@ -61,12 +65,11 @@ def is_outdated(cup: Cup, ours: list[Match], today: date) -> bool:
         return True
     if cup.read == today.isoformat():
         return False
-    unplayed = [
-        match.date for match in cup.matches if not match.score and match.status in ("", "remis")
-    ]
-    if any(day and day <= today.isoformat() for day in unplayed):
+    ties = [tie for ties in rounds(draw(cup.matches)) for tie in ties]
+    waiting = [tie.match.date for tie in ties if tie.match and not tie.is_over]
+    if any(day and day <= today.isoformat() for day in waiting):
         return True
-    return bool(unplayed) and today - date.fromisoformat(cup.read) >= timedelta(days=7)
+    return bool(waiting) and today - date.fromisoformat(cup.read) >= timedelta(days=7)
 
 
 def _differs(known: Match | None, match: Match) -> bool:
@@ -100,6 +103,12 @@ class Tie:
         return home, away
 
     @property
+    def is_over(self) -> bool:
+        """Even without a score, when one of the teams already plays the next round."""
+        decided = self.match and (self.match.score or self.match.status in ("forfait", "non joué"))
+        return bool(decided or self.qualified)
+
+    @property
     def winner(self) -> str:
         if self.qualified is not None:
             return self.qualified
@@ -111,16 +120,14 @@ class Tie:
 
 def draw(matches: list[Match]) -> list[Tie]:
     """Link the matches together, and return those of the last round we know about."""
-    ties = [
-        Tie(match, _side(match.home), _side(match.away))
-        for match in sorted(matches, key=lambda match: (match.date, match.time, match.number))
-    ]
+    ties = [Tie(match, _side(match.home), _side(match.away)) for match in _in_order(matches)]
     numbered = {tie.match.number: tie for tie in ties}
     last: list[Tie] = list(ties)  # those that do not lead to another match
 
-    def link(tie: Tie, side: Side, before: Tie) -> None:
+    def link(side: Side, before: Tie) -> None:
         side.before = before
-        before.qualified = side.team
+        if not side.team or side.team in [other.team for other in before.sides]:
+            before.qualified = side.team
         last.remove(before)
 
     for tie in ties:
@@ -129,9 +136,11 @@ def draw(matches: list[Match]) -> list[Tie]:
                 before = numbered.get(announced[1])
                 side.team = before.winner if before else ""
             else:
-                before = next((old for old in _earlier(ties, tie) if old.winner == side.team), None)
+                before = next(
+                    (old for old in _earlier(ties, tie) if _went_through(old, side)), None
+                )
             if before in last and before is not tie:
-                link(tie, side, before)
+                link(side, before)
 
     # Some sides are left blank: in a final that was planned before anything else, or when both
     # teams of the previous match withdrew and their opponent went through.
@@ -142,7 +151,14 @@ def draw(matches: list[Match]) -> list[Tie]:
             for side, before in zip(blank, reversed(waiting), strict=True):
                 if not tie.match.score:
                     side.team = before.winner
-                link(tie, side, before)
+                link(side, before)
+
+    # Now and then a club goes on with another letter than the one it won with.
+    for tie in ties:
+        for side in tie.sides:
+            waiting = [old for old in last if _same_club_a_round_before(old, tie, side)]
+            if not side.before and len(waiting) == 1:
+                link(side, waiting[0])
 
     last = _latest_round(last)
     if len(last) == 2:
@@ -152,6 +168,29 @@ def draw(matches: list[Match]) -> list[Tie]:
             side.before = before
         return [final]
     return last
+
+
+def _went_through(tie: Tie, side: Side) -> bool:
+    return side.team in [other.team for other in tie.sides] and tie.winner in ("", side.team)
+
+
+def _same_club_a_round_before(old: Tie, tie: Tie, side: Side) -> bool:
+    rounds = (old.match.round, tie.match.round)
+    return (
+        all(number.isdigit() for number in rounds)
+        and int(rounds[0]) == int(rounds[1]) - 1
+        and split_name(old.winner)[0] == split_name(side.team)[0] != ""
+    )
+
+
+def _in_order(matches: list[Match]) -> list[Match]:
+    """By date. Matches without one go next to the previous number, which is in the same round."""
+    day = ""
+    placed = []
+    for match in sorted(matches, key=lambda match: match.number):
+        day = match.date or day
+        placed.append((day, match.time, match.number, match))
+    return [match for *_, match in sorted(placed, key=lambda item: item[:3])]
 
 
 def _latest_round(last: list[Tie]) -> list[Tie]:
@@ -238,6 +277,7 @@ def _describe_tie(tie: Tie) -> dict:
             "week": waiting,
             "venue": match.venue,
             "status": match.status,
+            "over": tie.is_over,
         }
     return facts
 

@@ -11,6 +11,11 @@ def pick(matches, number):
     return next(match for match in matches if match.number == number)
 
 
+def test_a_match_given_without_being_played(rows):
+    match = Match.from_row({**rows[0], "date": "-", "time": "-", "score": "20 - 0"})
+    assert (match.date, match.time, match.score) == ("", "", "20-0")
+
+
 def test_scores_and_statuses(matches):
     assert pick(matches, "NA121037").score == "57-56"
     assert pick(matches, "NA121073").score == ""

@@ -12,7 +12,6 @@ const follow = $("team"); // the team whose path is lit
 
 // The data is a tree, from the final back to the first round. `round` counts from the first one.
 
-const isOver = (tie) => tie.home.points !== null || !["", "remis"].includes(tie.status ?? "");
 const sides = (tie) => [tie.home, tie.away];
 
 function* walk(tie, round) {
@@ -38,7 +37,7 @@ function branch(tie, round) {
   }
   const plate = element("article", { className: "tie", tie, round }, ...sides(tie).map((side) => line(tie, side)));
   if (tie.date) plate.append(element("p", { className: "when" }, ...when(tie)));
-  plate.classList.toggle("open", !isOver(tie));
+  plate.classList.toggle("open", !tie.over);
   plate.classList.toggle("empty", sides(tie).every(({ team }) => !team));
   plate.style.viewTransitionName = `tie-${tie.number ?? "final"}`;
   item.append(plate);
@@ -49,7 +48,7 @@ function line(tie, side) {
   // Names can be cut short, but never the letter of the team.
   const [, name, letter = ""] = side.team.match(/^(.*?)( \w)?$/);
   const button = element("button", { type: "button", disabled: !side.team, title: side.team },
-    element("span", {}, name || (isOver(tie) ? "aucune équipe" : "")), letter.trim());
+    element("span", {}, name || (tie.over ? "aucune équipe" : "")), letter.trim());
   if (side.bonus) button.append(element("small", { title: "Points d'avance au départ" }, `+${side.bonus}`));
   button.addEventListener("click", () => {
     choose(follow, follow.value === side.team ? "" : side.team);
@@ -57,12 +56,12 @@ function line(tie, side) {
   });
   const points = element("span", {}, side.points ?? "");
   const text = element("p", { className: side.won ? "won" : "", side }, button, points);
-  text.classList.toggle("out", isOver(tie) && !side.won);
+  text.classList.toggle("out", tie.over && !side.won);
   return text;
 }
 
 function when(tie) {
-  const day = [formatDay(tie), tie.time && !isOver(tie) && ` à ${tie.time}`, tie.status && `, ${tie.status}`];
+  const day = [formatDay(tie), tie.time && !tie.over && ` à ${tie.time}`, tie.status && `, ${tie.status}`];
   return [element("span", {}, ...day.filter(Boolean)), element("span", {}, tie.venue ?? "")];
 }
 
@@ -149,7 +148,7 @@ function reveal() {
 // Where the cup stands
 
 function state() {
-  const left = ties.filter(([tie]) => !isOver(tie));
+  const left = ties.filter(([tie]) => !tie.over);
   if (!left.length) {
     const winner = sides(cup.ties[0]).find(({ won }) => won);
     return winner ? `Victoire de ${winner.team}.` : "";
@@ -163,8 +162,8 @@ function state() {
 
 // Start with the last round that was played, and what comes next. The rest is one click away.
 function firstRound() {
-  const played = ties.filter(([tie]) => isOver(tie)).map(([, round]) => round);
-  const open = ties.filter(([tie]) => !isOver(tie)).map(([, round]) => round);
+  const played = ties.filter(([tie]) => tie.over).map(([, round]) => round);
+  const open = ties.filter(([tie]) => !tie.over).map(([, round]) => round);
   return open.length ? Math.max(0, Math.min(...open) - 1) : Math.max(0, Math.max(...played) - 3);
 }
 

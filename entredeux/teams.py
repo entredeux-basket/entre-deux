@@ -26,7 +26,7 @@ WOMEN = re.compile(r"dames|filles|women|\bDD\b|\bCSD\b|\bTDW|U\d+ ?[DF]\b", re.I
 MEN = re.compile(r"hommes|messieurs|gar[cç]ons|\bmen\b|\bHH\b|\bMM\b|\bCSH\b|U\d+ ?[HG]\b", re.I)
 
 # Club, letter if it has several teams, then the head start given in some cup matches.
-TEAM_NAME = re.compile(r"(.+?)(?: ([A-Z]|\d))?(?: \(\+\d+\))?")
+TEAM_NAME = re.compile(r"(.*?)(?: ([A-Z]|\d))?(?: \(\+\d+\))?")
 
 
 @dataclass(frozen=True)

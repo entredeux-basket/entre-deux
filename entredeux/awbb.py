@@ -62,6 +62,8 @@ PAUSE = 10
 # Milliseconds to wait for a page to fill itself in.
 PATIENCE = 45_000
 
+BYE = re.compile(r"bye\b", re.I)
+
 READ_MATCHES = Path(__file__).with_name("read_matches.js").read_text(encoding="utf-8")
 
 # The page lists every match twice, once by date and once by series, and fills both lists
@@ -113,14 +115,19 @@ class Website:
             if tables and not rows:
                 return []
             raise
-        return [Match.from_row(row) for row in self._page.evaluate(READ_MATCHES, "series")]
+        return self._matches("series")
 
     def read_series(self, series_id: int, name: str) -> list[Match]:
         """Every match of a series. On its own, a series only shows up in the list by date."""
         self._open(series_url(series_id))
         self._page.locator("tr.bps-game-row").first.wait_for(state="attached")
-        rows = self._page.evaluate(READ_MATCHES, "dates")
-        return [Match.from_row({**row, "series": name}) for row in rows]
+        return self._matches("dates", series=name)
+
+    def _matches(self, shown: str, **known: str) -> list[Match]:
+        rows = self._page.evaluate(READ_MATCHES, shown)
+        matches = [Match.from_row({**row, **known}) for row in rows]
+        # An uneven cup is filled up with teams such as "bye-1", which do not exist.
+        return [match for match in matches if not (BYE.match(match.home) or BYE.match(match.away))]
 
     def _open(self, url: str) -> None:
         time.sleep(max(0.0, self._next_visit - time.monotonic()))

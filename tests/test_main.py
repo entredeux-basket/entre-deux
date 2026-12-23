@@ -53,6 +53,15 @@ def test_an_unknown_club_does_not_stop_the_others(project):
     assert (project / "dist/bc-fernelmont/dames-a.ics").exists()
 
 
+def test_a_strange_cup_does_not_hold_back_the_calendars(project, monkeypatch):
+    def strange(*args):
+        raise ValueError("time data '-' does not match format '%d/%m/%Y'")
+
+    monkeypatch.setattr(Website, "read_series", strange)
+    assert cli.main(["--add", "BC Fernelmont"]) == 0
+    assert (project / "dist/bc-fernelmont/dames-a.ics").exists()
+
+
 def test_keeps_the_last_matches_when_reading_fails(project, rows, monkeypatch):
     def broken(*args):
         raise BrowserError("page introuvable")
