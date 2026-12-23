@@ -57,7 +57,7 @@ jobs:
     timeout-minutes: 60
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
 
     steps:
       - uses: actions/checkout@v7
@@ -100,6 +100,15 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v5
         id: deploy
+        continue-on-error: true
+
+      # GitHub does not always see right away what the previous step has just sent.
+      - name: Wait before another try
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - uses: actions/deploy-pages@v5
+        id: retry
+        if: steps.deploy.outcome == 'failure'
 
       - name: Answer the requests
         if: always() && needs.requests.outputs.clubs != ''
@@ -107,8 +116,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REQUESTS: ${{ needs.requests.outputs.clubs }}
           NEW: ${{ github.event.issue.number }}
-          DEPLOYED: ${{ steps.deploy.outcome }}
-          PAGE: ${{ steps.deploy.outputs.page_url }}
+          DEPLOYED: ${{ steps.retry.outcome == 'success' && 'success' || steps.deploy.outcome }}
+          PAGE: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           while IFS=$'\t' read -r issue club; do

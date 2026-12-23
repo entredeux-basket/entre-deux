@@ -276,11 +276,11 @@ b { font-weight: 640; }
 /* Safari stretches them without a size. */
 .rows svg { position: absolute; top: 0.6rem; left: 0; width: 1.25rem; height: 1.25rem; }
 
-.rows .shirt { top: 0.4rem; width: 1.4rem; height: 1.6rem; }
-
 .rows a { text-decoration: none; }
 
 .rows a:hover { text-decoration: underline; }
+
+.rows span { text-wrap: balance; }
 
 .rows small { display: block; color: var(--faded); font-size: 0.875rem; }
 
@@ -402,16 +402,16 @@ tbody th span { display: flex; align-items: center; gap: 0.6rem; }
 
 .columns small { font-size: 0.8125rem; font-stretch: 84%; overflow-wrap: anywhere; }
 
-/* A won match lights up, like those along the path of the ball. */
+/* A won match lights up. */
 .columns button::after { content: ""; width: 0.55rem; aspect-ratio: 1; margin-top: auto; border: 1.5px solid var(--faded); border-radius: 50%; }
 
-.columns .gagné button::after { border-color: var(--glow); background: var(--glow); box-shadow: 0 0 7px var(--glow); }
+.columns .gagné button::after { border-color: #fff; background: #fff; box-shadow: 0 0 7px rgb(255 255 255 / 0.8); }
 
 footer { max-width: 47rem; padding: 3rem clamp(1rem, 3vw, 2.5rem) 2rem; color: var(--faded); font-size: 0.875rem; }
 
 .open footer { max-width: none; width: min(100%, 26rem + 34rem + clamp(2rem, 5vw, 4.5rem) + 2rem); margin-inline: auto; padding-inline: 1rem; }
 
-footer p + p { margin-top: 0.5rem; }
+footer p + p { margin-top: 1.3rem; }
 
 footer p { max-width: 44rem; }
 
@@ -566,13 +566,11 @@ footer button:first-child { margin-left: 0; }
 
 .teams small { color: var(--faded); font-size: 0.875rem; font-stretch: 92%; line-height: 1.35; }
 
-.teams small span { display: block; }
-
-.teams small span + span { margin-top: 0.2rem; }
-
 .teams .clock { margin: 0; font-size: 2.7rem; line-height: 46px; white-space: nowrap; }
 
 .teams .clock.words { font-size: 1.4rem; }
+
+.team h2 span { display: flex; align-items: center; gap: 0.7rem; }
 
 .people li { display: flex; align-items: baseline; gap: 0.7rem; padding: 0.4rem 0; border-top: 1px solid var(--rule); }
 

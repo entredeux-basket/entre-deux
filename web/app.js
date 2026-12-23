@@ -324,7 +324,7 @@ function showSheet(match) {
       points: points[index],
       won: points[index] > points[1 - index],
       kits: current.shirts[match.code]?.[plain(name)],
-      notes: row && hasPoints(row) && row.played ? [`${ordinal(row.rank)} avec ${row.points} points`] : [],
+      note: row && hasPoints(row) && row.played ? `${ordinal(row.rank)} avec ${row.points} points` : "",
     };
   });
   const title = [match.competition, match.round && match.kind === "coupe" && match.round];

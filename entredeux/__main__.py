@@ -48,7 +48,7 @@ SPARE_TIME = 10 * 60
 LONG_SILENCE = timedelta(days=1)
 
 # Matches to open on a page, at most, to learn about shirts and addresses.
-SHEETS_PER_PAGE = 25
+SHEETS_PER_PAGE = 40
 
 log = logging.getLogger("entredeux")
 
@@ -231,9 +231,14 @@ def extra_readings(website: Website, today: date) -> list[tuple[str, Callable[[]
         known = known_ranking(code, ours)
         if rankings.is_outdated(known, today):
             reading = (ours[0].series, partial(refresh_ranking, website, ours, today))
-            old.append((known.read if known else "", reading))
-    old.sort(key=lambda item: item[0])
-    return [*news, *(reading for _, reading in old), *bare]
+            old.append((known.read if known else "", _youth(ours[0]), reading))
+    old.sort(key=lambda item: item[:2])
+    return [*news, *(reading for *_, reading in old), *bare]
+
+
+def _youth(match: Match) -> int:
+    """To start with the seniors, whose pages are the most visited."""
+    return -Series.parse(match.series).ages[0]
 
 
 def known_cup(code: str, ours: list[Match]) -> Cup | None:
@@ -253,7 +258,7 @@ def read_sheets(website: Website, matches: list[Match]) -> None:
     known.start(cups.season(matches))
     left = SHEETS_PER_PAGE
     try:
-        for match in matches:
+        for match in sorted(matches, key=_youth):
             if not left:
                 break
             if Series.parse(match.series).kind == "amical" or not known.is_missing(match):

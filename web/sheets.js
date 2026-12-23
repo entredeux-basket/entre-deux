@@ -1,6 +1,6 @@
 // The sheets that open over the page, for a match or for a team.
 
-import { capitalize, element, formatLongDay, formatMoment, keepLetter, today } from "./common.js";
+import { element, formatLongDay, formatMoment, keepLetter, today } from "./common.js";
 import { icon, shirt } from "./icons.js";
 
 function open(className, heading, ...content) {
@@ -44,15 +44,8 @@ const placeLine = (match) =>
     link(appleMaps(match), "Plans"),
   ]);
 
-// Colours
-
-function kitLines(kits = []) {
-  const say = ({ shirt, shorts }) => (shirt === shorts ? shirt : `${shirt}, short ${shorts}`);
-  return kits.map((kit, index) => `${index ? "réserve : " : "maillot "}${say(kit)}`);
-}
-
 // A match. `sides` are the two teams, the home team first:
-// { team, bonus, points, won, kits, notes }
+// { team, bonus, points, won, kits, note }
 
 export function openMatch(match) {
   const { sides, status, movedFrom } = match;
@@ -75,14 +68,12 @@ export function openMatch(match) {
   );
 }
 
-function side({ team, bonus, won, kits, notes = [] }) {
+function side({ team, bonus, won, kits, note }) {
+  const small = [bonus && `${bonus} points d'avance`, note].filter(Boolean).join(", ");
   return element("div", { className: won ? "won" : "" },
     shirt(kits?.[0], 46),
     element("p", {}, element("b", {}, keepLetter(team || "À désigner"))),
-    element("small", {},
-      ...[...kitLines(kits), bonus && `${bonus} points d'avance`, ...notes]
-        .filter(Boolean)
-        .map((text) => element("span", {}, text))),
+    small && element("small", {}, small),
   );
 }
 
@@ -96,7 +87,7 @@ function refereeLine({ referees = [], number = "" }, upcoming) {
 
 function calendarLine(match) {
   if (match.week || !match.time || match.sides.some(({ team }) => !team)) return null;
-  return line("calendar", "Ajouter à son agenda", "Seulement ce match tel qu'il est prévu aujourd'hui", [
+  return line("calendar", "Ajouter à ton agenda", "Seulement ce match, tel qu'il est prévu aujourd'hui", [
     link(googleEvent(match), "Google"),
     element("a", { href: `matchs/${match.number}.ics` }, "Apple"),
   ]);
@@ -122,12 +113,11 @@ export function openTeam({ name, club, season, standing, venue, kits = [], squad
   const people = (title, rows) =>
     rows.length > 0 && element("section", {}, element("h3", {}, title), element("ul", { className: "people" }, ...rows));
 
-  open("team", name,
+  open("team", element("span", {}, kits.length ? shirt(kits[0], 32) : "", name),
     element("p", {}, [club, season && `saison ${season}`].filter(Boolean).join(", ")),
     element("ul", { className: "rows" },
       ...[
         standing && line("ranking", standing.text, standing.small),
-        kits.length > 0 && kitLine(kits),
         venue && placeLine(venue),
       ].filter(Boolean)),
     squad && people("Staff", squad.staff.map(({ role, name }) =>
@@ -141,11 +131,4 @@ export function openTeam({ name, club, season, standing, venue, kits = [], squad
         : "L'AWBB ne les publie pas. Le club peut les ajouter ici, avec l'accord des personnes citées.")),
     element("p", {}, link(edit, squad ? "Modifier la fiche sur GitHub" : "Remplir la fiche sur GitHub")),
   );
-}
-
-function kitLine(kits) {
-  const [usual, spare] = kitLines(kits);
-  const row = line("place", capitalize(usual), spare);
-  row.firstChild.replaceWith(shirt(kits[0], 25));
-  return row;
 }

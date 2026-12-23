@@ -59,18 +59,8 @@ function show(tie, round) {
     ...tie,
     ...cup.sheets[tie.number],
     title: `${cup.name}, ${cup.rounds[round].toLowerCase().replace(/s\b/g, "")}`,
-    sides: sides(tie).map((side) => ({ ...side, kits: cup.shirts[side.team], notes: path(side, round - 1) })),
+    sides: sides(tie).map((side) => ({ ...side, kits: cup.shirts[side.team] })),
   });
-}
-
-// How a team got here, latest match first.
-function path({ team, before }, round) {
-  if (!before) return [];
-  const [own, other] = before.home.team === team ? sides(before) : sides(before).reverse();
-  const points = own.points == null ? "qualifié" : `${own.points}\u2060–\u2060${other.points}`;
-  const known = team && own.team === team;
-  const step = `${cup.rounds[round].replace(" de finale", "")} : ${points}${other.team ? ` contre ${other.team}` : ""}`;
-  return [known && step, ...path({ team, before: own.before }, round - 1)].filter(Boolean);
 }
 
 function line(tie, side) {

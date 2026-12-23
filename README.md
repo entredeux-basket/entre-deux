@@ -73,7 +73,7 @@ Pour ne plus suivre un club, il faut retirer ses lignes de `clubs.toml`.
 
 ## Ajouter le staff et l'effectif d'une équipe
 
-L'AWBB ne publie pas les effectifs. Sur le site, **Infos, staff et effectif** ouvre la fiche de
+L'AWBB ne publie pas les effectifs. Sur le site, **À propos de cette équipe** ouvre la fiche de
 l'équipe, et un lien crée le bon fichier sur GitHub, par exemple `teams/bc-fernelmont/dames-a.toml` :
 
 ```toml
