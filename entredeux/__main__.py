@@ -11,18 +11,22 @@ import argparse
 import json
 import logging
 import os
+import time
 import tomllib
+from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
+from functools import partial
 from pathlib import Path
 
 from playwright.sync_api import Error as BrowserError
 
-from . import cups
-from .awbb import CUPS, PROVINCES, Website, visit
+from . import cups, rankings, sheets
+from .awbb import CUPS, PROVINCES, RANKINGS, REFEREES, Website, visit
 from .cups import Cup
 from .matches import Match, SuspiciousRead, load, merge, save
-from .teams import slug
-from .website import Club, build
+from .rankings import Championship
+from .teams import Series, slug
+from .website import Club, Extras, build
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLLOWED = ROOT / "clubs.toml"
@@ -30,10 +34,18 @@ EVENTS = ROOT / "events.toml"
 THEME = ROOT / "theme.toml"
 DATA = ROOT / "data"
 DIRECTORY = DATA / "directory.json"
+SQUADS = ROOT / "teams"
 DIST = ROOT / "dist"
 
 # Set by GitHub Actions. The fallback only matters when running on another machine.
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "entredeux-basket/entre-deux")
+
+# Seconds for everything but the calendars. What does not fit waits for the next run, so a club
+# with many teams takes a day or two to get all its rankings and shirts.
+SPARE_TIME = 10 * 60
+
+# Matches to open on a page, at most, to learn about shirts and addresses.
+SHEETS_PER_PAGE = 25
 
 log = logging.getLogger("entredeux")
 
@@ -53,6 +65,7 @@ def main(arguments: list[str] | None = None) -> int:
 
     now = datetime.now(UTC)
     failed: set[int] = set()
+    referees: dict[str, list[str]] = {}
     if not options.offline:
         with visit(f"https://github.com/{REPOSITORY}") as website:
             refresh_directory(website, now.date())
@@ -61,18 +74,30 @@ def main(arguments: list[str] | None = None) -> int:
             for club in followed():
                 if not refresh(website, club, now):
                     failed.add(club["id"])
-            for ours in cup_matches().values():
+            referees = read_referees(website)
+            stop = time.monotonic() + SPARE_TIME
+            for name, read in extra_readings(website, now.date()):
+                if time.monotonic() > stop:
+                    log.info("the rest waits for the next run")
+                    break
                 try:
-                    refresh_cup(website, ours, now.date())
+                    read()
                 except Exception:
-                    # Whatever we find in a cup, it must not hold back the calendars.
-                    log.exception("%s: not read", ours[0].series)
+                    # Whatever we find there, it must not hold back the calendars.
+                    log.exception("%s: not read", name)
 
     clubs = [
         Club(**club, matches=load(matches_file(club)), up_to_date=club["id"] not in failed)
         for club in followed()
     ]
     known_cups = [cup for code in cup_matches() if (cup := cups.load(cup_file(code)))]
+    known_rankings = [rankings.load(ranking_file(code)) for code in ranked_matches()]
+    extras = Extras(
+        rankings={known.code: known for known in known_rankings if known and known.table},
+        sheets=sheets.load(sheets_file()),
+        referees=referees,
+        squads=SQUADS,
+    )
     build(
         DIST,
         clubs,
@@ -82,6 +107,7 @@ def main(arguments: list[str] | None = None) -> int:
         read_toml(THEME),
         REPOSITORY,
         now,
+        extras,
     )
     names = {club["name"] for club in followed()}
     refused = [name for name in options.add if name.strip() not in names]
@@ -104,6 +130,14 @@ def cup_file(code: str) -> Path:
     return DATA / "cups" / f"{code.lower()}.json"
 
 
+def ranking_file(code: str) -> Path:
+    return DATA / "rankings" / f"{code.lower()}.json"
+
+
+def sheets_file() -> Path:
+    return DATA / "sheets.json"
+
+
 def cup_matches() -> dict[str, list[Match]]:
     """The matches of our clubs in each cup we can follow as a whole."""
     found: dict[str, list[Match]] = {}
@@ -112,6 +146,16 @@ def cup_matches() -> dict[str, list[Match]]:
             if match.number[:2] in CUPS and cups.has_tree(match):
                 found.setdefault(cups.code(match), []).append(match)
     return found
+
+
+def ranked_matches() -> dict[str, list[Match]]:
+    """The same for the championships with a ranking."""
+    found: dict[str, list[Match]] = {}
+    for club in followed():
+        for match in load(matches_file(club)):
+            if match.number[:2] in RANKINGS:
+                found.setdefault(match.number[:-3], []).append(match)
+    return {code: ours for code, ours in found.items() if rankings.is_ranked(ours)}
 
 
 def directory() -> dict:
@@ -130,18 +174,101 @@ def refresh(website: Website, club: dict, now: datetime) -> bool:
         else:
             save(path, matches)
             log.info("%s: %d matches", club["name"], len(matches))
+            read_sheets(website, matches)
             return True
+
+
+def extra_readings(website: Website, today: date) -> list[tuple[str, Callable[[], None]]]:
+    """What we can do with the time that is left, the most useful first."""
+    known_sheets = sheets.load(sheets_file())
+    news, bare = [], []
+    for code, ours in cup_matches().items():
+        known = known_cup(code, ours)
+        reading = (ours[0].series, partial(refresh_cup, website, ours, today))
+        if not known or cups.is_outdated(known, ours, today):
+            news.append(reading)
+        elif any(map(known_sheets.is_missing, known.matches)):
+            bare.append(reading)
+
+    old = []
+    for code, ours in ranked_matches().items():
+        known = known_ranking(code, ours)
+        if rankings.is_outdated(known, today):
+            reading = (ours[0].series, partial(refresh_ranking, website, ours, today))
+            old.append((known.read if known else "", reading))
+    old.sort(key=lambda item: item[0])
+    return [*news, *(reading for _, reading in old), *bare]
+
+
+def known_cup(code: str, ours: list[Match]) -> Cup | None:
+    known = cups.load(cup_file(code))
+    # Last year's cup had the same code, but it was another series.
+    return known if known and cups.season(known.matches) == cups.season(ours) else None
+
+
+def known_ranking(code: str, ours: list[Match]) -> Championship | None:
+    known = rankings.load(ranking_file(code))
+    return known if known and known.season == cups.season(ours) else None
+
+
+def read_sheets(website: Website, matches: list[Match]) -> None:
+    """Open a few matches of the page we are on, for the shirts and addresses we do not have."""
+    known = sheets.load(sheets_file())
+    known.start(cups.season(matches))
+    left = SHEETS_PER_PAGE
+    try:
+        for match in matches:
+            if not left:
+                break
+            if Series.parse(match.series).kind == "amical" or not known.is_missing(match):
+                continue
+            if sheet := website.read_sheet(match.number):
+                known.add(match, sheet)
+            left -= 1
+    except Exception:
+        # The page got stuck, or changed. The calendars do not need any of this.
+        log.exception("%s: not opened", match.number)
+    sheets.save(sheets_file(), known)
+
+
+def read_referees(website: Website) -> dict[str, list[str]]:
+    organisers = {match.number[:2] for club in followed() for match in load(matches_file(club))}
+    found: dict[str, list[str]] = {}
+    for organiser in organisers & REFEREES.keys():
+        try:
+            found |= website.read_referees(REFEREES[organiser])
+        except Exception:
+            log.exception("%s: no referees", REFEREES[organiser])
+    log.info("referees of %d matches", len(found))
+    return found
+
+
+def refresh_ranking(website: Website, ours: list[Match], today: date) -> None:
+    code, name, season = ours[0].number[:-3], ours[0].series, cups.season(ours)
+    url = RANKINGS[code[:2]]
+    known = known_ranking(code, ours)
+    try:
+        series = known.id if known and known.id else website.find_series(url, name)
+        table, matches = website.read_ranking(url, series, name)
+    except BrowserError as error:
+        log.warning("%s: %s", name, str(error).splitlines()[0])
+        if known and known.table:
+            return
+        # The later rounds of young teams are missing from the menus. No need to insist all day.
+        series, table, matches = 0, [], []
+    if matches and {cups.code(match) for match in matches} != {code}:
+        log.warning("%s: the page shows another series", name)
+        return
+    due = rankings.first_due(matches, today)
+    championship = Championship(series, code, name, season, today.isoformat(), due, table)
+    rankings.save(ranking_file(code), championship)
+    log.info("%s: %d teams", name, len(table))
 
 
 def refresh_cup(website: Website, ours: list[Match], today: date) -> None:
     """Without its cup a club is still up to date, so a failure here only waits for the next run."""
     code, name = cups.code(ours[0]), ours[0].series
-    path = cup_file(code)
-    known = cups.load(path)
-    if known and cups.season(known.matches) != cups.season(ours):
-        known = None  # last year's cup had the same code, but it was another series
-    if known and not cups.is_outdated(known, ours, today):
-        return
+    known = known_cup(code, ours)
     try:
         series = known.id if known else website.find_series(CUPS[code[:2]], name)
         matches = website.read_series(series, name)
@@ -151,8 +278,9 @@ def refresh_cup(website: Website, ours: list[Match], today: date) -> None:
     if {cups.code(match) for match in matches} != {code}:
         log.warning("%s: the page shows another series", name)
         return
-    cups.save(path, Cup(series, code, name, today.isoformat(), matches))
+    cups.save(cup_file(code), Cup(series, code, name, today.isoformat(), matches))
     log.info("%s: %d matches", name, len(matches))
+    read_sheets(website, matches)
 
 
 def refresh_directory(website: Website, today: date) -> None:

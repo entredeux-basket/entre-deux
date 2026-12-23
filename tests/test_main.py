@@ -6,6 +6,7 @@ import pytest
 from playwright.sync_api import Error as BrowserError
 
 from entredeux import __main__ as cli
+from entredeux import awbb
 from entredeux.awbb import Website
 
 
@@ -19,9 +20,13 @@ def project(tmp_path, monkeypatch, local_page):
         "DATA": "data",
         "DIRECTORY": "data/directory.json",
         "DIST": "dist",
+        "SQUADS": "teams",
     }
     for name, path in paths.items():
         monkeypatch.setattr(cli, name, tmp_path / path)
+    # Most tests can do without these, and they take a while.
+    monkeypatch.setattr(cli, "RANKINGS", {})
+    monkeypatch.setattr(cli, "SHEETS_PER_PAGE", 1)
     (tmp_path / "data").mkdir()
     (tmp_path / "clubs.toml").touch()
     (tmp_path / "events.toml").touch()
@@ -45,6 +50,36 @@ def test_follows_a_new_club(project, rows):
 
     cli.main(["--add", "BC Fernelmont"])
     assert (project / "clubs.toml").read_text(encoding="utf-8").count("[[club]]") == 1
+
+
+def test_reads_rankings_shirts_and_referees(project, monkeypatch):
+    monkeypatch.setattr(cli, "RANKINGS", awbb.RANKINGS)
+    monkeypatch.setattr(cli, "SHEETS_PER_PAGE", 3)
+    cli.main(["--add", "BC Fernelmont"])
+
+    page = json.loads((project / "dist/bc-fernelmont/matches.json").read_text(encoding="utf-8"))
+    assert [row["team"] for row in page["rankings"]["NA121"]["table"]] == [
+        "RBC Erpent A",
+        "BC Fernelmont A",
+    ]
+    played = next(one for one in page["teams"][0]["matches"] if one["number"] == "NA121037")
+    assert played["referees"] == ["Anne Van Loo", "Jean Marc Petit"]
+    assert not any("Van Loo" in path.read_text("utf-8") for path in project.glob("data/**/*.json"))
+
+    # The stand-in does not have the other series. We remember it, to look again tomorrow.
+    missing = json.loads((project / "data/rankings/na125.json").read_text(encoding="utf-8"))
+    assert (missing["id"], missing["table"]) == (0, [])
+
+    sheets = json.loads((project / "data/sheets.json").read_text(encoding="utf-8"))
+    assert sheets["season"] == 2026
+    assert 3 <= len(sheets["addresses"]) <= 6, "three from the club, three from its cup"
+
+
+def test_leaves_the_rest_for_the_next_run(project, monkeypatch):
+    monkeypatch.setattr(cli, "SPARE_TIME", -1)
+    assert cli.main(["--add", "BC Fernelmont"]) == 0
+    assert not (project / "data/cups").exists()
+    assert (project / "dist/bc-fernelmont/dames-a.ics").exists()
 
 
 def test_an_unknown_club_does_not_stop_the_others(project):

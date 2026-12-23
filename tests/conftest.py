@@ -46,10 +46,14 @@ def local_page():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=HERE))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with pytest.MonkeyPatch.context() as patch:
-        page = f"http://127.0.0.1:{server.server_port}/page.html"
+        site = f"http://127.0.0.1:{server.server_port}"
+        page = f"{site}/page.html"
         patch.setattr(awbb, "CALENDAR", page)
         patch.setitem(awbb.CUPS, "NA", page)
+        patch.setitem(awbb.RANKINGS, "NA", page)
+        patch.setitem(awbb.REFEREES, "NA", f"{site}/referees.html")
         patch.setattr(awbb, "PAUSE", 0)
+        patch.setattr(awbb, "SHORT_PAUSE", 0)
         patch.setattr(awbb, "PATIENCE", 1500)
         yield
     server.shutdown()

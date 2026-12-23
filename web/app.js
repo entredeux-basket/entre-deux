@@ -1,8 +1,11 @@
 import { setUpColours } from "./colours.js";
 import {
-  $, calm, choose, element, fill, formatDay, formatLongDay, formatMoment, keepLetter, load, month,
+  $, calm, capitalize, choose, element, fill, formatDay, formatLongDay, formatMoment, keepLetter, load, month,
   morph, readAt, today,
 } from "./common.js";
+import { icon } from "./icons.js";
+import { hasPoints, showSeason } from "./season.js";
+import { googleMaps, openMatch, openTeam } from "./sheets.js";
 
 const [province, club, slider] = [$("province"), $("club"), $("season")];
 const SHORT_LIST = 5; // results shown before asking for more
@@ -14,6 +17,7 @@ let team = null; // the selected team
 let season = []; // its matches, in order
 let next = 0; // the position of the first one still to play
 let usualVenue = ""; // no need to repeat where the team plays at home
+let view = "matchs"; // the open tab, "matchs" or "saison"
 
 // Menus
 
@@ -50,7 +54,7 @@ function showNobody(name) {
   team = null;
   season = [];
   document.body.classList.remove("open");
-  for (const id of ["list", "rows", "help"]) $(id).hidden = true;
+  for (const id of ["list", "rows", "about"]) $(id).hidden = true;
   $("request").hidden = !name;
   $("request").firstElementChild.href = `https://github.com/${site.repository}/issues/new?${new URLSearchParams({
     title: `Ajouter ${name}`,
@@ -78,7 +82,7 @@ function showTeam(wanted) {
   const results = entries.filter(isOver).sort(byDate).reverse();
 
   document.body.classList.add("open");
-  for (const id of ["list", "rows", "help"]) $(id).hidden = false;
+  for (const id of ["list", "rows", "about"]) $(id).hidden = false;
   $("request").hidden = true;
   $("clock").classList.remove("words");
   $("source").href = current.source;
@@ -90,6 +94,8 @@ function showTeam(wanted) {
   showList("results", results, SHORT_LIST);
   offerCalendar(`${site.followed[current.name]}/${team.slug}.ics`);
   showCups();
+  showSeason(current, team, { row, result, opponent, isOver, cupPage, show: showSheet });
+  showView();
 
   season = team.matches.filter(({ date }) => date).sort(byDate);
   next = season.findIndex((match) => !isOver(match) && match.status !== "remis");
@@ -101,6 +107,22 @@ function showTeam(wanted) {
 const isOver = (entry) => Boolean(entry.score) || (entry.date && entry.date < today);
 const moment = ({ date, time, score }) => `${date || (score ? "0000" : "9999")} ${time ?? ""}`;
 const byDate = (a, b) => moment(a).localeCompare(moment(b));
+
+// Tabs
+
+function showView() {
+  $("matches").hidden = view !== "matchs";
+  $("standing").hidden = view !== "saison";
+  for (const tab of document.querySelectorAll(".tabs button")) tab.setAttribute("aria-pressed", tab.value === view);
+}
+
+for (const tab of document.querySelectorAll(".tabs button")) {
+  tab.addEventListener("click", () => {
+    view = tab.value;
+    morph(showView);
+    remember();
+  });
+}
 
 // Teams, first by age, then within an age
 
@@ -234,15 +256,20 @@ function row(entry) {
     return element("li", {}, day(entry), element("p", {}, element("b", {}, entry.name), note([entry.note])));
   }
   const { word, points } = result(entry);
+  const name = keepLetter(opponent(entry) || "adversaire à désigner");
   return element("li", {},
     day(entry),
-    element("p", {}, element("b", {}, keepLetter(opponent(entry))), note(details(entry))),
+    element("p", {},
+      element("button", { type: "button", className: "whole", onclick: () => showSheet(entry) }, name),
+      note(details(entry))),
     element("p", { className: `end ${word}` }, points || (isOver(entry) ? "" : entry.time || "à fixer")),
   );
 }
 
+const plain = (name) => name.replace(/ \(\+\d+\)$/, ""); // without the points given in a cup
+
 const day = (entry) => element("time", { dateTime: entry.date }, formatDay(entry));
-const opponent = (match) => (match.atHome ? match.away : match.home);
+const opponent = (match) => plain(match.atHome ? match.away : match.home);
 
 // Our points come first, whoever plays at home.
 function result(match) {
@@ -255,16 +282,17 @@ function result(match) {
 
 function details(match) {
   const parts = [];
-  if (match.cup) parts.push(element("a", { href: cupPage(match) }, `${match.series}, ${match.round}`));
-  else if (match.kind === "coupe") parts.push([match.series, match.round].filter(Boolean).join(", "));
+  const stage = [match.competition, match.round].filter(Boolean).join(", ");
+  if (match.tree) parts.push(element("a", { href: cupPage(match) }, stage));
+  else if (match.kind === "coupe") parts.push(stage);
   if (match.kind === "amical") parts.push("Amical");
   if (match.status) parts.push(match.status);
   if (!match.certain) parts.push("équipe à vérifier");
   if (match.movedFrom && !isOver(match)) parts.push(`déplacé, prévu d'abord ${formatMoment(match.movedFrom)}`);
-  if (!isOver(match)) {
-    if (match.atHome) parts.push("à domicile");
-    if (match.venue && !(match.atHome && match.venue === usualVenue)) parts.push(venue(match.venue));
-  }
+  if (!isOver(match) && match.venue) {
+    if (match.atHome) parts.push(venue(match, parts.length ? "à domicile" : "À domicile"));
+    if (!match.atHome || match.venue !== usualVenue) parts.push(venue(match, match.venue));
+  } else if (!isOver(match) && match.atHome) parts.push("à domicile");
   return parts;
 }
 
@@ -277,26 +305,90 @@ function note(parts) {
   return line;
 }
 
-function venue(name) {
-  const search = new URLSearchParams({ api: 1, query: `${name}, Belgique` });
-  return element("a", { href: `https://www.google.com/maps/search/?${search}` }, name);
+const venue = (match, text) =>
+  element("a", { href: googleMaps(match), target: "_blank", rel: "noopener", title: match.venue }, text);
+
+// Sheets
+
+function showSheet(match) {
+  const points = match.score ? match.score.split("-").map(Number) : [];
+  const table = current.rankings[match.code]?.table ?? [];
+  const sides = [match.home, match.away].map((name, index) => {
+    const row = match.kind === "championnat" && table.find((row) => row.team === plain(name));
+    return {
+      team: plain(name),
+      bonus: Number(name.match(/\(\+(\d+)\)$/)?.[1] ?? 0),
+      points: points[index],
+      won: points[index] > points[1 - index],
+      kits: current.shirts[match.code]?.[plain(name)],
+      notes: row && hasPoints(row) && row.played ? [`${ordinal(row.rank)} avec ${row.points} points`] : [],
+    };
+  });
+  const title = [match.competition, match.round && match.kind === "coupe" && match.round];
+  openMatch({ ...match, sides, over: isOver(match), title: title.filter(Boolean).join(", ") });
+}
+
+const ordinal = (rank) => (rank === 1 ? `1${team.group === "Dames" ? "re" : "er"}` : `${rank}e`);
+
+$("about").addEventListener("click", () => {
+  const home = team.matches.find(({ atHome, venue }) => atHome && venue === usualVenue);
+  const league = team.competitions.find(({ kind }) => kind === "championnat");
+  const first = team.matches.find(({ code }) => code === league?.code);
+  const name = first && (first.atHome ? first.home : first.away);
+  const table = current.rankings[league?.code]?.table ?? [];
+  const row = table.find((row) => row.team === name);
+  openTeam({
+    ...team,
+    club: current.name,
+    standing: league && {
+      text: row && hasPoints(row) && row.played ? `${league.name}, ${ordinal(row.rank)} sur ${table.length}` : league.name,
+      small: row && row.played ? balance(row) : "",
+    },
+    venue: home,
+    kits: current.shirts[league?.code]?.[name],
+    edit: editPage(),
+  });
+});
+
+function balance({ won, lost, played, scored, conceded }) {
+  const count = (number, word) => `${number} ${word}${number > 1 ? "s" : ""}`;
+  const average = (points) => Math.round(points / played);
+  const parts = [count(won, "victoire"), count(lost, "défaite")];
+  if (scored) parts.push(`${average(scored)} points marqués et ${average(conceded)} encaissés par match`);
+  return parts.join(", ");
+}
+
+// GitHub opens a new file with these lines in it, ready to be filled in.
+function editPage() {
+  const file = `teams/${site.followed[current.name]}/${team.slug}.toml`;
+  const page = `https://github.com/${site.repository}`;
+  if (team.squad) return `${page}/edit/main/${file}`;
+  const person = (group, facts) => [`[[${group}]]`, ...facts, ""];
+  const value = [
+    `# ${current.name} ${team.name}. Copie un bloc par personne, et demande d'abord leur accord :`,
+    "# cette fiche est publique.",
+    `season = "${team.season}"`,
+    "",
+    ...person("staff", ['role = "Coach"', 'name = ""']),
+    ...(team.young ? [] : person("players", ["number = 4", 'name = ""', 'position = ""'])),
+  ].join("\n");
+  return `${page}/new/main?${new URLSearchParams({ filename: file, value })}`;
 }
 
 // Cups
 
 function cupPage(match) {
-  const ours = (match.atHome ? match.home : match.away).replace(/ \(\+\d+\)$/, "");
+  const ours = plain(match.atHome ? match.home : match.away);
   const back = { club: current.name, page: team.slug };
-  return `coupe.html?${new URLSearchParams({ coupe: match.cup, equipe: ours, ...back })}`;
+  return `coupe.html?${new URLSearchParams({ coupe: match.code.toLowerCase(), equipe: ours, ...back })}`;
 }
 
 function showCups() {
-  const latest = new Map(team.matches.filter(({ cup }) => cup).map((match) => [match.cup, match]));
-  const icon = $("cup-icon").content;
+  const latest = new Map(team.matches.filter(({ tree }) => tree).map((match) => [match.code, match]));
   const rows = [...latest.values()].map((match) =>
     element("li", { className: "cup-row" },
-      icon.cloneNode(true),
-      element("a", { href: cupPage(match) }, match.series),
+      icon("cup"),
+      element("a", { href: cupPage(match) }, match.competition),
       element("span", {}, match.round),
     ));
   for (const old of document.querySelectorAll(".cup-row")) old.remove();
@@ -323,6 +415,7 @@ function remember() {
   const search = new URLSearchParams();
   if (club.value) search.set("club", club.value);
   if (team) search.set("equipe", team.slug);
+  if (team && view === "saison") search.set("vue", view);
   history.replaceState(null, "", club.value ? `?${search}` : location.pathname);
   document.title = team ? `${current.name} ${team.name}` : "entre-deux";
 }
@@ -332,12 +425,11 @@ function mostCommon(names) {
   return [...counts].sort((a, b) => b[1].length - a[1].length)[0]?.[0];
 }
 
-const capitalize = (text) => text && text[0].toUpperCase() + text.slice(1);
-
 // Start
 
 fill(province, [["", site.provinces.map(({ name }, index) => [name, index])]], "Province");
 const wanted = new URLSearchParams(location.search);
+if (wanted.get("vue") === "saison") view = "saison";
 select(wanted.get("club"));
 showClub(wanted.get("equipe"));
 
@@ -352,6 +444,7 @@ club.addEventListener("change", () => {
   showClub();
 });
 
+$("calendar").prepend(icon("calendar"));
 $("code").href = `https://github.com/${site.repository}`;
 $("updated").textContent = `Dernière lecture ${readAt(site.updated)}.`;
 setUpColours();

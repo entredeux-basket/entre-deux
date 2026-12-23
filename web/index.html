@@ -16,11 +16,12 @@
   <div class="room" aria-hidden="true"><div class="board"></div><div class="net"></div></div>
 
   <header>
-    <a class="brand" href="./">
-      <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 0v7m0 18v7"/><circle cx="16" cy="16" r="9"/></svg>
-      entre-deux
-    </a>
-    <h1>Les matchs de ton équipe de basket, toujours à&nbsp;jour dans ton agenda.</h1>
+    <h1>
+      <a class="brand" href="./">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 0v7m0 18v7"/><circle cx="16" cy="16" r="9"/></svg>
+        entre-deux
+      </a>
+    </h1>
   </header>
 
   <main id="stage">
@@ -52,11 +53,11 @@
 
       <div class="tiles" id="groups" role="group" aria-label="Catégorie"></div>
       <div class="tiles small" id="variants" role="group" aria-label="Équipe"></div>
+      <button class="text" id="about" type="button" hidden>Infos, staff et effectif</button>
 
       <ul class="rows" id="rows">
-        <li>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8 3.5V8m8-4.5V8"/></svg>
-          <span>S'abonner</span>
+        <li id="calendar">
+          <span>Ajouter à son agenda</span>
           <span class="links">
             <a id="google" target="_blank" rel="noopener">Google</a>
             <a id="apple">Apple</a>
@@ -69,26 +70,34 @@
 
     <div class="list" id="list" hidden>
       <p id="message" role="status"></p>
-      <section id="upcoming"><h2>À venir</h2><ol></ol></section>
-      <section id="results">
-        <h2>Résultats</h2><ol></ol>
-        <button class="more" type="button"></button>
-      </section>
+      <div class="tabs" role="group" aria-label="Affichage">
+        <button type="button" value="matchs">À venir</button>
+        <button type="button" value="saison">Saison</button>
+      </div>
+      <div id="matches">
+        <section id="upcoming" aria-label="À venir"><ol></ol></section>
+        <section id="results">
+          <h2>Résultats</h2><ol></ol>
+          <button class="more" type="button"></button>
+        </section>
+      </div>
+      <div id="standing" hidden>
+        <p><label class="pick"><span></span><select id="competition" aria-label="Compétition"></select></label></p>
+        <section id="ranking"></section>
+        <section id="latest"></section>
+      </div>
     </div>
   </main>
 
   <footer>
-    <p id="help" hidden>Un seul ajout suffit : les nouveaux tours de coupe, les matchs déplacés et les
-      scores suivent tout seuls. Avec Google, fais l'ajout depuis un ordinateur, et compte une journée
-      avant de voir les changements.</p>
-    <p>Les matchs viennent des <a id="source" href="https://www.awbb.be/competitions-awbb/">calendriers
-      publics de l'AWBB</a>. <span id="updated"></span> Site non officiel : en cas de doute, c'est
-      celui de l'AWBB qui fait foi.</p>
-    <p><a id="code">Code source</a> <button id="colours" type="button">Essayer d'autres couleurs</button></p>
+    <p>Site non officiel.<br>
+      Les matchs viennent des <a id="source" href="https://www.awbb.be/competitions-awbb/">calendriers
+      publics de l'AWBB</a>&nbsp;: les nouveaux tours de coupes, les matchs déplacés et les scores sont
+      régulièrement mis à jour.<br>
+      <span id="updated"></span></p>
+    <p><a id="code" href="https://github.com/entredeux-basket/entre-deux">Code source</a>
+      <button id="colours" type="button">Essayer d'autres couleurs</button></p>
   </footer>
-  <template id="cup-icon">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5q0 5 4 5M17 6h3.5q0 5-4 5M12 14v6m-4 0h8"/></svg>
-  </template>
   <noscript><p>Ce site a besoin de JavaScript pour afficher les matchs.</p></noscript>
 </body>
 </html>

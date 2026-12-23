@@ -25,6 +25,17 @@ CUP = re.compile(r"coupe|poule|cprov|bbwcu|\bCS[HD]\b|\bCU\d", re.I)
 WOMEN = re.compile(r"dames|filles|women|\bDD\b|\bCSD\b|\bTDW|U\d+ ?[DF]\b", re.I)
 MEN = re.compile(r"hommes|messieurs|gar[cç]ons|\bmen\b|\bHH\b|\bMM\b|\bCSH\b|U\d+ ?[HG]\b", re.I)
 
+# Whose cup it is, from the first letters of the match numbers.
+CUP_OWNERS = {
+    "AW": "AWBB",
+    "BN": "de Belgique",
+    "BW": "du Brabant",
+    "HA": "du Hainaut",
+    "LG": "de Liège",
+    "LU": "du Luxembourg",
+    "NA": "de Namur",
+}
+
 # Club, letter if it has several teams, then the head start given in some cup matches.
 TEAM_NAME = re.compile(r"(.*?)(?: ([A-Z]|\d))?(?: \(\+\d+\))?")
 
@@ -122,6 +133,35 @@ def is_provisional(match: Match) -> bool:
         and not (match.score or match.status)
         and Series.parse(match.series).kind == "coupe"
     )
+
+
+def level(match: Match) -> str:
+    """The competition as people call it, such as "Championnat P1" or "Coupe de Namur Dames"."""
+    series = Series.parse(match.series)
+    if series.kind == "championnat":
+        return f"Championnat {_short_series(match.series)}"
+    if series.kind == "amical":
+        return "Amical"
+    if SENIORS in series.ages:
+        who = "Dames" if series.women else "Messieurs"
+    else:
+        who = f"U{series.ages[-1]}" + (" filles" if series.women else "")
+    name = f"Coupe {CUP_OWNERS.get(match.number[:2], '')} {who}".replace("  ", " ")
+    _, _, stage = match.series.partition(" - ")
+    return f"{name}, {stage[0].lower()}{stage[1:]}" if stage else name
+
+
+def _short_series(name: str) -> str:
+    """The team is already on the page, so its age is enough: no "garçons" and no "filles"."""
+    name = re.sub(r"\bPU ?(?=\d)", "U", name, flags=re.I)
+    name = re.sub(r"\bProvincial (?=[123]\b)", "P", name)
+    name = re.sub(r"\bProvincial ", "", name)
+    name = re.sub(r"\bU(\d+) ?(?:[HGFD]\b|MX ?)", r"U\1 ", name).replace("  ", " ")
+    words = r" ?\b(?:dames|messieurs|hommes|gar[cç]ons(?: et mixtes)?|filles|mixtes?)\b"
+    name = re.sub(words, "", name, flags=re.I)
+    name = re.sub(r"(\d)ème tour", r"\1e tour", name)
+    name = re.sub(r"(?: -|,)? Série\b", ", série", name)
+    return name.strip(" $")
 
 
 def by_team(matches: list[Match], club: str) -> dict[Team, list[Fixture]]:

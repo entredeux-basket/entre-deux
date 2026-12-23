@@ -1,16 +1,16 @@
 # entre-deux
 
 Les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
-jour : championnat, coupe, amicaux et scores. Et pour chaque coupe, le tableau complet.
+jour : championnat, coupe, amicaux et scores. Le site montre aussi le classement, le tableau complet
+de chaque coupe et, pour chaque match, la salle, les maillots et les arbitres.
 
 L'AWBB publie les calendriers sur son site, mais ne propose pas de s'y abonner. Il faut donc
 retourner voir la page à chaque tirage de coupe et à chaque match déplacé. Ici, on choisit sa
-province, son club et son équipe, on s'abonne une fois, et l'agenda suit.
+province, son club et son équipe, on ajoute l'agenda une fois, et il suit.
 
 Projet personnel, sans lien avec l'AWBB. En cas de doute, c'est son site qui fait foi.
 
 ## Comment ça marche
-
 
 1. Quatre fois par jour, GitHub Actions lance le programme.
 2. Le programme ouvre dans Chrome la page publique de chaque club suivi, sur
@@ -21,7 +21,9 @@ Projet personnel, sans lien avec l'AWBB. En cas de doute, c'est son site qui fai
    identifiant, donc l'agenda corrige l'événement au lieu d'en ajouter un deuxième.
 5. Il lit en entier les coupes que jouent ces clubs et reconstitue le tableau, que l'AWBB ne publie
    que sous forme de liste. Une équipe qui réapparaît a gagné son match précédent.
-6. Il écrit un fichier `.ics` par équipe et les pages web.
+6. Avec le temps qui reste, il lit les classements, puis les couleurs des maillots et les adresses des
+   salles, qui n'apparaissent qu'en ouvrant un match.
+7. Il écrit un fichier `.ics` par équipe et les pages web.
 
 Si la page de l'AWBB est en panne ou change de forme, les agendas gardent les derniers matchs
 connus et GitHub envoie un e-mail au propriétaire du dépôt.
@@ -33,8 +35,9 @@ connus et GitHub envoie un e-mail au propriétaire du dépôt.
 3. Dans l'onglet **Actions**, autoriser les workflows, ouvrir **Agendas** et cliquer sur
    **Run workflow**.
 
-Le site apparaît sur `https://<compte>.github.io/entre-deux/`. La première lecture prend une
-dizaine de minutes, le temps de retrouver chaque coupe. Les suivantes durent une à deux minutes.
+Le site apparaît sur `https://<compte>.github.io/entre-deux/`. Les premières lectures prennent une
+vingtaine de minutes. Les classements, les maillots et les adresses arrivent petit à petit, en un ou
+deux jours. Ensuite, une lecture dure quelques minutes.
 
 ## Changer les couleurs
 
@@ -67,6 +70,28 @@ le dépôt. Les demandes des autres restent ouvertes, et le propriétaire peut l
 
 Pour ne plus suivre un club, il faut retirer ses lignes de `clubs.toml`.
 
+## Ajouter le staff et l'effectif d'une équipe
+
+L'AWBB ne publie pas les effectifs. Sur le site, **Infos, staff et effectif** ouvre la fiche de
+l'équipe, et un lien crée le bon fichier sur GitHub, par exemple `teams/bc-fernelmont/dames-a.toml` :
+
+```toml
+season = "2026-2027"
+
+[[staff]]
+role = "Coach"
+name = "..."
+
+[[players]]
+number = 7
+name = "..."
+position = "Meneuse"
+```
+
+Une fiche n'est montrée que pendant sa saison. Le site et le dépôt sont publics, donc il faut l'accord
+des personnes citées. Pour les équipes de jeunes, seul le staff est affiché, même si le fichier contient
+des joueurs.
+
 ## Sur son ordinateur
 
 Il faut Python 3.11 ou plus récent, et Google Chrome.
@@ -97,6 +122,11 @@ pytest
   lundi qui précède, à minuit ou à 18 h. Le site et l'agenda indiquent alors la semaine entière.
 - **Certaines coupes n'ont pas de tableau.** La Coupe de Belgique est publiée autrement, et les
   poules de la Coupe AWBB sont de petits championnats. Leurs matchs sont bien dans l'agenda.
+- **Tous les arbitres ne sont pas connus.** Les noms viennent de la page des désignations du comité de
+  Namur et du fichier de l'AWBB pour les matchs régionaux. Ils n'apparaissent qu'à l'approche du match.
+  Les autres provinces utilisent des fichiers trop différents.
+- **Un classement peut manquer.** Certains deuxièmes tours de jeunes n'ont pas de page à eux, et il n'y a
+  pas de classement avant les U14.
 - **Le 3x3 n'a pas de calendrier par équipe.** Les dates annoncées sont notées à la main dans
   `events.toml`.
 - **GitHub endort les dépôts inactifs.** Après 60 jours sans changement, par exemple en été, il
@@ -106,18 +136,27 @@ pytest
 
 Le programme ne lit que ce que tout visiteur peut voir. Il laisse dix secondes entre deux pages,
 comme le demande leur `robots.txt`, ne charge pas les images et indique l'adresse de ce dépôt dans
-ses visites. Il n'ouvre que les clubs que quelqu'un a choisis, et ne relit une coupe que lorsqu'un
-de ses matchs a dû se jouer, ou une fois par semaine. Si l'AWBB préfère que ça s'arrête, une
-issue suffit.
+ses visites. Il n'ouvre que les clubs que quelqu'un a choisis, et ne relit une coupe ou un classement
+que lorsqu'un match a dû se jouer, ou une fois par semaine. Il n'ouvre un match que pour un maillot ou
+une salle qu'il ne connaît pas encore.
+
+Les comités remplacent les noms des arbitres au fil des semaines. Le site fait pareil, et ces noms ne
+sont jamais enregistrés dans le dépôt.
+
+Si l'AWBB préfère que ça s'arrête, une issue suffit.
 
 ## Dans le code
 
 | Fichier | Rôle |
 | --- | --- |
-| `entredeux/awbb.py`, `read_matches.js` | Ouvrir les pages et lire les tableaux |
+| `entredeux/awbb.py`, `read_*.js` | Ouvrir les pages et lire ce qu'elles montrent |
 | `entredeux/matches.py` | Comparer avec la lecture précédente |
 | `entredeux/teams.py` | Attribuer chaque match à la bonne équipe |
 | `entredeux/cups.py` | Reconstituer le tableau des coupes |
+| `entredeux/rankings.py` | Suivre les classements |
+| `entredeux/sheets.py` | Retenir les maillots et les adresses |
+| `entredeux/referees.py` | Trouver les arbitres de la semaine |
+| `entredeux/squads.py` | Lire les fiches d'équipe de `teams/` |
 | `entredeux/ics.py` | Écrire les agendas |
 | `entredeux/theme.py` | Lire la palette |
 | `entredeux/website.py`, `web/` | Construire le site |

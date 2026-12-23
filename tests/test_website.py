@@ -3,7 +3,9 @@ from datetime import date
 
 from conftest import NOW
 
-from entredeux.website import Club, build
+from entredeux.rankings import Championship, Row
+from entredeux.sheets import Sheet, Sheets
+from entredeux.website import Club, Extras, build
 
 EVENT = {
     "date": date(2027, 5, 15),
@@ -22,7 +24,7 @@ def test_build(matches, cup, tmp_path):
     club = Club(1477, "BC Fernelmont", "namur", matches)
     target = tmp_path / "dist"
     directory = {"namur": ["BC Fernelmont", "RBC Ciney"]}
-    build(target, [club], directory, [cup], [EVENT], THEME, "me/repo", NOW)
+    build(target, [club], directory, [cup], [EVENT], THEME, "me/repo", NOW, Extras())
 
     index = json.loads((target / "index.json").read_text(encoding="utf-8"))
     assert index["followed"] == {"BC Fernelmont": "bc-fernelmont"}
@@ -32,10 +34,18 @@ def test_build(matches, cup, tmp_path):
 
     teams = json.loads((target / "bc-fernelmont/matches.json").read_text(encoding="utf-8"))["teams"]
     women = teams[0]
-    assert (women["slug"], women["series"]) == ("dames-a", "Provincial 1 Dames")
+    assert (women["slug"], women["season"]) == ("dames-a", "2026-2027")
+    assert [one["name"] for one in women["competitions"]] == [
+        "Championnat P1",
+        "Coupe de Namur Dames",
+    ]
 
     quarter = next(match for match in women["matches"] if match["date"] == "2027-01-22")
-    assert (quarter["cup"], quarter["round"]) == ("na202", "quart de finale")
+    assert (quarter["code"], quarter["round"], quarter["tree"]) == (
+        "NA202",
+        "quart de finale",
+        True,
+    )
     tree = json.loads((target / "coupes/na202.json").read_text(encoding="utf-8"))
     assert tree["rounds"][-1] == "Finale"
 
@@ -43,3 +53,50 @@ def test_build(matches, cup, tmp_path):
     assert calendar.count("BEGIN:VEVENT") == len(women["matches"]) + 1
     assert "Coupe 3x3 de Namur" in calendar
     assert "3x3" not in (target / "bc-fernelmont/u10-b.ics").read_text(encoding="utf-8")
+
+
+def test_a_calendar_for_each_match_to_come(matches, cup, tmp_path):
+    club = Club(1477, "BC Fernelmont", "namur", matches)
+    target = tmp_path / "dist"
+    build(target, [club], {}, [cup], [], THEME, "me/repo", NOW, Extras())
+
+    single = (target / "matchs/NA202060.ics").read_text(encoding="utf-8")
+    assert single.count("BEGIN:VEVENT") == 1
+    assert "SUMMARY:Coupe : BC Fernelmont A – J.S.La Plante A" in single
+    other = (target / "matchs/NA202059.ics").read_text(encoding="utf-8")
+    assert "DTSTAMP:20261222T000000Z" in other
+    assert not (target / "matchs/NA202058.ics").exists(), "no date yet"
+    assert not (target / "matchs/NA202052.ics").exists(), "played in October"
+
+
+def test_extras(matches, cup, tmp_path):
+    club = Club(1477, "BC Fernelmont", "namur", matches)
+    quarter = next(match for match in cup.matches if match.number == "NA202060")
+    sheets = Sheets(2026)
+    kit = ["maillot rouge et short rouge", ""]
+    sheets.add(quarter, Sheet({"BC Fernelmont A": kit}, "Rue de la Rénovation 8, 5380 Noville"))
+    row = Row(1, "RBC Erpent A", 13, 9, 4, 0, 821, 759, 31)
+    ranking = Championship(6148, "NA121", "Provincial 1 Dames", 2026, "2026-12-22", "", [row])
+    extras = Extras({"NA121": ranking}, sheets, {"NA202060": ["Anne Van Loo"]}, tmp_path)
+    (tmp_path / "bc-fernelmont").mkdir()
+    (tmp_path / "bc-fernelmont/dames-a.toml").write_text(
+        'season = "2026-2027"\n[[staff]]\nrole = "Coach"\nname = "Anne Petit"\n', "utf-8"
+    )
+    target = tmp_path / "dist"
+    build(target, [club], {}, [cup], [], THEME, "me/repo", NOW, extras)
+
+    page = json.loads((target / "bc-fernelmont/matches.json").read_text(encoding="utf-8"))
+    assert page["rankings"]["NA121"]["table"][0]["points"] == 31
+    red = [{"shirt": "rouge", "shorts": "rouge"}]
+    assert page["shirts"]["NA202"] == {"BC Fernelmont A": red}
+    assert page["teams"][0]["squad"]["staff"][0]["name"] == "Anne Petit"
+    shown = next(match for match in page["teams"][0]["matches"] if match["number"] == "NA202060")
+    assert shown["referees"] == ["Anne Van Loo"]
+    assert shown["address"] == "Rue de la Rénovation 8, 5380 Noville"
+
+    tree = json.loads((target / "coupes/na202.json").read_text(encoding="utf-8"))
+    assert tree["name"] == "Coupe de Namur Dames"
+    assert tree["shirts"]["BC Fernelmont A"] == red
+    assert tree["sheets"]["NA202060"]["address"] == shown["address"]
+    calendar = (target / "bc-fernelmont/dames-a.ics").read_text(encoding="utf-8")
+    assert "5380 Noville" in calendar.replace("\n ", "")

@@ -1,7 +1,7 @@
 import pytest
 
 from entredeux.matches import Match
-from entredeux.teams import SENIORS, Series, by_team, split_name
+from entredeux.teams import SENIORS, Series, by_team, level, split_name
 
 # As written by the five provinces, the region and the national federation.
 SERIES = {
@@ -105,3 +105,24 @@ def test_cup_pool_without_a_name():
 def test_two_teams_of_the_same_club():
     matches = [game("NA1", "Provincial 3 Messieurs", "Club B", "Club C")]
     assert [team.label for team in by_team(matches, "Club")] == ["Messieurs B", "Messieurs C"]
+
+
+@pytest.mark.parametrize(
+    ("number", "series", "name"),
+    [
+        ("NA121001", "Provincial 1 Dames", "Championnat P1"),
+        ("NA113001", "Provincial 2 Messieurs Série B", "Championnat P2, série B"),
+        ("NA151001", "Provincial PU16 - Série A", "Championnat U16, série A"),
+        ("NA654001", "Provincial 2ème tour U16 - Série 4", "Championnat 2e tour U16, série 4"),
+        ("NA171001", "Provincial U12 Garçons et Mixtes Série A", "Championnat U12, série A"),
+        ("LU111001", "P2 Dames $", "Championnat P2"),
+        ("BW194001", "U12MXD", "Championnat U12 D"),
+        ("AW123001", "U18H Silver 2 C", "Championnat U18 Silver 2 C"),
+        ("NA202001", "Coupe Dames Namur", "Coupe de Namur Dames"),
+        ("LU240001", "Coupe U16D", "Coupe du Luxembourg U16 filles"),
+        ("AW217001", "Coupe AWBB Hommes - Phase finale", "Coupe AWBB Messieurs, phase finale"),
+        ("NA300001", "Amicaux Seniors", "Amical"),
+    ],
+)
+def test_level(number, series, name):
+    assert level(Match(number, series)) == name

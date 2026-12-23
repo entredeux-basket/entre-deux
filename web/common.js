@@ -52,6 +52,7 @@ export const month = format({ month: "long" });
 export const longDay = format({ weekday: "long", day: "numeric", month: "long" });
 const shortDay = format({ weekday: "short", day: "numeric", month: "short" });
 const dayOnly = format({ day: "numeric", month: "short" });
+export const shortDate = format({ day: "2-digit", month: "2-digit" });
 
 // A cup match that is not planned yet only has the week it will be played in.
 
@@ -72,5 +73,7 @@ export function formatMoment(moment) {
 
 export const readAt = (stamp) =>
   formatMoment(new Date(stamp).toLocaleString("sv-SE", { timeZone: "Europe/Brussels" }).slice(0, 16));
+
+export const capitalize = (text) => text && text[0].toUpperCase() + text.slice(1);
 
 export const keepLetter = (team) => team.replace(/ (\w)(?= |$)/, "\u00a0$1"); // no lone "A" on the next line

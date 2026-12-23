@@ -8,7 +8,7 @@ palette = "https://coolors.co/de9151-f34213-2e2e3a-bc5d2e-bbb8b2"
 gradient = false
 
 [colours]
-wall = 2
+wall = 4
 shade = 3
 light = 5
 text = 3

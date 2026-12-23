@@ -1,20 +1,22 @@
-"""Build the website: a page, the matches of each club, and a calendar for each team."""
+"""Build the website: the pages, the matches of each club, and a calendar for each team."""
 
 from __future__ import annotations
 
 import json
 import logging
 import shutil
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 
-from . import cups, theme
+from . import cups, squads, theme
 from .awbb import PROVINCES, calendar_url, series_url
 from .cups import Cup
 from .ics import calendar, day_event, full_venue, match_event
 from .matches import Match
-from .teams import Fixture, Team, by_team, is_provisional, slug
+from .rankings import Championship
+from .sheets import Sheets
+from .teams import SENIORS, Fixture, Team, by_team, is_provisional, level, slug
 
 log = logging.getLogger(__name__)
 
@@ -34,6 +36,16 @@ class Club:
         return slug(self.name)
 
 
+@dataclass(frozen=True)
+class Extras:
+    """All that the calendars can do without."""
+
+    rankings: dict[str, Championship] = field(default_factory=dict)  # by code
+    sheets: Sheets = field(default_factory=Sheets)
+    referees: dict[str, list[str]] = field(default_factory=dict)  # by match number
+    squads: Path = Path()
+
+
 def build(
     target: Path,
     clubs: list[Club],
@@ -43,6 +55,7 @@ def build(
     colours: dict,
     repository: str,
     now: datetime,
+    extras: Extras,
 ) -> None:
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(PAGE, target)
@@ -51,6 +64,8 @@ def build(
 
     rounds: dict[str, str] = {}
     (target / "coupes").mkdir()
+    (target / "matchs").mkdir()
+    today = now.date().isoformat()
     for cup in followed_cups:
         try:
             names, tree = cups.round_names(cup), cups.describe(cup)
@@ -59,10 +74,21 @@ def build(
             log.exception("%s: no tree", cup.name)
             continue
         rounds |= names
-        content = {**tree, "source": series_url(cup.id)}
+        content = {
+            **tree,
+            "name": level(cup.matches[0]),
+            "source": series_url(cup.id),
+            "shirts": extras.sheets.shirts(cup.code),
+            "sheets": {match.number: _describe_sheet(match, extras) for match in cup.matches},
+        }
         _write_json(target / "coupes" / f"{cup.code.lower()}.json", content)
+        for match in cup.matches:
+            match = replace(match, changed=f"{cup.read}T00:00:00Z")
+            _write_match(
+                target / "matchs", Fixture(match, "coupe", True), content["source"], extras, today
+            )
     for club in clubs:
-        _write_club(target / club.folder, club, events, rounds)
+        _write_club(target, club, events, rounds, extras, today)
 
     index = {
         "updated": now.isoformat(timespec="seconds"),
@@ -75,67 +101,131 @@ def build(
     _write_json(target / "index.json", index)
 
 
-def _write_club(folder: Path, club: Club, events: list[dict], rounds: dict[str, str]) -> None:
+def _write_club(
+    target: Path,
+    club: Club,
+    events: list[dict],
+    rounds: dict[str, str],
+    extras: Extras,
+    today: str,
+) -> None:
+    folder = target / club.folder
     folder.mkdir()
     source = calendar_url(club.id)
     teams = []
+    codes = set()
     for team, fixtures in by_team(club.matches, club.name).items():
         days = [event for event in events if _concerns(event, club, team)]
         dated = [fixture for fixture in fixtures if fixture.match.date]
-        entries = [match_event(fixture, source) for fixture in dated]
+        entries = [match_event(fixture, source, _place(fixture.match, extras)) for fixture in dated]
         entries += [day_event(day["date"], day["name"], day["note"], day["source"]) for day in days]
 
         name = slug(team.label)
         (folder / f"{name}.ics").write_text(
             calendar(f"{club.name} {team.label}", entries), encoding="utf-8", newline=""
         )
+        for fixture in fixtures:
+            codes.add(cups.code(fixture.match))
+            _write_match(target / "matchs", fixture, source, extras, today)
+        season = _season(fixtures)
         teams.append(
             {
                 "slug": name,
                 "name": team.label,
                 "group": team.group,
                 "variant": team.variant,
-                "series": _latest_series(fixtures),
-                "matches": [_describe(fixture, rounds) for fixture in fixtures],
+                "young": team.age != SENIORS,
+                "season": season,
+                "squad": squads.load(extras.squads / club.folder / f"{name}.toml", team, season),
+                "competitions": _competitions(fixtures),
+                "matches": [_describe(fixture, rounds, extras) for fixture in fixtures],
                 "days": [{**day, "date": day["date"].isoformat()} for day in days],
             }
         )
-    _write_json(
-        folder / "matches.json",
-        {"name": club.name, "source": source, "upToDate": club.up_to_date, "teams": teams},
-    )
+    content = {
+        "name": club.name,
+        "source": source,
+        "upToDate": club.up_to_date,
+        "teams": teams,
+        "rankings": {
+            code: {"read": ranking.read, "table": [asdict(row) for row in ranking.table]}
+            for code, ranking in extras.rankings.items()
+            if code in codes
+        },
+        "shirts": {code: extras.sheets.shirts(code) for code in codes},
+    }
+    _write_json(folder / "matches.json", content)
+
+
+def _write_match(folder: Path, fixture: Fixture, source: str, extras: Extras, today: str) -> None:
+    """A calendar with a single match, for those who only want that one."""
+    match = fixture.match
+    if match.date < today or not match.time or is_provisional(match):
+        return
+    if not (match.home and match.away):
+        return
+    event = match_event(fixture, source, _place(match, extras))
+    content = calendar(f"{match.home} – {match.away}", [event])
+    (folder / f"{match.number}.ics").write_text(content, encoding="utf-8", newline="")
 
 
 def _concerns(event: dict, club: Club, team: Team) -> bool:
     return event["province"] == club.province and team.age >= event["youngest"]
 
 
-def _latest_series(fixtures: list[Fixture]) -> str:
-    """Young teams change series halfway through the season."""
-    championship = [fixture for fixture in fixtures if fixture.kind == "championnat"]
-    return championship[-1].match.series if championship else ""
+def _season(fixtures: list[Fixture]) -> str:
+    year = cups.season([fixture.match for fixture in fixtures])
+    return f"{year}-{year + 1}" if year else ""
 
 
-def _describe(fixture: Fixture, rounds: dict[str, str]) -> dict:
+def _competitions(fixtures: list[Fixture]) -> list[dict]:
+    """Championships first, starting with the current one: young teams change halfway."""
+    found = {}
+    for fixture in fixtures:
+        if fixture.kind != "amical":
+            code = cups.code(fixture.match)
+            found[code] = {"code": code, "kind": fixture.kind, "name": level(fixture.match)}
+    kinds = {
+        kind: [one for one in found.values() if one["kind"] == kind]
+        for kind in ("championnat", "coupe")
+    }
+    return [*reversed(kinds["championnat"]), *kinds["coupe"]]
+
+
+def _place(match: Match, extras: Extras) -> str:
+    return ", ".join(filter(None, [full_venue(match.venue), extras.sheets.address(match)]))
+
+
+def _describe_sheet(match: Match, extras: Extras) -> dict:
+    return {
+        "venue": full_venue(match.venue),
+        "address": extras.sheets.address(match),
+        "referees": extras.referees.get(match.number, []),
+    }
+
+
+def _describe(fixture: Fixture, rounds: dict[str, str], extras: Extras) -> dict:
     match = fixture.match
     round_name = rounds.get(match.number, "")
     waiting = is_provisional(match)
     return {
+        "number": match.number,
         "date": match.date,
         "time": "" if waiting else match.time,
         "week": waiting,
         "home": match.home,
         "away": match.away,
         "atHome": fixture.at_home,
-        "venue": full_venue(match.venue),
-        "series": match.series,
+        "code": cups.code(match),
+        "competition": level(match),
         "kind": fixture.kind,
         "round": round_name or (match.round and f"tour {match.round}"),
-        "cup": cups.code(match).lower() if round_name else "",
+        "tree": bool(round_name),
         "score": match.score,
         "status": match.status,
         "movedFrom": match.moved_from,
         "certain": fixture.certain,
+        **_describe_sheet(match, extras),
     }
 
 

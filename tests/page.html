@@ -11,7 +11,17 @@
 </style>
 <div class="multiselect" id="series"><input placeholder="Par série"><ul></ul></div>
 <div class="multiselect" id="clubs"><input placeholder="Par club"><ul></ul></div>
+<div id="tabs"></div>
+<div id="ranking" class="bps-ranking"></div>
 <div id="lists"></div>
+<div class="modal" hidden><button class="close">×</button></div>
+<div class="modal" id="sheet" hidden>
+  <button class="close">×</button> <h4 class="modal-title"></h4>
+  <div><div class="team-name"></div> <p class="team-main-colors"></p></div>
+  <div><div class="team-name"></div> <p class="team-main-colors"></p>
+    <span class="team-reserve-colors">(Jeu de réserve : maillot bleu et short jaune)</span></div>
+  <h4 class="venue-address"></h4>
+</div>
 
 <script type="module">
   const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
@@ -42,7 +52,11 @@
     "BC Centre Gaume Tintigny": 1,
     "BC Fernelmont": 1477,
   });
-  fill("series", "serie_id", { "Coupe Dames Namur": 6450, "Coupe de Namur Messieurs": 6449 });
+  fill("series", "serie_id", {
+    "Coupe Dames Namur": 6450,
+    "Coupe de Namur Messieurs": 6449,
+    "Provincial 1 Dames": 6148,
+  });
 
   // The two lists of matches
   const row = (match, code) => {
@@ -62,11 +76,54 @@
       <th class="game-reference">Num.</th></tr></thead>
     <tbody>${matches.map((match) => row(match, code)).join("")}</tbody></table></div>`;
 
+  // The sheet of a match. The address of the previous one stays until the new one comes in.
+  const sheet = document.getElementById("sheet");
+  sheet.querySelector(".close").addEventListener("click", () => { sheet.hidden = true; });
+  document.getElementById("lists").addEventListener("click", async ({ target }) => {
+    const text = (name) => target.closest("tr").querySelector(name).textContent.trim();
+    const [home, away] = sheet.querySelectorAll(".team-name");
+    sheet.querySelector(".modal-title").textContent = `N° du match ${text(".game-reference")}`;
+    home.textContent = text(".home-team-name");
+    away.textContent = text(".away-team-name");
+    for (const colours of sheet.querySelectorAll(".team-main-colors")) {
+      colours.textContent = "maillot rouge et noir et short noir";
+    }
+    sheet.hidden = false;
+    const venue = text(".game-venue");
+    await fetch(`coupe-dames.json?_path=venue/${venue}`);
+    await pause(60);
+    sheet.querySelector(".venue-address").textContent = `Rue du ${venue}, 1 , 5000 Namur`;
+  });
+
+  if (parameters.get("serie_id") === "6148" && parameters.get("serie_tab") === "ranking") {
+    const head = (names) => `<thead><tr>${names.map((name) =>
+      `<th><div>${name}</div><span class="sr-only"> (Click to sort ascending)</span></th>`).join("")}</tr></thead>`;
+    const table = (names, rows) => `<table>${head(names)}<tbody>${rows.map((cells) =>
+      `<tr>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    document.getElementById("ranking").innerHTML =
+      table(["#", "EQUIPE", "J", "V", "D", "N", "Pts"], [[1, "RBC Erpent A", 13, 9, 4, 0, 31]]) +
+      table(["#", "EQUIPE", "J", "V", "D", "N", "F", "+", "-", "Pts"], [
+        [1, "RBC Erpent A", 13, 9, 4, 0, 0, 821, 759, 31],
+        [2, "BC Fernelmont A", 11, 5, 6, 0, 0, 582, 650, 21],
+      ]);
+    const all = await (await fetch("fernelmont.json")).json();
+    const matches = all.filter(({ number }) => number.startsWith("NA121"));
+    document.getElementById("lists").innerHTML = block("Calendrier complet", matches, "P1DD");
+  }
+
   if (parameters.get("serie_id") === "6450") {
     const matches = await (await fetch("coupe-dames.json")).json();
     // The real page also shows the places that nobody takes.
     matches.push({ ...matches[0], number: "NA202001", home: "bye-1", away: "bye-2" });
-    document.getElementById("lists").innerHTML = block("Calendrier complet", matches, "CNAMD");
+    const lists = document.getElementById("lists");
+    lists.innerHTML = block("Calendrier complet", matches, "CNAMD");
+    // A series opens on its summary.
+    lists.hidden = true;
+    const tab = document.createElement("button");
+    tab.className = "nav-link";
+    tab.textContent = "Calendrier complet";
+    tab.addEventListener("click", () => { lists.hidden = false; });
+    document.getElementById("tabs").append(tab);
   }
 
   if (parameters.get("club_id")) {

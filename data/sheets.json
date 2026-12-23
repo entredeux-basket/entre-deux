@@ -1,0 +1,295 @@
+{
+ "addresses": {
+  "AR de Marche": {
+   "BC Marche": "Rue Cornimont, 6900 Marche-en-Famenne"
+  },
+  "Andenne Arena": {
+   "Andenne Basket": "Rue Docteur Mélin 14, 5300 Andenne"
+  },
+  "CS Docteur Rolin": {
+   "RBC Mettet": "rue du Cheslé, 5620 Florennes"
+  },
+  "CS José Tyssaen": {
+   "R.B.C. Belgrade": "Rue des Tautis 19, 5001 Belgrade"
+  },
+  "CS Maillen": {
+   "Royal BC Maillen": "Rue de Crupet 45, 5330 Maillen"
+  },
+  "CS Malonne": {
+   "BC Malonne": "Champ Ha 20, 5020 Malonne"
+  },
+  "CS Miavoye": {
+   "BC Miavoye GH": "Rue Sous Lieutenant Pierard 1, 5520 Onhaye"
+  },
+  "CS Philippeville": {
+   "BC Fraire-Philippeville": "de la Gendarmerie 30B, 5600 Philippeville"
+  },
+  "CS Sombreffe": {
+   "BC Sombreffe": "Allée du Château Chinon 6, 5140 Sombreffe"
+  },
+  "CS Tassin": {
+   "BC Givet-Doische": "Rue Berthelot, 12, F - 08600 Givet"
+  },
+  "CS de Beez": {
+   "BC Boninne": "Avenue Reine Elisabeth 2, 5000 Beez",
+   "Royal Gallia BC Beez": "Avenue Reine Elisabeth 2, 5000 Beez"
+  },
+  "CS de Seilles": {
+   "New Conti 21": "Rue Hendschel 40, 5300 Selles"
+  },
+  "CS de l'Orneau": {
+   "RBB Gembloux": "Chaussée de Namur 28, 5030 Gembloux"
+  },
+  "CS de la Hulle": {
+   "Profondeville Sharks": "Avenue de Roquebrune 32, 5170 Profondeville"
+  },
+  "CS de la Plante": {
+   "BC Fernelmont": "Chaussée de Dinant, 220, 5000 Namur",
+   "J.S.La Plante": "Chaussée de Dinant, 220, 5000 Namur"
+  },
+  "Couvidome Bernard Pignon": {
+   "RUS Mariembourg": "Rue de la Foulerie 12, 5660 Couvin"
+  },
+  "Ecole Comm. Hamois": {
+   "BC Hamois": "Rue d'Hubinne, 3, 5360 Hamois"
+  },
+  "HO Jemeppe-sur-Sambre": {
+   "AS Mazy-Spy": "rue Saint-Martin 25, 5190 Jemeppe-sur-Sambre"
+  },
+  "HO d'Eghezée": {
+   "RBC Éghezée": "Rue de la Gare 5, 5310 Eghezée"
+  },
+  "HO de Gesves": {
+   "RCS Faulx Les Tombes": "Chaussée de Gramptinne, 116, 5340 Gesves"
+  },
+  "HO de Jemelle": {
+   "BC Rochefort": "Rue des Jardins, 1, 5580 Jemelle"
+  },
+  "HO de Laneffe": {
+   "BC Fraire-Philippeville": "Les Battis 17, 5651 Walcourt"
+  },
+  "HO de Loyers": {
+   "RBC Loyers": "Comognes de Loyers, 42, 5101 Loyers"
+  },
+  "HO de Natoye": {
+   "Royal CS Natoye": "Rue du Château d'Eau, 31 31, 5360 Natoye"
+  },
+  "HO du Fouery": {
+   "Cerfontaine B.C.": "Rue du Fouery, 4, 5630 Cerfontaine"
+  },
+  "HS Ramillies": {
+   "Ramillies BC": "avenue des Déportés 48, 1367 Ramillies"
+  },
+  "Hall Octave Henry": {
+   "Basket Namur Capitale": "Rue de Gembloux, 224, 5002 Saint-Servais"
+  },
+  "Hall Sportif de Fernelmont": {
+   "BC Fernelmont": "Rue de la Rénovation, 8, 5380 Noville-les-Bois"
+  },
+  "Hall Sportif de La Bruyère": {
+   "NBCLB": "rue de Rhisnes 3, 5081 Emines"
+  },
+  "Hall sportif de Jambes": {
+   "RBC Erpent": "Rue Michiels 8, 5100 Jambes",
+   "Royal Mosa Jambes": "Rue Michiels 8, 5100 Jambes"
+  },
+  "Institut Tech. Dinant": {
+   "Royal Herbuchenne Dinant": "Chemin d'Herbuchenne, 1, 5500 Dinant"
+  },
+  "Salle Communale": {
+   "BC Ohey": "Voie de Rauyisse, 2, 5350 Ohey"
+  },
+  "Salle Joseph Laloux": {
+   "RBC Ciney": "Rue Saint-Quentin 10b, 5590 Ciney"
+  },
+  "Salle de Héron": {
+   "BC Fernelmont": "Chaussée de Wavre, 41A, 4217 Héron"
+  },
+  "Salle du Collège N-D de la Paix": {
+   "RBC Erpent": "Place Notre-Dame de la Paix, 5, 5101 Erpent"
+  }
+ },
+ "kits": {
+  "NA113": {
+   "Andenne Basket B": ["maillot noir et short noir", ""],
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "BC Fraire-Philippeville B": ["maillot noir et rouge et short noir et rouge", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "New Conti 21": ["maillot orange et short orange", "(Jeu de réserve : maillot bleu et short orange)"],
+   "Profondeville Sharks C": ["maillot bleu et short bleu", "(Jeu de réserve : maillot r2 hommes - noir (à domicile) et short r2 hommes - noir (à domicile))"],
+   "RBB Gembloux C": ["maillot blanc et short noir", ""],
+   "RBC Loyers D": ["maillot rouge et short rouge", ""],
+   "RBC Éghezée A": ["maillot bleu et short bleu", ""],
+   "RUS Mariembourg A": ["maillot blanc et short blanc", ""],
+   "Royal BC Maillen B": ["maillot mauve et blanc et short mauve et blanc", ""],
+   "Royal Herbuchenne Dinant": ["maillot bleu marine et short bleu marine", ""]
+  },
+  "NA115": {
+   "BC Fernelmont B": ["maillot rouge et short rouge", ""],
+   "BC Hamois": ["maillot bleu et short bleu", ""],
+   "BC Malonne B": ["maillot vert et short vert", ""],
+   "BC Marche D": ["maillot vert et short vert", ""],
+   "BC Miavoye GH": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "BC Sombreffe C": ["maillot bleu et blanc et short bleu et blanc", ""],
+   "Cerfontaine B.C. C": ["maillot bleu et short bleu", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "NBCLB B": ["maillot blanc et bleu et short bleu", ""],
+   "RBC Erpent E": ["", ""],
+   "RBC Éghezée C": ["maillot bleu et short bleu", ""],
+   "RUS Mariembourg B": ["maillot blanc et short blanc", ""],
+   "Royal Gallia BC Beez D": ["maillot rouge et short rouge", ""]
+  },
+  "NA116": {
+   "Andenne Basket C": ["maillot noir et short noir", ""],
+   "BC Fernelmont C": ["maillot rouge et short rouge", ""],
+   "BC Givet-Doische": ["", ""],
+   "BC Malonne C": ["maillot vert et short vert", ""],
+   "Cerfontaine B.C. B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot rouge et short bleu)"],
+   "J.S.La Plante": ["maillot noir et short noir", ""],
+   "NBCLB C": ["maillot blanc et bleu et short bleu", ""],
+   "RBC Ciney B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Erpent F": ["", ""],
+   "RBC Mettet A": ["maillot bleu et rouge et short bleu et rouge", ""],
+   "RBC Éghezée D": ["maillot bleu et short bleu", ""],
+   "RUS Mariembourg C": ["maillot blanc et short blanc", ""],
+   "Ramillies BC": ["maillot noir et orange et short noir et orange", ""],
+   "Royal CS Natoye E": ["maillot jaune et short jaune", ""]
+  },
+  "NA121": {
+   "BC Boninne C": ["maillot jaune et short jaune", ""],
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "BC Malonne A": ["maillot vert et short vert", ""],
+   "Basket Namur Capitale D": ["maillot rouge et short rouge", ""],
+   "J.S.La Plante A": ["maillot noir et short noir", ""],
+   "Profondeville Sharks A": ["maillot noir et short noir", "(Jeu de réserve : maillot bleu et short bleu)"],
+   "R.B.C. Belgrade": ["maillot vert et short vert", ""],
+   "RBC Ciney C": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Erpent A": ["", ""],
+   "RCS Faulx Les Tombes": ["maillot rouge et short rouge", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Royal BC Maillen A": ["maillot mauve et blanc et short mauve et blanc", ""],
+   "Royal CS Natoye D": ["maillot jaune et short jaune", "(Jeu de réserve : maillot bleu et short jaune)"]
+  },
+  "NA125": {
+   "BC Boninne E": ["maillot jaune et short jaune", ""],
+   "BC Fernelmont B": ["maillot rouge et short rouge", ""],
+   "BC Givet-Doische B": ["maillot blanc et short blanc", ""],
+   "BC Marche B": ["maillot vert et short vert", ""],
+   "BC Miavoye GH": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
+   "NBCLB B": ["maillot blanc et bleu et short bleu", ""],
+   "RBC Erpent B": ["", ""],
+   "RBC Éghezée B": ["maillot bleu et short bleu", ""],
+   "RUS Mariembourg": ["maillot blanc et short blanc", ""],
+   "Ramillies BC": ["maillot noir et orange et short noir et orange", ""],
+   "Royal BC Maillen C": ["maillot mauve et blanc et short mauve et blanc", ""],
+   "Royal CS Natoye E": ["maillot jaune et short jaune", "(Jeu de réserve : maillot bleu et short jaune)"],
+   "Royal Mosa Jambes B": ["maillot bleu et short bleu", ""]
+  },
+  "NA146": {
+   "BC Boninne A": ["maillot jaune et short jaune", ""],
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "BC Fraire-Philippeville A": ["maillot noir et rouge et short noir et rouge", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "BC Marche": ["maillot vert et short vert", ""],
+   "Cerfontaine B.C. A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot rouge et short bleu)"],
+   "RBB Gembloux": ["maillot blanc et short noir", ""],
+   "RBC Ciney C": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Éghezée": ["maillot bleu et short bleu", ""],
+   "Ramillies BC": ["maillot noir et orange et short noir et orange", ""],
+   "Royal BC Maillen A": ["maillot mauve et blanc et short mauve et blanc", ""],
+   "Royal BC Maillen B": ["maillot mauve et blanc et short mauve et blanc", ""]
+  },
+  "NA151": {
+   "AS Mazy-Spy": ["maillot noir et short noir", ""],
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "BC Marche B": ["maillot vert et short vert", ""],
+   "RBB Gembloux A": ["maillot blanc et short noir", ""],
+   "RBC Ciney A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Royal Gallia BC Beez A": ["maillot rouge et short rouge", ""]
+  },
+  "NA183": {
+   "BC Boninne A": ["maillot jaune et short jaune", ""],
+   "BC Fernelmont B": ["maillot rouge et short rouge", ""],
+   "BC Malonne C": ["maillot vert et short vert", ""],
+   "Basket Namur Capitale B": ["maillot rouge et short rouge", ""],
+   "NBCLB B": ["maillot blanc et bleu et short bleu", ""],
+   "R.B.C. Belgrade E": ["maillot vert et short vert", ""],
+   "RBB Gembloux A": ["maillot blanc et short noir", ""],
+   "RBC Erpent C": ["", ""],
+   "RUS Mariembourg A": ["maillot blanc et short blanc", ""],
+   "Ramillies BC": ["maillot noir et orange et short noir et orange", ""]
+  },
+  "NA201": {
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "BC Fernelmont B": ["maillot rouge et short rouge", ""],
+   "BC Fernelmont C": ["maillot rouge et short rouge", ""],
+   "BC Malonne B": ["maillot vert et short vert", ""],
+   "BC Marche A": ["maillot vert et short vert", ""],
+   "R.B.C. Belgrade C": ["maillot vert et short vert", ""],
+   "R.B.C. Belgrade D": ["maillot vert et short vert", ""],
+   "RBC Éghezée B": ["maillot bleu et short bleu", ""]
+  },
+  "NA202": {
+   "Andenne Basket A": ["maillot noir et short noir", ""],
+   "BC Boninne C": ["maillot jaune et short jaune", ""],
+   "BC Boninne D": ["maillot jaune et short jaune", ""],
+   "BC Boninne E": ["maillot jaune et short jaune", ""],
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "BC Fernelmont B": ["maillot rouge et short rouge", ""],
+   "BC Fraire-Philippeville A": ["maillot noir et rouge et short noir et rouge", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "BC Givet-Doische A": ["", ""],
+   "BC Malonne A": ["maillot vert et short vert", ""],
+   "BC Malonne B": ["maillot vert et short vert", ""],
+   "BC Marche A": ["maillot vert et short vert", ""],
+   "BC Marche B": ["maillot vert et short vert", ""],
+   "BC Miavoye GH": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short noir)"],
+   "BC Ohey": ["", ""],
+   "BC Sombreffe A": ["maillot bleu et blanc et short bleu et blanc", ""],
+   "BC Sombreffe B": ["maillot bleu et blanc et short bleu et blanc", ""],
+   "Basket Namur Capitale D": ["maillot rouge et short rouge", ""],
+   "Basket Namur Capitale E": ["maillot rouge et short rouge", ""],
+   "Cerfontaine B.C. A": ["maillot bleu et short bleu", "(Jeu de réserve : maillot rouge et short rouge)"],
+   "J.S.La Plante A": ["maillot noir et short noir", ""],
+   "J.S.La Plante B": ["maillot noir et short noir", ""],
+   "NBCLB A": ["maillot blanc et bleu et short bleu", ""],
+   "NBCLB B": ["maillot blanc et bleu et short bleu", ""],
+   "Profondeville Sharks A": ["maillot noir et short noir", "(Jeu de réserve : maillot bleu et short bleu)"],
+   "Profondeville Sharks B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot r2 hommes - noir (à domicile) et short r2 hommes - noir (à domicile))"],
+   "R.B.C. Belgrade": ["maillot vert et short vert", ""],
+   "RBC Ciney C": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Ciney D": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Erpent A": ["", ""],
+   "RBC Éghezée A": ["maillot bleu et short bleu", ""],
+   "RBC Éghezée B": ["maillot bleu et short bleu", ""],
+   "RCS Faulx Les Tombes": ["maillot rouge et short rouge", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RUS Mariembourg": ["maillot blanc et short blanc", ""],
+   "Ramillies BC": ["maillot noir et orange et short noir et orange", ""],
+   "Royal BC Maillen A": ["maillot mauve et blanc et short mauve et blanc", ""],
+   "Royal BC Maillen B": ["maillot mauve et blanc et short mauve et blanc", ""],
+   "Royal BC Maillen C": ["maillot mauve et blanc et short mauve et blanc", ""],
+   "Royal CS Natoye D": ["maillot jaune et short jaune", "(Jeu de réserve : maillot bleu et short jaune)"],
+   "Royal CS Natoye E": ["maillot jaune et short jaune", "(Jeu de réserve : maillot bleu et short jaune)"],
+   "Royal Mosa Jambes A": ["maillot bleu et short bleu", ""]
+  },
+  "NA204": {
+   "BC Boninne A": ["maillot jaune et short jaune", ""],
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""]
+  },
+  "NA207": {
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "Ramillies BC": ["maillot noir et orange et short noir et orange", ""]
+  },
+  "NA209": {
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "RBB Gembloux A": ["maillot blanc et short noir", ""]
+  },
+  "NA211": {
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "R.B.C. Belgrade D": ["maillot vert et short vert", ""]
+  },
+  "NA654": {
+   "BC Fernelmont A": ["maillot rouge et short rouge", ""],
+   "BC Hamois": ["maillot bleu et short bleu", ""],
+   "BC Rochefort": ["maillot rouge et short rouge", ""],
+   "RBC Ciney B": ["maillot bleu et short bleu", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "RBC Éghezée": ["maillot bleu et short bleu", ""]
+  }
+ },
+ "season": 2026
+}

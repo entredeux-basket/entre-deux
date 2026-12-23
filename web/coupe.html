@@ -25,6 +25,7 @@
     <div>
       <h1 id="name"></h1>
       <p id="state"></p>
+      <p id="hint" hidden>Clique sur un match pour ses infos, sur une équipe pour suivre son parcours.</p>
     </div>
     <p class="where" id="choices" hidden>
       <label class="pick"><span></span><select id="from" aria-label="Premier tour affiché"></select></label>
@@ -35,9 +36,11 @@
   <main class="bracket" id="bracket" tabindex="0" aria-label="Tableau de la coupe"></main>
 
   <footer>
-    <p>Les matchs viennent des <a id="source" href="https://www.awbb.be/competitions-awbb/">calendriers
-      publics de l'AWBB</a>. <span id="updated"></span> Site non officiel : en cas de doute, c'est
-      celui de l'AWBB qui fait foi.</p>
+    <p>Site non officiel.<br>
+      Les matchs viennent des <a id="source" href="https://www.awbb.be/competitions-awbb/">calendriers
+      publics de l'AWBB</a>&nbsp;: les nouveaux tours de coupes, les matchs déplacés et les scores sont
+      régulièrement mis à jour.<br>
+      <span id="updated"></span></p>
     <p><button id="colours" type="button">Essayer d'autres couleurs</button></p>
   </footer>
 </body>

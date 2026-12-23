@@ -2,6 +2,7 @@ import { setUpColours } from "./colours.js";
 import {
   $, calm, choose, element, fill, formatDay, load, longDay, morph, today,
 } from "./common.js";
+import { openMatch } from "./sheets.js";
 
 const search = new URLSearchParams(location.search);
 const cup = await load(`coupes/${encodeURIComponent(search.get("coupe"))}.json`);
@@ -37,11 +38,39 @@ function branch(tie, round) {
   }
   const plate = element("article", { className: "tie", tie, round }, ...sides(tie).map((side) => line(tie, side)));
   if (tie.date) plate.append(element("p", { className: "when" }, ...when(tie)));
+  if (tie.number) plate.prepend(opener(tie, round));
   plate.classList.toggle("open", !tie.over);
   plate.classList.toggle("empty", sides(tie).every(({ team }) => !team));
   plate.style.viewTransitionName = `tie-${tie.number ?? "final"}`;
   item.append(plate);
   return item;
+}
+
+// It lies under the names of the teams, and takes the clicks on the rest of the plate.
+function opener(tie, round) {
+  const button = element("button", { type: "button", className: "opener", onclick: () => show(tie, round) });
+  const names = sides(tie).map(({ team }) => team || "à désigner");
+  button.setAttribute("aria-label", `Infos du match ${names.join(" – ")}`);
+  return button;
+}
+
+function show(tie, round) {
+  openMatch({
+    ...tie,
+    ...cup.sheets[tie.number],
+    title: `${cup.name}, ${cup.rounds[round].toLowerCase().replace(/s\b/g, "")}`,
+    sides: sides(tie).map((side) => ({ ...side, kits: cup.shirts[side.team], notes: path(side, round - 1) })),
+  });
+}
+
+// How a team got here, latest match first.
+function path({ team, before }, round) {
+  if (!before) return [];
+  const [own, other] = before.home.team === team ? sides(before) : sides(before).reverse();
+  const points = own.points == null ? "qualifié" : `${own.points}\u2060–\u2060${other.points}`;
+  const known = team && own.team === team;
+  const step = `${cup.rounds[round].replace(" de finale", "")} : ${points}${other.team ? ` contre ${other.team}` : ""}`;
+  return [known && step, ...path({ team, before: own.before }, round - 1)].filter(Boolean);
 }
 
 function line(tie, side) {
@@ -173,7 +202,7 @@ if (cup) {
   $("state").textContent = state();
   $("source").href = cup.source;
   $("updated").textContent = `Dernière lecture le ${longDay(cup.read)}.`;
-  $("choices").hidden = false;
+  $("choices").hidden = $("hint").hidden = false;
   const starts = cup.rounds.map((name, index) => [`Depuis ${/^\d/.test(name) ? "le" : "les"} ${name.toLowerCase()}`, index]);
   if (starts.length > 1) starts.pop(); // a final on its own is no tree
   fill(from, [["", starts]]);

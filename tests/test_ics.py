@@ -16,19 +16,22 @@ def fixture(kind="championnat", certain=True, **changes):
 
 
 def test_event():
-    event = match_event(fixture(), "https://example.org")
+    event = match_event(
+        fixture(), "https://example.org", "Hall Sportif de Fernelmont, 5380 Noville"
+    )
     assert "UID:NA121073-2026@entre-deux" in event
     assert "DTSTART:20270108T180000Z" in event, "seven o'clock in Belgium, in winter"
     assert "DTEND:20270108T194500Z" in event
     assert "SUMMARY:BC Fernelmont A – RBC Ciney C" in event
+    assert "LOCATION:Hall Sportif de Fernelmont\\, 5380 Noville" in event
 
 
 def test_summer_time():
-    assert "DTSTART:20270417T170000Z" in match_event(fixture(date="2027-04-17"), "")
+    assert "DTSTART:20270417T170000Z" in match_event(fixture(date="2027-04-17"), "", "")
 
 
 def test_match_without_a_time_takes_the_whole_day():
-    event = match_event(fixture(time=""), "")
+    event = match_event(fixture(time=""), "", "")
     assert "DTSTART;VALUE=DATE:20270108" in event
     assert "DTEND;VALUE=DATE:20270109" in event
 
@@ -42,24 +45,24 @@ def test_titles():
 
 
 def test_a_moved_match_says_so():
-    event = match_event(fixture(moved_from="2027-01-15 21:00", revision=2), "")
+    event = match_event(fixture(moved_from="2027-01-15 21:00", revision=2), "", "")
     assert "SEQUENCE:2" in event
     assert "prévu d'abord le vendredi 15 janvier à 21:00" in "".join(event)
 
 
 def test_a_cup_match_without_a_real_date_takes_the_week():
     waiting = fixture("coupe", series="Coupe Dames", date="2027-02-08", time="18:00")
-    event = match_event(waiting, "")
+    event = match_event(waiting, "", "")
     assert "DTSTART;VALUE=DATE:20270208" in event
     assert "DTEND;VALUE=DATE:20270215" in event
     assert title(waiting).endswith(" (date à fixer)")
 
-    planned = match_event(fixture("coupe", series="Coupe Dames", date="2027-02-12"), "")
+    planned = match_event(fixture("coupe", series="Coupe Dames", date="2027-02-12"), "", "")
     assert "DTSTART;VALUE=DATE:20270212" not in planned
 
 
 def test_file_format():
-    event = match_event(fixture(venue="Hall; de, Fernelmont"), "https://example.org/" + "é" * 80)
+    event = match_event(fixture(), "https://example.org/" + "é" * 80, "Hall; de, Fernelmont")
     text = calendar("BC Fernelmont Dames A", [event])
     assert "LOCATION:Hall\\; de\\, Fernelmont\r\n" in text
     assert text.endswith("END:VCALENDAR\r\n")

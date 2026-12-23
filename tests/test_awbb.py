@@ -3,6 +3,7 @@
 import pytest
 
 from entredeux import awbb
+from entredeux.sheets import teams
 
 
 @pytest.fixture(scope="module")
@@ -36,6 +37,40 @@ def test_reads_every_match(website, rows):
 def test_reads_a_whole_cup(website, cup):
     assert website.find_series(awbb.CUPS["NA"], "Coupe Dames Namur") == 6450
     assert website.read_series(6450, "Coupe Dames Namur") == cup.matches
+
+
+def test_reads_a_ranking(website):
+    assert website.find_series(awbb.RANKINGS["NA"], "Provincial 1 Dames") == 6148
+    table, matches = website.read_ranking(awbb.RANKINGS["NA"], 6148, "Provincial 1 Dames")
+    assert [(row.rank, row.team, row.points) for row in table] == [
+        (1, "RBC Erpent A", 31),
+        (2, "BC Fernelmont A", 21),
+    ]
+    assert (table[1].won, table[1].lost, table[1].scored, table[1].conceded) == (5, 6, 582, 650)
+    assert {match.number[:5] for match in matches} == {"NA121"}
+
+
+def test_opens_matches_one_after_the_other(website, cup):
+    website.read_series(6450, cup.name)
+    for number, address in [
+        ("NA202060", "Rue du Hall Sportif de Fernelmont, 1 , 5000 Namur"),
+        ("NA202059", "Rue du CS Maillen, 1 , 5000 Namur"),
+    ]:
+        match = next(match for match in cup.matches if match.number == number)
+        assert match.venue in address
+        sheet = website.read_sheet(number)
+        assert website._page.locator(".modal").filter(visible=True).count() == 0
+        assert sheet.address == address
+        assert sheet.kits[teams(match)[1]] == [
+            "maillot rouge et noir et short noir",
+            "(Jeu de réserve : maillot bleu et short jaune)",
+        ]
+
+
+def test_reads_the_referees(website):
+    assert website.read_referees(awbb.REFEREES["NA"]) == {
+        "NA121037": ["Anne Van Loo", "Jean Marc Petit"]
+    }
 
 
 def test_club_without_matches(website):

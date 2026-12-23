@@ -41,7 +41,7 @@ def calendar(name: str, events: list[list[str]]) -> str:
     return "".join(f"{_fold(line)}\r\n" for line in lines)
 
 
-def match_event(fixture: Fixture, source: str) -> list[str]:
+def match_event(fixture: Fixture, source: str, place: str) -> list[str]:
     match = fixture.match
     details = [match.series, f"Match {match.number}"]
     if fixture.kind == "coupe" and match.round:
@@ -66,7 +66,7 @@ def match_event(fixture: Fixture, source: str) -> list[str]:
         f"LAST-MODIFIED:{_compact(match.changed)}",
         *(_week(match.date) if waiting else _when(match.date, match.time)),
         f"SUMMARY:{_escape(title(fixture))}",
-        f"LOCATION:{_escape(full_venue(match.venue))}",
+        f"LOCATION:{_escape(place)}",
         f"DESCRIPTION:{_escape(description)}",
         "END:VEVENT",
     ]
