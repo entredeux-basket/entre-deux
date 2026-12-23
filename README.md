@@ -26,7 +26,8 @@ Projet personnel, sans lien avec l'AWBB. En cas de doute, c'est son site qui fai
 7. Il écrit un fichier `.ics` par équipe et les pages web.
 
 Si la page de l'AWBB est en panne ou change de forme, les agendas gardent les derniers matchs
-connus et GitHub envoie un e-mail au propriétaire du dépôt.
+connus. GitHub envoie un e-mail au propriétaire du dépôt si la page a changé, ou si elle ne répond plus
+depuis un jour.
 
 ## Installer sa propre version
 
@@ -122,6 +123,9 @@ pytest
   lundi qui précède, à minuit ou à 18 h. Le site et l'agenda indiquent alors la semaine entière.
 - **Certaines coupes n'ont pas de tableau.** La Coupe de Belgique est publiée autrement, et les
   poules de la Coupe AWBB sont de petits championnats. Leurs matchs sont bien dans l'agenda.
+- **Une lecture peut échouer sans raison visible.** GitHub prête une machine différente à chaque fois, et
+  le site de l'AWBB ne répond pas à certaines d'entre elles. Le programme n'insiste pas et réessaie à la
+  lecture suivante. Le bas de page donne la date de la dernière lecture réussie.
 - **Tous les arbitres ne sont pas connus.** Les noms viennent de la page des désignations du comité de
   Namur et du fichier de l'AWBB pour les matchs régionaux. Ils n'apparaissent qu'à l'approche du match.
   Les autres provinces utilisent des fichiers trop différents.

@@ -6,13 +6,16 @@ browser, like any visitor, and read the tables they display.
 
 from __future__ import annotations
 
+import logging
 import re
 import time
+from collections import Counter
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+from playwright.sync_api import Error as BrowserError
 from playwright.sync_api import Locator, Page, Route, sync_playwright
 from playwright.sync_api import TimeoutError as PageTimeout
 
@@ -20,6 +23,8 @@ from . import referees
 from .matches import Match
 from .rankings import Row
 from .sheets import HEAD_START, Sheet
+
+log = logging.getLogger(__name__)
 
 CALENDAR = "https://www.awbb.be/competitions-awbb/"
 
@@ -85,6 +90,9 @@ SHORT_PAUSE = 1
 # Milliseconds to wait for a page to fill itself in.
 PATIENCE = 45_000
 
+# Failed visits in a row before we stop knocking on a server's door.
+MISSES = 2
+
 BYE = re.compile(r"bye\b", re.I)
 
 VENUE = re.compile(r"_path=venue")
@@ -116,10 +124,15 @@ def series_url(series_id: int) -> str:
     return f"{CALENDAR}?serie_id={series_id}"
 
 
+class Unreachable(BrowserError):
+    """The server does not answer. Some of GitHub's machines never get through, others always do."""
+
+
 class Website:
     def __init__(self, page: Page) -> None:
         self._page = page
         self._next_visit = 0.0
+        self._misses: Counter[str] = Counter()  # by server, since its last answer
 
     def list_clubs(self, url: str) -> list[str]:
         """Names in the "Par club" menu of a provincial calendar."""
@@ -200,9 +213,20 @@ class Website:
         return [match for match in matches if not (BYE.match(match.home) or BYE.match(match.away))]
 
     def _open(self, url: str) -> None:
+        server = urlsplit(url).netloc
+        if self._misses[server] >= MISSES:
+            raise Unreachable(f"{server} does not answer")
         time.sleep(max(0.0, self._next_visit - time.monotonic()))
-        self._page.goto(url, wait_until="domcontentloaded")
-        self._next_visit = time.monotonic() + PAUSE
+        try:
+            self._page.goto(url, wait_until="domcontentloaded")
+        except BrowserError as error:
+            self._misses[server] += 1
+            if self._misses[server] == MISSES:
+                log.warning("%s does not answer, we leave it alone until the next run", server)
+            raise Unreachable(error.message) from error
+        finally:
+            self._next_visit = time.monotonic() + PAUSE
+        self._misses[server] = 0
 
     def _options(self, menu: str) -> Locator:
         box = self._page.locator(".multiselect").filter(has=self._page.get_by_placeholder(menu))

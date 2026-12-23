@@ -21,7 +21,7 @@ from pathlib import Path
 from playwright.sync_api import Error as BrowserError
 
 from . import cups, rankings, sheets
-from .awbb import CUPS, PROVINCES, RANKINGS, REFEREES, Website, visit
+from .awbb import CUPS, PROVINCES, RANKINGS, REFEREES, Unreachable, Website, visit
 from .cups import Cup
 from .matches import Match, SuspiciousRead, load, merge, save
 from .rankings import Championship
@@ -44,6 +44,9 @@ REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "entredeux-basket/entre-deux")
 # with many teams takes a day or two to get all its rankings and shirts.
 SPARE_TIME = 10 * 60
 
+# The AWBB does not answer every time. We only worry when it lasts.
+LONG_SILENCE = timedelta(days=1)
+
 # Matches to open on a page, at most, to learn about shirts and addresses.
 SHEETS_PER_PAGE = 25
 
@@ -64,7 +67,8 @@ def main(arguments: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     now = datetime.now(UTC)
-    failed: set[int] = set()
+    readings = load_readings()
+    worries = 0
     referees: dict[str, list[str]] = {}
     if not options.offline:
         with visit(f"https://github.com/{REPOSITORY}") as website:
@@ -72,8 +76,13 @@ def main(arguments: list[str] | None = None) -> int:
             for name in options.add:
                 follow(website, name.strip())
             for club in followed():
-                if not refresh(website, club, now):
-                    failed.add(club["id"])
+                error = refresh(website, club, now)
+                last = readings.get(club["name"])
+                if not error:
+                    readings[club["name"]] = now
+                elif not isinstance(error, Unreachable) or not last or now - last > LONG_SILENCE:
+                    worries += 1
+            save_readings(readings)
             referees = read_referees(website)
             stop = time.monotonic() + SPARE_TIME
             for name, read in extra_readings(website, now.date()):
@@ -82,12 +91,14 @@ def main(arguments: list[str] | None = None) -> int:
                     break
                 try:
                     read()
+                except Unreachable:
+                    continue  # the log already says so
                 except Exception:
                     # Whatever we find there, it must not hold back the calendars.
                     log.exception("%s: not read", name)
 
     clubs = [
-        Club(**club, matches=load(matches_file(club)), up_to_date=club["id"] not in failed)
+        Club(**club, matches=load(matches_file(club)), read=readings.get(club["name"]))
         for club in followed()
     ]
     known_cups = [cup for code in cup_matches() if (cup := cups.load(cup_file(code)))]
@@ -111,7 +122,7 @@ def main(arguments: list[str] | None = None) -> int:
     )
     names = {club["name"] for club in followed()}
     refused = [name for name in options.add if name.strip() not in names]
-    return 1 if failed or refused else 0
+    return 1 if worries or refused else 0
 
 
 def read_toml(path: Path) -> dict:
@@ -138,6 +149,30 @@ def sheets_file() -> Path:
     return DATA / "sheets.json"
 
 
+def readings_file() -> Path:
+    return DATA / "readings.json"
+
+
+def load_readings() -> dict[str, datetime]:
+    """When each club was last read with success."""
+    if not readings_file().exists():
+        return {}
+    stamps = json.loads(readings_file().read_text(encoding="utf-8"))
+    return {club: datetime.fromisoformat(stamp) for club, stamp in stamps.items()}
+
+
+def save_readings(readings: dict[str, datetime]) -> None:
+    """Once a day is precise enough, and spares the history a commit for each reading."""
+    known = load_readings()
+    if {club: read.date() for club, read in known.items()} == {
+        club: read.date() for club, read in readings.items()
+    }:
+        return
+    stamps = {club: read.isoformat(timespec="minutes") for club, read in readings.items()}
+    text = json.dumps(stamps, ensure_ascii=False, indent=1)
+    readings_file().write_text(text + "\n", encoding="utf-8")
+
+
 def cup_matches() -> dict[str, list[Match]]:
     """The matches of our clubs in each cup we can follow as a whole."""
     found: dict[str, list[Match]] = {}
@@ -162,20 +197,21 @@ def directory() -> dict:
     return json.loads(DIRECTORY.read_text(encoding="utf-8"))
 
 
-def refresh(website: Website, club: dict, now: datetime) -> bool:
+def refresh(website: Website, club: dict, now: datetime) -> Exception | None:
+    """Give back what went wrong, if anything did."""
     path = matches_file(club)
     for last_try in (False, True):
         try:
             matches = merge(load(path), website.read_matches(club["id"]), now)
         except (BrowserError, SuspiciousRead, ValueError) as error:
-            log.warning("%s: %s", club["name"], str(error).splitlines()[0])
             if last_try:
-                return False
+                log.warning("%s: %s", club["name"], str(error).splitlines()[0])
+                return error
         else:
             save(path, matches)
             log.info("%s: %d matches", club["name"], len(matches))
             read_sheets(website, matches)
-            return True
+            return None
 
 
 def extra_readings(website: Website, today: date) -> list[tuple[str, Callable[[], None]]]:
@@ -237,6 +273,8 @@ def read_referees(website: Website) -> dict[str, list[str]]:
     for organiser in organisers & REFEREES.keys():
         try:
             found |= website.read_referees(REFEREES[organiser])
+        except Unreachable:
+            continue
         except Exception:
             log.exception("%s: no referees", REFEREES[organiser])
     log.info("referees of %d matches", len(found))
@@ -250,6 +288,8 @@ def refresh_ranking(website: Website, ours: list[Match], today: date) -> None:
     try:
         series = known.id if known and known.id else website.find_series(url, name)
         table, matches = website.read_ranking(url, series, name)
+    except Unreachable:
+        raise  # that says nothing about this series
     except BrowserError as error:
         log.warning("%s: %s", name, str(error).splitlines()[0])
         if known and known.table:
@@ -272,6 +312,8 @@ def refresh_cup(website: Website, ours: list[Match], today: date) -> None:
     try:
         series = known.id if known else website.find_series(CUPS[code[:2]], name)
         matches = website.read_series(series, name)
+    except Unreachable:
+        raise
     except BrowserError as error:
         log.warning("%s: %s", name, str(error).splitlines()[0])
         return

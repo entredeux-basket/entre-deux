@@ -29,7 +29,7 @@ class Club:
     name: str
     province: str
     matches: list[Match]
-    up_to_date: bool = True
+    read: datetime | None = None  # the last time it worked
 
     @property
     def folder(self) -> str:
@@ -145,7 +145,7 @@ def _write_club(
     content = {
         "name": club.name,
         "source": source,
-        "upToDate": club.up_to_date,
+        "read": club.read.isoformat(timespec="seconds") if club.read else "",
         "teams": teams,
         "rankings": {
             code: {"read": ranking.read, "table": [asdict(row) for row in ranking.table]}

@@ -36,6 +36,10 @@ def project(tmp_path, monkeypatch, local_page):
     return tmp_path
 
 
+def club_page(project):
+    return json.loads((project / "dist/bc-fernelmont/matches.json").read_text(encoding="utf-8"))
+
+
 def test_follows_a_new_club(project, rows):
     assert cli.main(["--add", "BC Fernelmont"]) == 0
 
@@ -102,9 +106,24 @@ def test_keeps_the_last_matches_when_reading_fails(project, rows, monkeypatch):
         raise BrowserError("page introuvable")
 
     cli.main(["--add", "BC Fernelmont"])
+    before = club_page(project)["read"]
     monkeypatch.setattr(Website, "read_matches", broken)
 
     assert cli.main([]) == 1
-    club = json.loads((project / "dist/bc-fernelmont/matches.json").read_text(encoding="utf-8"))
-    assert club["upToDate"] is False
-    assert len(club["teams"][0]["matches"]) > 30
+    assert club_page(project)["read"] == before[:16] + ":00+00:00"
+    assert len(club_page(project)["teams"][0]["matches"]) > 30
+
+
+def test_only_worries_when_the_silence_lasts(project, monkeypatch):
+    cli.main(["--add", "BC Fernelmont"])
+    nobody = "http://127.0.0.1:9/"
+    monkeypatch.setattr(awbb, "CALENDAR", nobody)
+    monkeypatch.setitem(awbb.RANKINGS, "NA", nobody)
+    monkeypatch.setattr(cli, "RANKINGS", awbb.RANKINGS)
+    assert cli.main([]) == 0
+    assert not (project / "data/rankings").exists(), "we did not even get to look"
+
+    long_ago = json.dumps({"BC Fernelmont": "2026-08-01T04:23+00:00"})
+    (project / "data/readings.json").write_text(long_ago, encoding="utf-8")
+    assert cli.main([]) == 1
+    assert club_page(project)["read"] == "2026-08-01T04:23:00+00:00"

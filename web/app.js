@@ -9,6 +9,7 @@ import { googleMaps, openMatch, openTeam } from "./sheets.js";
 
 const [province, club, slider] = [$("province"), $("club"), $("season")];
 const SHORT_LIST = 5; // results shown before asking for more
+const LONG_SILENCE = 36 * 3600 * 1000; // without any news from the AWBB, before we say so
 const SUGGESTED = 3; // clubs offered to someone who has not picked one yet
 
 const site = await load("index.json");
@@ -45,7 +46,8 @@ async function showClub(wanted) {
   if (name !== club.value) return; // another club was picked in the meantime
   morph(() => {
     current = loaded;
-    if (current) showTeam(current.teams.find(({ slug }) => slug === wanted) ?? current.teams[0]);
+    $("updated").textContent = `Dernière lecture ${readAt(current?.read || site.updated)}.`;
+    if (current?.teams.length) showTeam(current.teams.find(({ slug }) => slug === wanted) ?? current.teams[0]);
     else showNobody(name);
   });
 }
@@ -55,15 +57,16 @@ function showNobody(name) {
   season = [];
   document.body.classList.remove("open");
   for (const id of ["list", "rows", "about"]) $(id).hidden = true;
-  $("request").hidden = !name;
+  $("request").hidden = !name || Boolean(current);
   $("request").firstElementChild.href = `https://github.com/${site.repository}/issues/new?${new URLSearchParams({
     title: `Ajouter ${name}`,
     body: "Envoie cette demande sans rien changer : le club sera ajouté au site.",
   })}`;
   $("when").textContent = "";
-  $("clock").textContent = name ? "Pas encore suivi" : "Quel est ton club ?";
+  // A club that was just added can still wait for its first reading, or for the new season.
+  $("clock").textContent = current ? "Pas encore de match" : name ? "Pas encore suivi" : "Quel est ton club ?";
   $("clock").classList.add("words");
-  $("opponent").textContent = name
+  $("opponent").textContent = name && !current
     ? "Envoie la demande sur GitHub, le club arrive ici quelques minutes après l'accord du propriétaire."
     : "";
   const followed = name ? [] : Object.keys(site.followed).slice(0, SUGGESTED);
@@ -86,8 +89,8 @@ function showTeam(wanted) {
   $("request").hidden = true;
   $("clock").classList.remove("words");
   $("source").href = current.source;
-  $("message").textContent = current.upToDate
-    ? "" : "La dernière lecture du site de l'AWBB a échoué. Voici la précédente.";
+  $("message").textContent = Date.now() - new Date(current.read) > LONG_SILENCE
+    ? "Le site de l'AWBB ne nous répond plus. Vérifie chez eux avant de te déplacer." : "";
 
   showTiles();
   showList("upcoming", upcoming);
@@ -446,5 +449,4 @@ club.addEventListener("change", () => {
 
 $("calendar").prepend(icon("calendar"));
 $("code").href = `https://github.com/${site.repository}`;
-$("updated").textContent = `Dernière lecture ${readAt(site.updated)}.`;
 setUpColours();

@@ -75,3 +75,20 @@ def test_reads_the_referees(website):
 
 def test_club_without_matches(website):
     assert website.read_matches(1400) == []
+
+
+def test_stops_knocking_when_nobody_answers(website, monkeypatch):
+    visits = []
+    goto = website._page.goto
+
+    def count(url, **options):
+        visits.append(url)
+        return goto(url, **options)
+
+    monkeypatch.setattr(website._page, "goto", count)
+    monkeypatch.setattr(awbb, "PAUSE", 0.3)  # Chrome needs a moment to show its own error page
+    for _ in range(4):
+        with pytest.raises(awbb.Unreachable):
+            website.list_clubs("http://127.0.0.1:9/")
+    assert len(visits) == awbb.MISSES
+    assert website.list_clubs(awbb.CALENDAR), "the others are still open"
