@@ -405,7 +405,7 @@ tbody th span { display: flex; align-items: center; gap: 0.6rem; }
 /* A won match lights up. */
 .columns button::after { content: ""; width: 0.55rem; aspect-ratio: 1; margin-top: auto; border: 1.5px solid var(--faded); border-radius: 50%; }
 
-.columns .gagné button::after { border-color: #fff; background: #fff; box-shadow: 0 0 7px rgb(255 255 255 / 0.8); }
+.columns .gagné button::after { border-color: #000000; background: #000000; box-shadow: 0 0 7px rgba(0, 0, 0, 0.8); }
 
 footer { max-width: 47rem; padding: 3rem clamp(1rem, 3vw, 2.5rem) 2rem; color: var(--faded); font-size: 0.875rem; }
 
