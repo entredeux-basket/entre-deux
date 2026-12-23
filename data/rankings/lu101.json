@@ -1,0 +1,14 @@
+{"id": 6451, "code": "LU101", "name": "P1 Messieurs", "season": 2026, "read": "2026-12-23", "due": "2027-01-03", "table": [
+[1, "Royal BC Saint-Hubert B", 12, 11, 1, 0, 1081, 755, 34],
+[2, "RB Alliance Arlon A", 13, 9, 4, 0, 985, 860, 31],
+[3, "Rus Centre Gaume Fratin A", 12, 9, 3, 0, 872, 742, 30],
+[4, "BC Centre Gaume Tintigny", 11, 9, 2, 0, 822, 701, 29],
+[5, "RBC Libramont A", 12, 7, 5, 0, 824, 797, 26],
+[6, "Floréal BCCA Neufchâteau C", 11, 7, 4, 0, 850, 670, 25],
+[7, "RBC Centre Gaume La Rulles B", 12, 5, 7, 0, 894, 948, 22],
+[8, "BC Athus A", 11, 5, 6, 0, 827, 781, 21],
+[9, "BC Sarrasins Chantemelle", 12, 3, 9, 0, 794, 922, 18],
+[10, "Rebond Musson A", 11, 3, 8, 0, 689, 927, 17],
+[11, "BC Habay A", 12, 2, 10, 0, 687, 906, 16],
+[12, "Junior Arlonais A", 13, 1, 12, 0, 785, 1101, 15]
+]}
