@@ -1,7 +1,13 @@
-# entre-deux: rajoute ton équipe préférée de Wallonie à ton calendrier
+
 <p align="center">
   <img src="web/icon.svg" width="200" height="200"> </img>
 </p>
+<p align="center">
+    <img alt="Website" src="https://img.shields.io/website?down_color=red&down_message=offline&label=Status%20&style=for-the badge&up_color=green&up_message=online&url=https%3A%2F%2Fentredeux-basket.me">
+</p>
+
+# entre-deux: Ajoute ton équipe préférée de Wallonie à ton calendrier
+
 [entre-deux](https://entredeux-basket.me/) permet d'ajouter tous les matchs d'une équipe de basket 
 de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à jour : championnat, coupe, amicaux et
 scores. Le site montre aussi le classement, le tableau complet de chaque coupe et, pour chaque
@@ -20,6 +26,12 @@ Wallonie. Tout est mis à jour 4 fois par jour mais en cas de doute, vérifiez s
 Ce site pourrait être grandement amélioré si les données inscrites sur les feuilles de matchs se 
 retrouvaient en ligne. C'est une voie à explorer pour la suite tout en réfléchissant à ce qu'on
 veut bien partager sur le web et ce qu'on veut garder privée et donc hors internet.
+
+<p align="center">
+  <img src="docs/illustration_accueil.png" width="32%" alt="Photo 1">
+  <img src="docs/illustration_avenir.png" width="32%" alt="Photo 2">
+  <img src="docs/illustration_coupe.png" width="32%" alt="Photo 3">
+</p>
 
 ## Comment ça marche
 
