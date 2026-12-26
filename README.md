@@ -1,6 +1,6 @@
-# [entre-deux](https://entredeux-basket.me/)
+# entre-deux: rajoute ton équipe préférée de Wallonie à ton calendrier
 
-Les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
+[Ce site](https://entredeux-basket.me/) permet de garder tous les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
 jour : championnat, coupe, amicaux et scores. Le site montre aussi le classement, le tableau complet
 de chaque coupe et, pour chaque match, la salle, les maillots et les arbitres (ce qui a d'accessible 
 pour l'instant sur le site de l'AWBB).
