@@ -1,9 +1,9 @@
-{"id": 6301, "code": "BW129", "name": "U16 Hommes C", "season": 2026, "read": "2026-12-23", "due": "2027-01-10", "table": [
-[1, "Royal La Chenaie Uccle BC", 8, 7, 1, 0, 492, 360, 22],
-[2, "Royal Canter Schaerbeek B", 7, 6, 1, 0, 580, 270, 19],
-[3, "Royal Castors Braine B", 8, 4, 4, 0, 564, 412, 16],
-[4, "Royal Nivelles Basketball B", 6, 3, 3, 0, 403, 373, 12],
-[5, "Anderlecht BB B", 7, 2, 5, 0, 330, 386, 11],
-[6, "Basket Academy VLV", 8, 0, 8, 0, 235, 803, 8],
-[7, "UJ Koekelberg", 0, 0, 0, 0, 0, 0, 1]
+{"id": 6301, "code": "BW129", "name": "U16 Hommes C", "season": 2026, "read": "2026-12-26", "due": "2027-01-10", "table": [
+[1, "Royal La Chenaie Uccle BC", 8, 7, 1, 0, 492, 360, 22, "G3"],
+[2, "Royal Canter Schaerbeek B", 7, 6, 1, 0, 580, 270, 19, "G1"],
+[3, "Royal Castors Braine B", 8, 4, 4, 0, 564, 412, 16, "G1"],
+[4, "Royal Nivelles Basketball B", 6, 3, 3, 0, 403, 373, 12, "P1"],
+[5, "Anderlecht BB B", 7, 2, 5, 0, 330, 386, 11, "P1"],
+[6, "Basket Academy VLV", 8, 0, 8, 0, 235, 803, 8, "P8"],
+[7, "UJ Koekelberg", 0, 0, 0, 0, 0, 0, 1, ""]
 ]}

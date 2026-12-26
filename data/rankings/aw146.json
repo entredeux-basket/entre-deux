@@ -1,8 +1,8 @@
-{"id": 6329, "code": "AW146", "name": "U16 Dames Silver A", "season": 2026, "read": "2026-12-23", "due": "", "table": [
-[1, "Royal CS Natoye", 10, 10, 0, 0, 715, 389, 30],
-[2, "RE Pont-de-Loup B", 10, 7, 3, 0, 586, 443, 24],
-[3, "BC Boninne B", 10, 6, 4, 0, 591, 578, 22],
-[4, "RBC Libramont 1", 10, 5, 5, 0, 570, 578, 20],
-[5, "La Villersoise B", 10, 2, 8, 0, 439, 703, 14],
-[6, "RBC Alleur", 10, 0, 10, 0, 470, 680, 10]
+{"id": 6329, "code": "AW146", "name": "U16 Dames Silver A", "season": 2026, "read": "2026-12-26", "due": "", "table": [
+[1, "Royal CS Natoye", 10, 10, 0, 0, 715, 389, 30, "G10"],
+[2, "RE Pont-de-Loup B", 10, 7, 3, 0, 586, 443, 24, "G1"],
+[3, "BC Boninne B", 10, 6, 4, 0, 591, 578, 22, "G3"],
+[4, "RBC Libramont 1", 10, 5, 5, 0, 570, 578, 20, "P3"],
+[5, "La Villersoise B", 10, 2, 8, 0, 439, 703, 14, "P1"],
+[6, "RBC Alleur", 10, 0, 10, 0, 470, 680, 10, "P10"]
 ]}

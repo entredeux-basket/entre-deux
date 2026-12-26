@@ -1,16 +1,16 @@
-{"id": 6146, "code": "NA115", "name": "Provincial 3 Messieurs Série B", "season": 2026, "read": "2026-12-23", "due": "2027-01-03", "table": [
-[1, "BC Malonne B", 11, 11, 0, 0, 790, 335, 24],
-[2, "RBC Erpent E", 10, 8, 2, 0, 526, 417, 19],
-[3, "BC Sombreffe C", 11, 8, 3, 0, 500, 465, 18],
-[4, "BC Miavoye GH", 11, 7, 4, 0, 521, 479, 16],
-[5, "Cerfontaine B.C. C", 10, 6, 4, 0, 354, 393, 15],
-[6, "Royal Gallia BC Beez D", 10, 4, 6, 0, 334, 470, 11],
-[6, "NBCLB B", 10, 4, 6, 0, 381, 440, 11],
-[6, "BC Marche D", 9, 3, 6, 0, 305, 476, 11],
-[9, "BC Hamois", 10, 2, 8, 0, 317, 553, 7],
-[10, "RBC Éghezée C", 11, 6, 5, 0, 0, 0, 0],
-[10, "RUS Mariembourg B", 11, 2, 6, 0, 0, 0, 0],
-[10, "BC Fernelmont B", 10, 1, 9, 0, 0, 0, 0],
-[13, "Royal BC Maillen C", 0, 0, 0, 0, 0, 0, 0],
-[14, "BC Ohey C", 0, 0, 0, 0, 0, 0, 0]
+{"id": 6146, "code": "NA115", "name": "Provincial 3 Messieurs Série B", "season": 2026, "read": "2026-12-26", "due": "2027-01-03", "table": [
+[1, "BC Malonne B", 11, 11, 0, 0, 790, 335, 24, "G11"],
+[2, "RBC Erpent E", 10, 8, 2, 0, 526, 417, 19, "G3"],
+[3, "BC Sombreffe C", 11, 8, 3, 0, 500, 465, 18, "G2"],
+[4, "BC Miavoye GH", 11, 7, 4, 0, 521, 479, 16, "P1"],
+[5, "Cerfontaine B.C. C", 10, 6, 4, 0, 354, 393, 15, "G1"],
+[6, "Royal Gallia BC Beez D", 10, 4, 6, 0, 334, 470, 11, "P2"],
+[6, "NBCLB B", 10, 4, 6, 0, 381, 440, 11, "G1"],
+[6, "BC Marche D", 9, 3, 6, 0, 305, 476, 11, "G2"],
+[9, "BC Hamois", 10, 2, 8, 0, 317, 553, 7, "P3"],
+[10, "RBC Éghezée C", 11, 6, 5, 0, 0, 0, 0, "P2"],
+[10, "RUS Mariembourg B", 11, 2, 6, 0, 0, 0, 0, "P2"],
+[10, "BC Fernelmont B", 10, 1, 9, 0, 0, 0, 0, "P5"],
+[13, "Royal BC Maillen C", 0, 0, 0, 0, 0, 0, 0, ""],
+[14, "BC Ohey C", 0, 0, 0, 0, 0, 0, 0, ""]
 ]}

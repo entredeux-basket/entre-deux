@@ -1,11 +1,11 @@
-{"id": 6453, "code": "LU104", "name": "P3 Messieurs A", "season": 2026, "read": "2026-12-23", "due": "", "table": [
-[1, "BC Centre Gaume Tintigny", 14, 11, 3, 0, 965, 722, 36],
-[2, "BC Messancy B", 14, 11, 3, 0, 998, 793, 36],
-[3, "RBC Libramont D", 14, 10, 4, 0, 844, 755, 34],
-[4, "Lorrain Saint Mard", 14, 10, 4, 0, 975, 717, 34],
-[5, "BC Florenville", 14, 5, 9, 0, 715, 909, 24],
-[6, "Junior Arlonais B", 14, 4, 10, 0, 794, 800, 22],
-[7, "BC Athus C", 14, 3, 11, 0, 676, 860, 20],
-[8, "Rus Centre Gaume Fratin C", 14, 2, 11, 0, 571, 982, 17],
-[9, "RB Alliance Arlon C", 0, 0, 0, 0, 0, 0, 0]
+{"id": 6453, "code": "LU104", "name": "P3 Messieurs A", "season": 2026, "read": "2026-12-26", "due": "", "table": [
+[1, "BC Centre Gaume Tintigny", 14, 11, 3, 0, 965, 722, 36, "G2"],
+[2, "BC Messancy B", 14, 11, 3, 0, 998, 793, 36, "P1"],
+[3, "RBC Libramont D", 14, 10, 4, 0, 844, 755, 34, "G2"],
+[4, "Lorrain Saint Mard", 14, 10, 4, 0, 975, 717, 34, "G6"],
+[5, "BC Florenville", 14, 5, 9, 0, 715, 909, 24, "P2"],
+[6, "Junior Arlonais B", 14, 4, 10, 0, 794, 800, 22, "G1"],
+[7, "BC Athus C", 14, 3, 11, 0, 676, 860, 20, "P5"],
+[8, "Rus Centre Gaume Fratin C", 14, 2, 11, 0, 571, 982, 17, "P1"],
+[9, "RB Alliance Arlon C", 0, 0, 0, 0, 0, 0, 0, ""]
 ]}

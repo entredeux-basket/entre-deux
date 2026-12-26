@@ -1,4 +1,4 @@
-{"id": 6646, "code": "BW207", "name": "BBWCU14H", "read": "2026-12-25", "matches": [
+{"id": 6646, "code": "BW207", "name": "BBWCU14H", "read": "2026-12-26", "matches": [
 {"number": "BW207006", "series": "BBWCU14H", "home": "ASA Saint-Hubert Boitsfort", "away": "Royal IV Brussels A", "date": "2026-10-12", "time": "19:00", "venue": "Collège Saint-Hubert", "score": "43-106"},
 {"number": "BW207007", "series": "BBWCU14H", "home": "Royal Nivelles Basketball B", "away": "CRBB The Runners", "date": "2026-10-31", "time": "10:00", "venue": "Parc De La Dodaine", "score": "20-0", "status": "forfait"},
 {"number": "BW207001", "series": "BBWCU14H", "home": "B.B.C Braine-Le-Château", "away": "Royal Castors Braine B", "date": "2026-10-31", "time": "16:30", "venue": "Ecole Fondamentale BLC", "score": "92-50"},
@@ -10,13 +10,13 @@
 {"number": "BW207002", "series": "BBWCU14H", "home": "Royal Waterloo Basket A", "away": "Anderlecht BB A", "date": "2026-12-05", "time": "14:00", "venue": "HO du Chenois", "score": "46-75"},
 {"number": "BW207008", "series": "BBWCU14H", "home": "R. Rebond Ottignies-LLN", "away": "Genappe Lothier A", "date": "2026-12-06", "time": "09:00", "venue": "CS des Coquerées", "score": "75-46"},
 {"number": "BW207004", "series": "BBWCU14H", "home": "RBC Éclair B", "away": "Basket Academy VLV", "date": "2026-12-20", "time": "13:00", "venue": "SO Neder-Over-Hembeek"},
+{"number": "BW207017", "series": "BBWCU14H", "home": "BC École Européenne B", "away": "Royal Linthout BC W.S. A", "date": "2027-01-08", "time": "20:30", "venue": "Ecole Européenne Ixelles"},
 {"number": "BW207014", "series": "BBWCU14H", "home": "B.B.C Braine-Le-Château", "away": "Anderlecht BB A", "date": "2027-01-09", "time": "14:30", "venue": "Ecole Fondamentale BLC"},
 {"number": "BW207018", "series": "BBWCU14H", "home": "Royal Excelsior Brussels B", "away": "Speedy MSG", "date": "2027-01-15", "time": "19:30", "venue": "SO Neder-Over-Hembeek"},
 {"number": "BW207013", "series": "BBWCU14H", "home": "BCD Wavre A", "away": "RBC Auderghem A", "date": "2027-01-20", "time": "19:30", "venue": "CS Justin Peeters"},
 {"number": "BW207010", "series": "BBWCU14H", "home": "Fresh Air A", "away": "B55 Academy XL B", "date": "2027-01-24", "time": "22:00", "venue": "CO de Jette"},
 {"number": "BW207011", "series": "BBWCU14H", "home": "Royal IV Brussels A", "away": "Vainqueur BW207004", "date": "2027-01-24", "time": "22:00"},
 {"number": "BW207012", "series": "BBWCU14H", "home": "Royal UAA Etterbeek A", "away": "R. Rebond Ottignies-LLN", "date": "2027-01-24", "time": "22:00"},
-{"number": "BW207017", "series": "BBWCU14H", "home": "BC École Européenne B", "away": "Royal Linthout BC W.S. A", "date": "2027-01-24", "time": "22:00", "venue": "Ecole Européenne Ixelles"},
 {"number": "BW207019", "series": "BBWCU14H", "home": "Vainqueur BW207010", "away": "Vainqueur BW207013", "date": "2027-02-21", "time": "22:00"},
 {"number": "BW207020", "series": "BBWCU14H", "home": "Vainqueur BW207014", "away": "Vainqueur BW207017", "date": "2027-02-21", "time": "22:00"},
 {"number": "BW207021", "series": "BBWCU14H", "home": "Vainqueur BW207011", "away": "Vainqueur BW207012", "date": "2027-02-21", "time": "22:00"},

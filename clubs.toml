@@ -32,3 +32,8 @@ province = "brabant"
 id = 1449
 name = "J.S.La Plante"
 province = "namur"
+
+[[club]]
+id = 1333
+name = "Nuts Bastogne"
+province = "luxembourg"

@@ -1,8 +1,8 @@
-{"id": 6326, "code": "AW143", "name": "U19 Dames Bronze A", "season": 2026, "read": "2026-12-23", "due": "", "table": [
-[1, "Floréal BCCA Neufchâteau A", 10, 9, 1, 0, 648, 429, 28],
-[2, "Alliance Flémalle A", 10, 7, 3, 0, 738, 493, 24],
-[3, "Royal Spa Basket Club", 10, 6, 4, 0, 598, 549, 22],
-[4, "RBC Ciney B", 10, 5, 5, 0, 603, 609, 20],
-[5, "Royal Castors Braine B", 10, 3, 7, 0, 593, 616, 16],
-[6, "BC Malonne B", 10, 0, 9, 0, 307, 791, 9]
+{"id": 6326, "code": "AW143", "name": "U19 Dames Bronze A", "season": 2026, "read": "2026-12-26", "due": "", "table": [
+[1, "Floréal BCCA Neufchâteau A", 10, 9, 1, 0, 648, 429, 28, "G7"],
+[2, "Alliance Flémalle A", 10, 7, 3, 0, 738, 493, 24, "G3"],
+[3, "Royal Spa Basket Club", 10, 6, 4, 0, 598, 549, 22, "P2"],
+[4, "RBC Ciney B", 10, 5, 5, 0, 603, 609, 20, "G2"],
+[5, "Royal Castors Braine B", 10, 3, 7, 0, 593, 616, 16, "P4"],
+[6, "BC Malonne B", 10, 0, 9, 0, 307, 791, 9, "P10"]
 ]}

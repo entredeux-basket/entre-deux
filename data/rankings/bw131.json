@@ -1,9 +1,9 @@
-{"id": 6303, "code": "BW131", "name": "U16 Hommes E", "season": 2026, "read": "2026-12-23", "due": "2027-01-09", "table": [
-[1, "Fresh Air B", 10, 8, 1, 0, 619, 410, 25],
-[2, "Royal UAA Etterbeek B", 9, 7, 1, 1, 499, 348, 24],
-[3, "RBC Éclair B", 8, 7, 0, 1, 595, 255, 23],
-[4, "ASA Saint-Hubert Boitsfort", 10, 3, 6, 1, 472, 575, 17],
-[5, "Ass.Sp.St.Augustin B", 9, 2, 5, 1, 387, 554, 13],
-[6, "Royal IV Brussels A", 8, 2, 6, 0, 361, 478, 12],
-[7, "Anderlecht BB C", 8, 0, 8, 0, 280, 593, 8]
+{"id": 6303, "code": "BW131", "name": "U16 Hommes E", "season": 2026, "read": "2026-12-26", "due": "2027-01-09", "table": [
+[1, "Fresh Air B", 10, 8, 1, 0, 619, 410, 25, "G8"],
+[2, "Royal UAA Etterbeek B", 9, 7, 1, 1, 499, 348, 24, "P1"],
+[3, "RBC Éclair B", 8, 7, 0, 1, 595, 255, 23, "G7"],
+[4, "ASA Saint-Hubert Boitsfort", 10, 3, 6, 1, 472, 575, 17, "P1"],
+[5, "Ass.Sp.St.Augustin B", 9, 2, 5, 1, 387, 554, 13, "P3"],
+[6, "Royal IV Brussels A", 8, 2, 6, 0, 361, 478, 12, "P5"],
+[7, "Anderlecht BB C", 8, 0, 8, 0, 280, 593, 8, "P8"]
 ]}
