@@ -1,8 +1,8 @@
-{"id": 6468, "code": "LU126", "name": "U16 Garçons B", "season": 2026, "read": "2026-12-23", "due": "2027-01-09", "table": [
-[1, "BC Habay A", 8, 8, 0, 0, 891, 164, 24],
-[2, "Royal BC Saint-Hubert", 9, 6, 2, 1, 575, 447, 22],
-[3, "Nuts Bastogne", 8, 4, 2, 2, 505, 423, 18],
-[4, "Basket Club Foxes Léglise", 9, 3, 5, 1, 444, 619, 16],
-[5, "RBC Libramont B", 10, 2, 8, 0, 302, 875, 14],
-[6, "BC Bomal", 8, 0, 5, 2, 191, 380, 9]
+{"id": 6468, "code": "LU126", "name": "U16 Garçons B", "season": 2026, "read": "2026-12-26", "due": "2027-01-09", "table": [
+[1, "BC Habay A", 8, 8, 0, 0, 891, 164, 24, "G8"],
+[2, "Royal BC Saint-Hubert", 9, 6, 2, 1, 575, 447, 22, "P1"],
+[3, "Nuts Bastogne", 8, 4, 2, 2, 505, 423, 18, "G2"],
+[4, "Basket Club Foxes Léglise", 9, 3, 5, 1, 444, 619, 16, "P1"],
+[5, "RBC Libramont B", 10, 2, 8, 0, 302, 875, 14, "G1"],
+[6, "BC Bomal", 8, 0, 5, 2, 191, 380, 9, "P2"]
 ]}

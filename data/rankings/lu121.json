@@ -1,9 +1,9 @@
-{"id": 6668, "code": "LU121", "name": "U18 Garçons T1", "season": 2026, "read": "2026-12-23", "due": "2027-01-03", "table": [
-[1, "BC Centre Gaume B", 10, 9, 1, 0, 789, 568, 28],
-[2, "Royal BC Saint-Hubert A", 9, 9, 0, 0, 686, 382, 27],
-[3, "Nuts Bastogne", 9, 6, 3, 0, 640, 569, 21],
-[4, "BC Habay", 10, 5, 5, 0, 648, 652, 20],
-[5, "Rebond Musson", 9, 2, 7, 0, 492, 621, 13],
-[6, "Junior Arlonais A", 10, 1, 9, 0, 481, 774, 12],
-[7, "BC Florenville", 9, 1, 7, 0, 423, 593, 10]
+{"id": 6668, "code": "LU121", "name": "U18 Garçons T1", "season": 2026, "read": "2026-12-26", "due": "2027-01-03", "table": [
+[1, "BC Centre Gaume B", 10, 9, 1, 0, 789, 568, 28, "G6"],
+[2, "Royal BC Saint-Hubert A", 9, 9, 0, 0, 686, 382, 27, "G9"],
+[3, "Nuts Bastogne", 9, 6, 3, 0, 640, 569, 21, "P1"],
+[4, "BC Habay", 10, 5, 5, 0, 648, 652, 20, "G1"],
+[5, "Rebond Musson", 9, 2, 7, 0, 492, 621, 13, "P4"],
+[6, "Junior Arlonais A", 10, 1, 9, 0, 481, 774, 12, "P8"],
+[7, "BC Florenville", 9, 1, 7, 0, 423, 593, 10, "P5"]
 ]}

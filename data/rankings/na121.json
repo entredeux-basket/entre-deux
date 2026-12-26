@@ -1,14 +1,14 @@
-{"id": 6148, "code": "NA121", "name": "Provincial 1 Dames", "season": 2026, "read": "2026-12-23", "due": "2027-01-03", "table": [
-[1, "Profondeville Sharks A", 11, 11, 0, 0, 752, 539, 33],
-[2, "RBC Erpent A", 13, 9, 4, 0, 821, 759, 31],
-[3, "J.S.La Plante A", 12, 8, 4, 0, 771, 708, 28],
-[3, "RCS Faulx Les Tombes", 12, 8, 4, 0, 730, 518, 28],
-[5, "Basket Namur Capitale D", 12, 6, 6, 0, 724, 716, 24],
-[5, "Royal CS Natoye D", 12, 6, 6, 0, 748, 773, 24],
-[7, "BC Malonne A", 12, 5, 7, 0, 723, 734, 22],
-[7, "BC Boninne C", 12, 5, 7, 0, 717, 752, 22],
-[9, "BC Fernelmont A", 11, 5, 6, 0, 582, 650, 21],
-[10, "RBC Ciney C", 12, 3, 9, 0, 673, 830, 18],
-[11, "R.B.C. Belgrade", 13, 2, 11, 0, 679, 881, 17],
-[12, "Royal BC Maillen A", 10, 3, 7, 0, 516, 576, 16]
+{"id": 6148, "code": "NA121", "name": "Provincial 1 Dames", "season": 2026, "read": "2026-12-26", "due": "2027-01-03", "table": [
+[1, "Profondeville Sharks A", 11, 11, 0, 0, 752, 539, 33, "G11"],
+[2, "RBC Erpent A", 13, 9, 4, 0, 821, 759, 31, "G4"],
+[3, "J.S.La Plante A", 12, 8, 4, 0, 771, 708, 28, "G1"],
+[3, "RCS Faulx Les Tombes", 12, 8, 4, 0, 730, 518, 28, "G5"],
+[5, "Basket Namur Capitale D", 12, 6, 6, 0, 724, 716, 24, "P1"],
+[5, "Royal CS Natoye D", 12, 6, 6, 0, 748, 773, 24, "P1"],
+[7, "BC Malonne A", 12, 5, 7, 0, 723, 734, 22, "P1"],
+[7, "BC Boninne C", 12, 5, 7, 0, 717, 752, 22, "P4"],
+[9, "BC Fernelmont A", 11, 5, 6, 0, 582, 650, 21, "G1"],
+[10, "RBC Ciney C", 12, 3, 9, 0, 673, 830, 18, "P2"],
+[11, "R.B.C. Belgrade", 13, 2, 11, 0, 679, 881, 17, "G1"],
+[12, "Royal BC Maillen A", 10, 3, 7, 0, 516, 576, 16, "P5"]
 ]}

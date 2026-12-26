@@ -1,14 +1,14 @@
-{"id": 6452, "code": "LU102", "name": "P2 Messieurs", "season": 2026, "read": "2026-12-23", "due": "2026-12-29", "table": [
-[1, "Floréal BCCA Neufchâteau D", 13, 12, 1, 0, 1050, 779, 37],
-[2, "Basket Club Foxes Léglise", 13, 10, 3, 0, 897, 768, 33],
-[3, "Royal BC Saint-Hubert C", 11, 9, 2, 0, 864, 641, 29],
-[4, "BC Messancy A", 12, 7, 5, 0, 867, 746, 26],
-[5, "RBC Libramont B", 12, 6, 6, 0, 802, 775, 24],
-[6, "Nuts Bastogne", 10, 7, 3, 0, 706, 601, 24],
-[7, "Rus Centre Gaume Fratin B", 10, 6, 4, 0, 636, 620, 22],
-[8, "BC Athus B", 11, 4, 7, 0, 730, 796, 19],
-[9, "BC E St-Léger A", 13, 2, 11, 0, 772, 1125, 17],
-[10, "BC Centre Gaume Tintigny", 11, 3, 8, 0, 639, 707, 17],
-[11, "BC Sarrasins Chantemelle B", 12, 2, 10, 0, 710, 840, 16],
-[12, "BC Habay B", 12, 2, 10, 0, 627, 902, 16]
+{"id": 6452, "code": "LU102", "name": "P2 Messieurs", "season": 2026, "read": "2026-12-26", "due": "2026-12-29", "table": [
+[1, "Floréal BCCA Neufchâteau D", 13, 12, 1, 0, 1050, 779, 37, "G12"],
+[2, "Basket Club Foxes Léglise", 13, 10, 3, 0, 897, 768, 33, "G1"],
+[3, "Royal BC Saint-Hubert C", 11, 9, 2, 0, 864, 641, 29, "G2"],
+[4, "BC Messancy A", 12, 7, 5, 0, 867, 746, 26, "G4"],
+[5, "RBC Libramont B", 12, 6, 6, 0, 802, 775, 24, "G3"],
+[6, "Nuts Bastogne", 10, 7, 3, 0, 706, 601, 24, "G5"],
+[7, "Rus Centre Gaume Fratin B", 10, 6, 4, 0, 636, 620, 22, "G3"],
+[8, "BC Athus B", 11, 4, 7, 0, 730, 796, 19, "G1"],
+[9, "BC E St-Léger A", 13, 2, 11, 0, 772, 1125, 17, "P6"],
+[10, "BC Centre Gaume Tintigny", 11, 3, 8, 0, 639, 707, 17, "P5"],
+[11, "BC Sarrasins Chantemelle B", 12, 2, 10, 0, 710, 840, 16, "G1"],
+[12, "BC Habay B", 12, 2, 10, 0, 627, 902, 16, "P8"]
 ]}

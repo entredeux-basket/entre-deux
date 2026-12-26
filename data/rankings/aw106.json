@@ -1,14 +1,14 @@
-{"id": 6219, "code": "AW106", "name": "R2 Dames B", "season": 2026, "read": "2026-12-23", "due": "2027-01-08", "table": [
-[1, "CEP Fleurus A", 11, 9, 2, 0, 670, 519, 29],
-[2, "BC Boninne B", 11, 8, 3, 0, 760, 689, 27],
-[3, "RBC Libramont A", 10, 8, 2, 0, 657, 575, 26],
-[4, "Basket Namur Capitale C", 11, 7, 4, 0, 702, 652, 25],
-[5, "RBC Herve-Battice B", 10, 7, 3, 0, 672, 539, 24],
-[6, "Royal Canter Schaerbeek A", 12, 6, 6, 0, 664, 655, 24],
-[7, "RBC Centre Gaume La Rulles B", 12, 5, 7, 0, 699, 688, 22],
-[8, "RBC Alleur B", 11, 5, 6, 0, 683, 676, 21],
-[9, "RE Pont-de-Loup B", 10, 4, 6, 0, 637, 675, 18],
-[10, "Royal Castors Braine C", 11, 3, 7, 0, 540, 727, 16],
-[11, "R. Rebond Ottignies-LLN B", 11, 2, 9, 0, 592, 708, 15],
-[12, "Royal Spa Basket Club A", 10, 1, 9, 0, 545, 718, 12]
+{"id": 6219, "code": "AW106", "name": "R2 Dames B", "season": 2026, "read": "2026-12-26", "due": "2027-01-08", "table": [
+[1, "CEP Fleurus A", 11, 9, 2, 0, 670, 519, 29, "G1"],
+[2, "BC Boninne B", 11, 8, 3, 0, 760, 689, 27, "G2"],
+[3, "RBC Libramont A", 10, 8, 2, 0, 657, 575, 26, "G3"],
+[4, "Basket Namur Capitale C", 11, 7, 4, 0, 702, 652, 25, "G5"],
+[5, "RBC Herve-Battice B", 10, 7, 3, 0, 672, 539, 24, "G5"],
+[6, "Royal Canter Schaerbeek A", 12, 6, 6, 0, 664, 655, 24, "G1"],
+[7, "RBC Centre Gaume La Rulles B", 12, 5, 7, 0, 699, 688, 22, "P1"],
+[8, "RBC Alleur B", 11, 5, 6, 0, 683, 676, 21, "P3"],
+[9, "RE Pont-de-Loup B", 10, 4, 6, 0, 637, 675, 18, "G2"],
+[10, "Royal Castors Braine C", 11, 3, 7, 0, 540, 727, 16, "P4"],
+[11, "R. Rebond Ottignies-LLN B", 11, 2, 9, 0, 592, 708, 15, "P7"],
+[12, "Royal Spa Basket Club A", 10, 1, 9, 0, 545, 718, 12, "P1"]
 ]}

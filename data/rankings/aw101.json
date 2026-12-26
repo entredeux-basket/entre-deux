@@ -1,15 +1,15 @@
-{"id": 6214, "code": "AW101", "name": "R2 Hommes A", "season": 2026, "read": "2026-12-23", "due": "2027-01-08", "table": [
-[1, "ESL United B", 12, 12, 0, 0, 1088, 769, 36],
-[2, "Mailleux Comblain A", 12, 9, 3, 0, 1015, 877, 30],
-[3, "BC Sprimont B", 12, 7, 5, 0, 985, 898, 26],
-[4, "Royal Spa Basket Club A", 12, 7, 5, 0, 947, 868, 26],
-[5, "United Basket Woluwé", 12, 7, 5, 0, 985, 1080, 26],
-[6, "RBC Pepinster B", 12, 6, 6, 0, 953, 998, 24],
-[7, "Uccle Europe A", 11, 6, 5, 0, 870, 829, 23],
-[8, "Châlet Woluwé St.Pierre A", 11, 6, 5, 0, 795, 766, 23],
-[9, "Royal BC Saint-Hubert A", 12, 5, 7, 0, 914, 1009, 22],
-[10, "RBC Centre Gaume La Rulles A", 11, 5, 6, 0, 823, 911, 21],
-[11, "Royal Gallia BC Beez A", 12, 4, 8, 0, 782, 835, 20],
-[12, "RBC Erpent A", 12, 1, 11, 0, 851, 1011, 14],
-[13, "Royal Canter Schaerbeek A", 11, 1, 10, 0, 812, 969, 13]
+{"id": 6214, "code": "AW101", "name": "R2 Hommes A", "season": 2026, "read": "2026-12-26", "due": "2027-01-08", "table": [
+[1, "ESL United B", 12, 12, 0, 0, 1088, 769, 36, "G12"],
+[2, "Mailleux Comblain A", 12, 9, 3, 0, 1015, 877, 30, "P1"],
+[3, "BC Sprimont B", 12, 7, 5, 0, 985, 898, 26, "G2"],
+[4, "Royal Spa Basket Club A", 12, 7, 5, 0, 947, 868, 26, "P3"],
+[5, "United Basket Woluwé", 12, 7, 5, 0, 985, 1080, 26, "G1"],
+[6, "RBC Pepinster B", 12, 6, 6, 0, 953, 998, 24, "G1"],
+[7, "Uccle Europe A", 11, 6, 5, 0, 870, 829, 23, "G1"],
+[8, "Châlet Woluwé St.Pierre A", 11, 6, 5, 0, 795, 766, 23, "G4"],
+[9, "Royal BC Saint-Hubert A", 12, 5, 7, 0, 914, 1009, 22, "P1"],
+[10, "RBC Centre Gaume La Rulles A", 11, 5, 6, 0, 823, 911, 21, "P1"],
+[11, "Royal Gallia BC Beez A", 12, 4, 8, 0, 782, 835, 20, "P1"],
+[12, "RBC Erpent A", 12, 1, 11, 0, 851, 1011, 14, "P2"],
+[13, "Royal Canter Schaerbeek A", 11, 1, 10, 0, 812, 969, 13, "P7"]
 ]}

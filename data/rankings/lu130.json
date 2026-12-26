@@ -1,9 +1,9 @@
-{"id": 6469, "code": "LU130", "name": "U14 Garçons A", "season": 2026, "read": "2026-12-23", "due": "", "table": [
-[1, "BC Centre Gaume B", 10, 8, 0, 0, 789, 359, 24],
-[2, "BC Sarrasins Chantemelle A", 10, 7, 3, 0, 816, 503, 24],
-[3, "RB Alliance Arlon B", 10, 7, 3, 0, 715, 473, 24],
-[4, "Floréal BCCA Neufchâteau B", 10, 5, 5, 0, 645, 527, 20],
-[5, "Rebond Musson", 10, 3, 7, 0, 519, 585, 16],
-[6, "Legacy BC", 10, 0, 10, 0, 144, 1181, 10],
-[7, "Basket Club Foxes Léglise", 0, 0, 0, 0, 0, 0, 0]
+{"id": 6469, "code": "LU130", "name": "U14 Garçons A", "season": 2026, "read": "2026-12-26", "due": "", "table": [
+[1, "BC Centre Gaume B", 10, 8, 0, 0, 789, 359, 24, "G1"],
+[2, "BC Sarrasins Chantemelle A", 10, 7, 3, 0, 816, 503, 24, "G5"],
+[3, "RB Alliance Arlon B", 10, 7, 3, 0, 715, 473, 24, "P2"],
+[4, "Floréal BCCA Neufchâteau B", 10, 5, 5, 0, 645, 527, 20, "P2"],
+[5, "Rebond Musson", 10, 3, 7, 0, 519, 585, 16, "G2"],
+[6, "Legacy BC", 10, 0, 10, 0, 144, 1181, 10, "P10"],
+[7, "Basket Club Foxes Léglise", 0, 0, 0, 0, 0, 0, 0, ""]
 ]}

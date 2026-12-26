@@ -1,10 +1,10 @@
-{"id": 6298, "code": "BW126", "name": "U18 Hommes D", "season": 2026, "read": "2026-12-23", "due": "2027-01-09", "table": [
-[1, "Uccle Europe D", 9, 7, 2, 0, 591, 464, 23],
-[2, "Ass.Sp.St.Augustin B", 7, 7, 0, 0, 479, 228, 21],
-[3, "Royal UAA Etterbeek B", 7, 5, 2, 0, 504, 389, 17],
-[4, "Royal Linthout BC W.S. B", 8, 2, 3, 2, 384, 447, 13],
-[5, "Anderlecht BB B", 8, 2, 6, 0, 362, 507, 12],
-[6, "Bxl360 A", 8, 1, 6, 1, 387, 554, 11],
-[7, "Royal IV Brussels B", 7, 1, 5, 1, 377, 495, 10],
-[8, "UJ Koekelberg", 0, 0, 0, 0, 0, 0, 1]
+{"id": 6298, "code": "BW126", "name": "U18 Hommes D", "season": 2026, "read": "2026-12-26", "due": "2027-01-09", "table": [
+[1, "Uccle Europe D", 9, 7, 2, 0, 591, 464, 23, "P1"],
+[2, "Ass.Sp.St.Augustin B", 7, 7, 0, 0, 479, 228, 21, "G7"],
+[3, "Royal UAA Etterbeek B", 7, 5, 2, 0, 504, 389, 17, "P2"],
+[4, "Royal Linthout BC W.S. B", 8, 2, 3, 2, 384, 447, 13, "G1"],
+[5, "Anderlecht BB B", 8, 2, 6, 0, 362, 507, 12, "P5"],
+[6, "Bxl360 A", 8, 1, 6, 1, 387, 554, 11, "P2"],
+[7, "Royal IV Brussels B", 7, 1, 5, 1, 377, 495, 10, "P3"],
+[8, "UJ Koekelberg", 0, 0, 0, 0, 0, 0, 1, ""]
 ]}

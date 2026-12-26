@@ -1,14 +1,14 @@
-{"id": 6457, "code": "LU111", "name": "P2 Dames A", "season": 2026, "read": "2026-12-23", "due": "2027-01-08", "table": [
-[1, "Nuts Bastogne", 11, 11, 0, 0, 564, 335, 33],
-[2, "Rebond Musson A", 11, 10, 1, 0, 673, 415, 31],
-[3, "RBC Libramont C", 11, 7, 4, 0, 568, 503, 25],
-[4, "BC Sarrasins Chantemelle A", 9, 7, 2, 0, 545, 347, 23],
-[5, "Bertrix Basket A", 11, 6, 4, 0, 581, 416, 22],
-[6, "BC Bomal", 10, 6, 2, 0, 426, 366, 20],
-[7, "RBC Centre Gaume La Rulles D", 11, 4, 7, 0, 494, 626, 19],
-[8, "Royal BC Saint-Hubert B", 11, 4, 7, 0, 493, 518, 19],
-[9, "Lorrain Saint Mard", 11, 2, 9, 0, 319, 662, 15],
-[10, "BC Habay 2", 11, 1, 10, 0, 362, 597, 13],
-[11, "RB Alliance Arlon B", 11, 1, 8, 0, 363, 603, 11],
-[12, "Legacy BC", 0, 0, 0, 0, 0, 0, 0]
+{"id": 6457, "code": "LU111", "name": "P2 Dames A", "season": 2026, "read": "2026-12-26", "due": "2027-01-08", "table": [
+[1, "Nuts Bastogne", 11, 11, 0, 0, 564, 335, 33, "G11"],
+[2, "Rebond Musson A", 11, 10, 1, 0, 673, 415, 31, "G7"],
+[3, "RBC Libramont C", 11, 7, 4, 0, 568, 503, 25, "G3"],
+[4, "BC Sarrasins Chantemelle A", 9, 7, 2, 0, 545, 347, 23, "G2"],
+[5, "Bertrix Basket A", 11, 6, 4, 0, 581, 416, 22, "G5"],
+[6, "BC Bomal", 10, 6, 2, 0, 426, 366, 20, "G1"],
+[7, "RBC Centre Gaume La Rulles D", 11, 4, 7, 0, 494, 626, 19, "P4"],
+[8, "Royal BC Saint-Hubert B", 11, 4, 7, 0, 493, 518, 19, "P1"],
+[9, "Lorrain Saint Mard", 11, 2, 9, 0, 319, 662, 15, "G1"],
+[10, "BC Habay 2", 11, 1, 10, 0, 362, 597, 13, "P5"],
+[11, "RB Alliance Arlon B", 11, 1, 8, 0, 363, 603, 11, "P9"],
+[12, "Legacy BC", 0, 0, 0, 0, 0, 0, 0, ""]
 ]}
