@@ -101,7 +101,7 @@ def with_streaks(table: list[Row], matches: list[Match]) -> list[Row]:
         if match.score:
             home, away = map(int, match.score.split("-"))
             for team, margin in ((match.home, home - away), (match.away, away - home)):
-                letter = "G" if margin > 0 else "P" if margin < 0 else "N"
+                letter = "V" if margin > 0 else "D" if margin < 0 else "N"
                 results[team] = results.get(team, "") + letter
     return [replace(row, streak=_last_run(results.get(row.team, ""))) for row in table]
 
