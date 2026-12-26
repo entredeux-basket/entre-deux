@@ -148,8 +148,8 @@ l'agenda des équipes concernées.
 <br>
 
 Oui, avec le lien dans l'onglet **À propos** de l'équipe. L'AWBB ne les publie pas, donc c'est au club de
-remplir la fiche. Elle est publique : il faut l'accord des personnes citées. Pour les équipes de jeunes,
-seul le staff est affiché.
+remplir la fiche. Elle est publique et peut sortir dans Google : il faut l'accord des personnes citées.
+Pour les équipes de jeunes, seul le staff est affiché.
 
 </details>
 
@@ -170,7 +170,6 @@ place pour cet outil sur son site. Pour me joindre, il suffit
 - Il laisse dix secondes entre deux pages, comme le demande `robots.txt`, et ne charge pas les images.
 - Il se présente : ses visites indiquent l'adresse de ce dépôt.
 - Les noms des arbitres ne sont jamais gardés dans le dépôt, et changent en même temps que chez les comités.
-- Le site demande aux moteurs de recherche de ne pas l'afficher.
 
 Si l'AWBB préfère que ça s'arrête, une issue suffit.
 
@@ -179,6 +178,9 @@ Si l'AWBB préfère que ça s'arrête, une issue suffit.
 Le site gagnerait beaucoup à montrer ce qui est noté sur les feuilles de match, mais elles ne sont pas en
 ligne. C'est une piste à explorer, en réfléchissant d'abord à ce qu'on veut bien partager sur le web et à
 ce qui doit rester privé.
+
+Si le site te sert, parles-en à ton club. Plus il est connu, plus il a de chances de rejoindre un jour
+celui de l'AWBB.
 
 Une idée ou une erreur à signaler ? [Écris-moi ici](https://github.com/entredeux-basket/entre-deux/issues/new).
 

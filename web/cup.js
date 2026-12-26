@@ -1,5 +1,5 @@
 import { setUpColours } from "./colours.js";
-import { $, calm, choose, element, fill, formatDay, load, longDay, today } from "./common.js";
+import { $, calm, choose, element, fill, formatDay, introduce, load, longDay, today } from "./common.js";
 import { setUpCursor } from "./cursor.js";
 import { openMatch } from "./sheets.js";
 
@@ -186,7 +186,8 @@ function firstRound() {
 }
 
 if (cup) {
-  document.title = `${cup.name}, entre-deux`;
+  introduce(`coupe.html?coupe=${search.get("coupe")}`, `${cup.name} : tableau et résultats`,
+    `Le tableau de la ${cup.name}, tour par tour : les résultats et les prochains matchs.`);
   $("name").textContent = cup.name;
   $("state").textContent = state();
   $("source").href = cup.source;

@@ -2,6 +2,7 @@ import json
 import re
 from dataclasses import replace
 from datetime import date
+from xml.etree import ElementTree
 
 import pytest
 from conftest import NOW
@@ -9,7 +10,7 @@ from conftest import NOW
 from entredeux.rankings import Championship, Row
 from entredeux.sheets import Sheet, Sheets
 from entredeux.teams import Fixture
-from entredeux.website import Club, Extras, _competitions, build
+from entredeux.website import ADDRESS, Club, Extras, _competitions, build
 
 EVENT = {
     "date": date(2027, 5, 15),
@@ -68,6 +69,19 @@ def test_the_championship_of_the_last_match_comes_first(matches, today, first):
     winter = replace(matches[0], number="NA654001", date="2027-01-16", score="")
     fixtures = [Fixture(match, "championnat", True) for match in (autumn, winter)]
     assert _competitions(fixtures, today)[0]["code"] == first
+
+
+def test_search_engines_get_every_page(matches, cup, tmp_path):
+    club = Club(1477, "BC Fernelmont", "namur", matches)
+    target = tmp_path / "dist"
+    build(target, [club], {}, [cup], [], THEME, "me/repo", NOW, Extras())
+
+    tree = ElementTree.parse(target / "sitemap.xml")
+    pages = [node.text for node in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    assert pages[:2] == [ADDRESS, f"{ADDRESS}coupe.html?coupe=na202"]
+    assert f"{ADDRESS}?club=BC+Fernelmont&equipe=dames-a" in pages
+    assert f"Sitemap: {ADDRESS}sitemap.xml" in (target / "robots.txt").read_text("utf-8")
+    assert "noindex" not in (target / "index.html").read_text("utf-8")
 
 
 def test_a_change_gives_every_link_a_new_version(tmp_path):

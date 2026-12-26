@@ -67,6 +67,20 @@ pip install pytest ruff
 pytest
 ```
 
+## Refaire l'animation du README
+
+L'animation est un vrai passage sur le site, filmé image par image. Ce qu'on y voit est écrit dans la
+fonction `tour` de `tools/demo.py` : où cliquer, quoi taper, combien de temps attendre. Après un
+changement :
+
+```sh
+python -m entredeux --offline
+python tools/demo.py
+```
+
+Le programme remplace `docs/demonstration.webp`, et `docs/demonstration-fixe.webp` pour ceux qui ont
+coupé les animations.
+
 ## Repartir d'une copie
 
 1. Copier le dépôt avec **Fork**, puis activer les issues dans **Settings > General**.

@@ -1,7 +1,8 @@
 import { showAbout } from "./about.js";
 import { setUpColours } from "./colours.js";
 import {
-  $, calm, capitalize, element, formatDay, formatLongDay, formatMoment, keepLetter, load, readAt, sleep, today,
+  $, calm, capitalize, element, formatDay, formatLongDay, formatMoment, introduce, keepLetter, load, readAt, sleep,
+  today,
 } from "./common.js";
 import { setUpCursor } from "./cursor.js";
 import { closeSearch, explain, resetHome, select, setUpHome } from "./home.js";
@@ -20,6 +21,7 @@ const GATHERING = 750; // milliseconds for the drop to form, even when the match
 const [home, page, panel, tabs, menus] = ["home", "team", "panel", "tabs", "menus"].map($);
 const field = document.querySelector(".field");
 const welcome = $("welcome").textContent;
+const homePage = ["./", document.title, document.querySelector("meta[name=description]").content];
 
 const site = await load("index.json");
 let current = null; // the club on the page
@@ -30,9 +32,15 @@ let view = VIEWS[0]; // the open tab
 // The address says where we are: nothing for the home page, or else a club, a team and a tab.
 
 function note(method = "replaceState") {
-  const search = team && { club: current.name, equipe: team.slug, ...(view !== VIEWS[0] && { vue: view }) };
-  history[method](null, "", search ? `?${new URLSearchParams(search)}` : location.pathname);
-  document.title = team ? `${current.name} ${team.name}` : "entre-deux";
+  if (!team) {
+    history[method](null, "", location.pathname);
+    return introduce(...homePage);
+  }
+  const address = `?${new URLSearchParams({ club: current.name, equipe: team.slug })}`;
+  history[method](null, "", view === VIEWS[0] ? address : `${address}&vue=${view}`);
+  const name = `${current.name} ${team.name}`;
+  introduce(address, `${name} : matchs, résultats et classement`,
+    `Les prochains matchs, les résultats et le classement de ${name}, à ajouter dans ton agenda.`);
 }
 
 async function followAddress() {
@@ -381,7 +389,7 @@ function editPage() {
   const person = (group, facts) => [`[[${group}]]`, ...facts, ""];
   const value = [
     `# ${current.name} ${team.name}. Copie un bloc par personne, et demande d'abord leur accord :`,
-    "# cette fiche est publique.",
+    "# cette fiche est publique et peut sortir dans Google.",
     `season = "${team.season}"`,
     "",
     ...person("staff", ['role = "Coach"', 'name = ""']),

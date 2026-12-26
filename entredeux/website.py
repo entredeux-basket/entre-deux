@@ -9,7 +9,9 @@ import re
 import shutil
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
+from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 
 from . import cups, squads, theme
 from .awbb import PROVINCES, calendar_url, series_url
@@ -23,6 +25,7 @@ from .teams import SENIORS, Fixture, Team, by_team, is_provisional, level, slug
 log = logging.getLogger(__name__)
 
 PAGE = Path(__file__).resolve().parent.parent / "web"
+ADDRESS = "https://entredeux-basket.me/"
 
 # How the pages and the scripts call each other: "app.js", "./common.js", "style.css".
 LINK = re.compile(r'(?<=")[\w./-]+\.(?:css|js)(?=")')
@@ -71,6 +74,7 @@ def build(
     rounds: dict[str, str] = {}
     (target / "coupes").mkdir()
     (target / "matchs").mkdir()
+    pages = [""]
     today = now.date().isoformat()
     for cup in followed_cups:
         try:
@@ -88,13 +92,16 @@ def build(
             "sheets": {match.number: _describe_sheet(match, extras) for match in cup.matches},
         }
         _write_json(target / "coupes" / f"{cup.code.lower()}.json", content)
+        pages.append(f"coupe.html?{urlencode({'coupe': cup.code.lower()})}")
         for match in cup.matches:
             match = replace(match, changed=f"{cup.read}T00:00:00Z")
             _write_match(
                 target / "matchs", Fixture(match, "coupe", True), content["source"], extras, today
             )
     for club in clubs:
-        _write_club(target, club, events, rounds, extras, today)
+        for team in _write_club(target, club, events, rounds, extras, today):
+            pages.append(f"?{urlencode({'club': club.name, 'equipe': team})}")
+    _write_sitemap(target / "sitemap.xml", pages)
 
     index = {
         "updated": now.isoformat(timespec="seconds"),
@@ -117,6 +124,22 @@ def _stamp(folder: Path) -> None:
         path.write_text(LINK.sub(rf"\g<0>?{version}", text), encoding="utf-8")
 
 
+def _write_sitemap(path: Path, pages: list[str]) -> None:
+    """Search engines need this list: the home page leads to the teams with menus, not links."""
+    lines = [f"  <url><loc>{escape(ADDRESS + page)}</loc></url>" for page in pages]
+    path.write_text(
+        "\n".join(
+            [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+                *lines,
+                "</urlset>\n",
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+
 def _write_club(
     target: Path,
     club: Club,
@@ -124,7 +147,8 @@ def _write_club(
     rounds: dict[str, str],
     extras: Extras,
     today: str,
-) -> None:
+) -> list[str]:
+    """Gives the teams, as they are named in the addresses."""
     folder = target / club.folder
     folder.mkdir()
     source = calendar_url(club.id)
@@ -171,6 +195,7 @@ def _write_club(
         "shirts": {code: extras.sheets.shirts(code) for code in codes},
     }
     _write_json(folder / "matches.json", content)
+    return [team["slug"] for team in teams]
 
 
 def _write_match(folder: Path, fixture: Fixture, source: str, extras: Extras, today: str) -> None:

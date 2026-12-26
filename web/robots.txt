@@ -1,0 +1,6 @@
+# Everything is open. Google Calendar follows this file too: hiding the .ics files from search
+# engines would cut every subscription.
+User-agent: *
+Disallow:
+
+Sitemap: https://entredeux-basket.me/sitemap.xml

@@ -15,6 +15,16 @@ export function element(tag, properties = {}, ...children) {
   return node;
 }
 
+// What a search engine keeps of a page. The address leaves out the open tab, so that a team is one
+// page and not three.
+export function introduce(address, title, description) {
+  document.title = title;
+  document.querySelector("meta[name=description]").content = description;
+  const link = document.querySelector("link[rel=canonical]") ?? element("link", { rel: "canonical" });
+  link.href = new URL(address, document.baseURI).href;
+  document.head.append(link);
+}
+
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 export const sleep = (duration) => new Promise((done) => setTimeout(done, duration));
