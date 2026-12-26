@@ -1,4 +1,4 @@
-# entre-deux
+# [entre-deux](https://entredeux-basket.me/)
 
 Les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
 jour : championnat, coupe, amicaux et scores. Le site montre aussi le classement, le tableau complet
