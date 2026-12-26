@@ -1,15 +1,16 @@
 # entre-deux: rajoute ton équipe préférée de Wallonie à ton calendrier
 
-[Ce site](https://entredeux-basket.me/) permet de garder tous les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
-jour : championnat, coupe, amicaux et scores. Le site montre aussi le classement, le tableau complet
-de chaque coupe et, pour chaque match, la salle, les maillots et les arbitres (ce qui a d'accessible 
-pour l'instant sur le site de l'AWBB).
+[entre-deux](https://entredeux-basket.me/) permet d'ajouter tous les matchs d'une équipe de basket 
+de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à jour : championnat, coupe, amicaux et
+scores. Le site montre aussi le classement, le tableau complet de chaque coupe et, pour chaque
+match, la salle, les maillots et les arbitres (ce qui est accessible pour l'instant sur le site de l'AWBB).
 
-L'AWBB propose des calendriers auxquels on peut s'abonner via Google ou Apple : Événements AWBB, 
-3x3, Arbitrage ou date de détection/sélection AWBB. L'association publie aussi le calendrier des 
-équipes mais ne permet pas de s'y abonner. Il faut donc retourner voir la page à chaque tirage de 
-coupe et à chaque match déplacé. Ici, on choisit son équipe, on ajoute l'agenda une fois dans son 
-calendrier digital et on est bon.
+Le site répond à une problématique: l'AWBB propose des calendriers auxquels on peut s'abonner via
+Google ou Apple : Événements AWBB, 3x3, Arbitrage ou date de détection/sélection AWBB. Mais rien 
+pour les équipes de basket en elle-même. Il faut donc retrouver le championnat dans lequel elle 
+joue, retrouver la coupe dans laquelle elle joue et noter les prochains matchs pour trouver où sera
+jouer ce dernier. De plus il faut régulièrement check la page à chaque tirage de coupe et à 
+chaque match déplacé. Cet outil permet de faire tout ça de façon automatisée et accessible depuis votre agenda digital préféré (Google ou Apple).
 
 Ceci est un projet personnel, motivé par l'absence de réels outils pour le suivi d'une équipe en 
 Wallonie. Tout est mis à jour 4 fois par jour mais en cas de doute, vérifiez sur le site officiel. 
