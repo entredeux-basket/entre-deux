@@ -2,31 +2,34 @@
 
 Les matchs d'une équipe de basket de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à
 jour : championnat, coupe, amicaux et scores. Le site montre aussi le classement, le tableau complet
-de chaque coupe et, pour chaque match, la salle, les maillots et les arbitres.
+de chaque coupe et, pour chaque match, la salle, les maillots et les arbitres (ce qui a d'accessible 
+pour l'instant sur le site de l'AWBB).
 
-L'AWBB publie les calendriers sur son site, mais ne propose pas de s'y abonner. Il faut donc
-retourner voir la page à chaque tirage de coupe et à chaque match déplacé. Ici, on choisit sa
-province, son club et son équipe, on ajoute l'agenda une fois, et il suit.
+L'AWBB propose des calendriers auxquels on peut s'abonner via Google ou Apple : Événements AWBB, 
+3x3, Arbitrage ou date de détection/sélection AWBB. L'association publie aussi le calendrier des 
+équipes mais ne permet pas de s'y abonner. Il faut donc retourner voir la page à chaque tirage de 
+coupe et à chaque match déplacé. Ici, on choisit son équipe, on ajoute l'agenda une fois dans son 
+calendrier digital et on est bon.
 
-Projet personnel, sans lien avec l'AWBB. En cas de doute, c'est son site qui fait foi.
+Ceci est un projet personnel, motivé par l'absence de réels outils pour le suivi d'une équipe en 
+Wallonie. Tout est mis à jour 4 fois par jour mais en cas de doute, vérifiez sur le site officiel. 
+
+Ce site pourrait être grandement amélioré si les données inscrites sur les feuilles de matchs se 
+retrouvaient en ligne. C'est une voie à explorer pour la suite tout en réfléchissant à ce qu'on
+veut bien partager sur le web et ce qu'on veut garder privée et donc hors internet.
 
 ## Comment ça marche
 
 1. Quatre fois par jour, GitHub Actions lance le programme.
 2. Le programme ouvre dans Chrome la page publique de chaque club suivi, sur
    [awbb.be](https://www.awbb.be/competitions-awbb/), et lit le tableau des matchs.
-3. Il retrouve l'équipe concernée. « RBC Saint-Hubert A » peut désigner les dames, les messieurs ou
-   les U16 : on utilise le nom de la série pour savoir.
-4. Il compare avec la lecture précédente, gardée dans `data/`. Un match déplacé conserve son
-   identifiant, donc l'agenda corrige l'événement au lieu d'en ajouter un deuxième.
+3. Il retrouve l'équipe concernée.
+4. Il compare avec la lecture précédente, gardée dans `data/`.
 5. Il lit en entier les coupes que jouent ces clubs et reconstitue le tableau, que l'AWBB ne publie
-   que sous forme de liste. Une équipe qui réapparaît a gagné son match précédent.
+   que sous forme de liste.
 6. Avec le temps qui reste, il lit les classements, puis les couleurs des maillots et les adresses des
-   salles, qui n'apparaissent qu'en ouvrant un match.
+   salles.
 7. Il écrit un fichier `.ics` par équipe et les pages web.
-
-Un push sur le dépôt ne relit rien : il remet seulement le site en ligne, en une minute environ, avec les
-matchs de la dernière lecture. Pour lire tout de suite, il y a **Actions > Agendas > Run workflow**.
 
 Si la page de l'AWBB est en panne ou change de forme, les agendas gardent les derniers matchs
 connus. GitHub envoie un e-mail au propriétaire du dépôt si la page a changé, ou si elle ne répond plus
@@ -43,41 +46,16 @@ Le site apparaît sur `https://<compte>.github.io/entre-deux/`. Les premières l
 vingtaine de minutes. Les classements, les maillots et les adresses arrivent petit à petit, en un ou
 deux jours. Ensuite, une lecture dure quelques minutes.
 
-## Changer les couleurs
-
-Tout se passe dans `theme.toml`. On y colle l'adresse d'une palette de [coolors.co](https://coolors.co),
-puis on dit quelle couleur va où, par son numéro dans la palette :
-
-```toml
-palette = "https://coolors.co/fdc88f-c04c00-933a05-fef2dd-3d1c09"
-gradient = false    # true pour un mur en dégradé
-
-[colours]
-wall = 1    # le mur
-card = 2    # le petit carré et les bulles choisies
-panel = 3   # le grand carré
-light = 4   # la lumière de la fenêtre et les bulles
-text = 5    # le texte sur le mur
-```
-
-Pour essayer avant de choisir, il y a **Essayer d'autres couleurs** en bas du site. Rien ne change
-pour les autres visiteurs, et un bouton copie les lignes à mettre dans `theme.toml`.
-
-La palette donne les teintes, et `style.css` règle la clarté de chacune. Le texte reste donc lisible
-avec n'importe quelles couleurs, y compris en mode sombre.
-
 ## Suivre un autre club
 
 Le plus simple est de le choisir sur le site et de cliquer sur **Demander ce club**. Une issue déjà
 remplie s'ouvre, il suffit de l'envoyer. L'ajout est automatique pour ceux qui peuvent écrire dans
 le dépôt. Les demandes des autres restent ouvertes, et le propriétaire peut les accepter avec **Actions > Agendas > Run workflow**, en indiquant le nom du club.
 
-Pour ne plus suivre un club, il faut retirer ses lignes de `clubs.toml`.
-
 ## Ajouter le staff et l'effectif d'une équipe
 
 L'AWBB ne publie pas les effectifs. Sur le site, l'onglet **À propos** d'une équipe a un lien qui crée le
-bon fichier sur GitHub, par exemple `teams/bc-fernelmont/dames-a.toml` :
+bon fichier sur GitHub, par exemple `teams/bc-blabla/dames-a.toml` :
 
 ```toml
 season = "2026-2027"
@@ -93,7 +71,7 @@ position = "Meneuse"
 ```
 
 Une fiche n'est montrée que pendant sa saison. Le site et le dépôt sont publics, donc il faut l'accord
-des personnes citées. Pour les équipes de jeunes, seul le staff est affiché, même si le fichier contient
+des personnes citées. Pour les équipes de jeunes, seul le staff sera affiché, même si le fichier contient
 des joueurs.
 
 ## Sur son ordinateur
@@ -143,8 +121,14 @@ pytest
 
 ## Par respect pour l'AWBB
 
+Je ne cherche pas à concurrencer ou nuire à l'AWBB au contraire, je serais ravi d'être contacté pour
+promouvoir et discuter d'une futur cohabitation de cet outil sur le site de l'AWBB. Pour me contacter
+soit vous trouvez mon identité en bidouillant sur GitHub et via vos contacts, soit vous pouvez passer 
+par les "Issues" de GitHub que je regarde fréquemment. Voici une liste de ce qui est mis en place pour 
+respecter au mieux les conditions d'utilisation du site.
+
 Le programme ne lit que ce que tout visiteur peut voir. Il laisse dix secondes entre deux pages,
-comme le demande leur `robots.txt`, ne charge pas les images et indique l'adresse de ce dépôt dans
+comme le demande `robots.txt`, ne charge pas les images et indique l'adresse de ce dépôt dans
 ses visites. Il n'ouvre que les clubs que quelqu'un a choisis, et ne relit une coupe ou un classement
 que lorsqu'un match a dû se jouer, ou une fois par semaine. Il n'ouvre un match que pour un maillot ou
 une salle qu'il ne connaît pas encore.
