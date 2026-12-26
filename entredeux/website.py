@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import re
 import shutil
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
@@ -21,6 +23,9 @@ from .teams import SENIORS, Fixture, Team, by_team, is_provisional, level, slug
 log = logging.getLogger(__name__)
 
 PAGE = Path(__file__).resolve().parent.parent / "web"
+
+# How the pages and the scripts call each other: "app.js", "./common.js", "style.css".
+LINK = re.compile(r'(?<=")[\w./-]+\.(?:css|js)(?=")')
 
 
 @dataclass(frozen=True)
@@ -61,6 +66,7 @@ def build(
     shutil.copytree(PAGE, target)
     (target / "theme.css").write_text(theme.stylesheet(colours), encoding="utf-8")
     _write_json(target / "theme.json", colours)
+    _stamp(target)
 
     rounds: dict[str, str] = {}
     (target / "coupes").mkdir()
@@ -99,6 +105,16 @@ def build(
         "followed": {club.name: club.folder for club in clubs},
     }
     _write_json(target / "index.json", index)
+
+
+def _stamp(folder: Path) -> None:
+    """Browsers keep what they load for ten minutes. A version in every link makes sure that right
+    after a change, nobody gets the new page with the old scripts."""
+    files = sorted(path for path in folder.iterdir() if path.suffix in (".css", ".html", ".js"))
+    version = hashlib.sha256(b"".join(path.read_bytes() for path in files)).hexdigest()[:8]
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        path.write_text(LINK.sub(rf"\g<0>?{version}", text), encoding="utf-8")
 
 
 def _write_club(

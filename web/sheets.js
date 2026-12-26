@@ -1,13 +1,15 @@
-// The sheets that open over the page, for a match or for a team.
+// The sheet of a match, which opens over the page.
 
 import { element, formatLongDay, formatMoment, keepLetter, today } from "./common.js";
-import { icon, shirt } from "./icons.js";
+import { raise } from "./cursor.js";
+import { icon } from "./icons.js";
+import { shirt } from "./shirts.js";
 
-function open(className, heading, ...content) {
+function open(heading, ...content) {
   const title = element("h2", { id: "sheet-title" }, heading);
-  const sheet = element("dialog", { className: `sheet ${className}` },
+  const sheet = element("dialog", { className: "sheet" },
     element("div", {},
-      element("form", { method: "dialog" }, element("button", { ariaLabel: "Fermer" }, "×")),
+      element("form", { method: "dialog" }, element("button", { ariaLabel: "Fermer" }, icon("close", 24))),
       title,
       ...content.filter(Boolean),
     ),
@@ -18,9 +20,10 @@ function open(className, heading, ...content) {
   sheet.addEventListener("close", () => sheet.remove());
   document.body.append(sheet);
   sheet.showModal();
+  raise();
 }
 
-const link = (href, text, properties) => element("a", { href, target: "_blank", rel: "noopener", ...properties }, text);
+const link = (href, text) => element("a", { href, target: "_blank", rel: "noopener" }, text);
 
 const line = (name, text, small, links = []) =>
   element("li", {},
@@ -38,14 +41,17 @@ export const googleMaps = (match) =>
 
 const appleMaps = (match) => `https://maps.apple.com/?${new URLSearchParams({ q: place(match) })}`;
 
-const placeLine = (match) =>
-  match.venue && line("place", match.venue, match.address?.replace(/, (\d{4}) /, ", $1\u00a0"), [
+// "Rue de la Rénovation, 8, 5380 Noville" without the first comma, and cut in the right place.
+const tidy = (address = "") =>
+  address.replace(/, (\d+\w?), (?=\d{4} )/, "\u00a0$1, ").replace(/, (\d{4}) /, ", $1\u00a0");
+
+export const placeLine = (match) =>
+  line("place", match.venue, tidy(match.address), [
     link(googleMaps(match), "Google Maps"),
     link(appleMaps(match), "Plans"),
   ]);
 
-// A match. `sides` are the two teams, the home team first:
-// { team, bonus, points, won, kits, note }
+// `sides` are the two teams, the home team first: { team, bonus, points, won, kits, note }
 
 export function openMatch(match) {
   const { sides, status, movedFrom } = match;
@@ -54,7 +60,7 @@ export function openMatch(match) {
   const middle = played ? sides.map(({ points }) => points).join("–") : match.time || (upcoming ? "à fixer" : "");
   const day = formatLongDay(match);
 
-  open("match", match.title,
+  open(match.title,
     element("p", {}, [day, status].filter(Boolean).join(", ")),
     movedFrom && upcoming && element("p", { className: "quiet" }, `Prévu d'abord ${formatMoment(movedFrom)}.`),
     element("div", { className: "teams" },
@@ -62,8 +68,9 @@ export function openMatch(match) {
       element("p", { className: /\d/.test(middle) ? "clock" : "clock words" }, middle),
       side(sides[1]),
     ),
-    element("ul", { className: "rows" },
-      ...[placeLine(match), refereeLine(match, upcoming), upcoming && calendarLine(match)].filter(Boolean)),
+    element("ul", { className: "rows" }, ...[
+      match.venue && placeLine(match), refereeLine(match, upcoming), upcoming && calendarLine(match),
+    ].filter(Boolean)),
     match.number && element("p", { className: "quiet" }, `Match n° ${match.number}`),
   );
 }
@@ -71,7 +78,7 @@ export function openMatch(match) {
 function side({ team, bonus, won, kits, note }) {
   const small = [bonus && `${bonus} points d'avance`, note].filter(Boolean).join(", ");
   return element("div", { className: won ? "won" : "" },
-    shirt(kits?.[0], 46),
+    shirt(kits?.[0], 124),
     element("p", {}, element("b", {}, keepLetter(team || "À désigner"))),
     small && element("small", {}, small),
   );
@@ -105,30 +112,4 @@ function googleEvent(match) {
     location: place(match),
     details: `${match.title}\nMatch ${match.number}`,
   })}`;
-}
-
-// A team. `squad` comes from a file in the repository, because no federation page has it.
-
-export function openTeam({ name, club, season, standing, venue, kits = [], squad, young, edit }) {
-  const people = (title, rows) =>
-    rows.length > 0 && element("section", {}, element("h3", {}, title), element("ul", { className: "people" }, ...rows));
-
-  open("team", element("span", {}, kits.length ? shirt(kits[0], 32) : "", name),
-    element("p", {}, [club, season && `saison ${season}`].filter(Boolean).join(", ")),
-    element("ul", { className: "rows" },
-      ...[
-        standing && line("ranking", standing.text, standing.small),
-        venue && placeLine(venue),
-      ].filter(Boolean)),
-    squad && people("Staff", squad.staff.map(({ role, name }) =>
-      element("li", {}, element("b", {}, name), element("small", {}, role)))),
-    squad && people("Effectif", squad.players.map(({ number, name, position }) =>
-      element("li", {}, element("span", {}, number), element("b", {}, name), element("small", {}, position)))),
-    !squad?.staff.length && !squad?.players.length && element("section", {},
-      element("h3", {}, young ? "Staff" : "Staff et effectif"),
-      element("p", {}, young
-        ? "L'AWBB ne les publie pas. Le club peut les ajouter ici, sans le nom des jeunes."
-        : "L'AWBB ne les publie pas. Le club peut les ajouter ici, avec l'accord des personnes citées.")),
-    element("p", {}, link(edit, squad ? "Modifier la fiche sur GitHub" : "Remplir la fiche sur GitHub")),
-  );
 }

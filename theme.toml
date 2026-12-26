@@ -1,17 +1,15 @@
 # The colours of the website. Paste the address of any palette from coolors.co, or a list of codes
-# such as "8da7be 554640 cde6f5", then say which colour goes where by its position in the list.
-# A code works there too: ball = "e08a3c".
+# such as "fdc88f c04c00 933a05", then say which colour goes where by its position in the list.
+# A code works there too: card = "e08a3c".
 #
 # To try things out first, use "Essayer d'autres couleurs" at the bottom of the website.
 
-palette = "https://coolors.co/de9151-f34213-2e2e3a-bc5d2e-bbb8b2"
+palette = "https://coolors.co/fdc88f-c04c00-933a05-fef2dd-3d1c09"
 gradient = false
 
 [colours]
-wall = 4
-shade = 3
-light = 5
-text = 3
-ball = 1
-
-
+wall = 1
+card = 2
+panel = 3
+light = 4
+text = 5

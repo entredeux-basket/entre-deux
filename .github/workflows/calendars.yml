@@ -14,9 +14,6 @@ on:
       club:
         description: "Club à ajouter, avec son nom exact (facultatif)"
 
-# Every run writes to data/ and to the same website, so they wait for each other.
-concurrency: agendas
-
 permissions:
   contents: write
   issues: write
@@ -27,7 +24,9 @@ jobs:
   # Anyone can ask for a club with an issue. It is only automatic for those who can write to this
   # repository. We look at all the open requests, because GitHub drops runs that wait for too long.
   requests:
-    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'Ajouter ')
+    if: >-
+      github.event_name != 'push' &&
+      (github.event_name != 'issues' || startsWith(github.event.issue.title, 'Ajouter '))
     runs-on: ubuntu-latest
     outputs:
       clubs: ${{ steps.list.outputs.clubs }}
@@ -50,15 +49,13 @@ jobs:
             echo "END_OF_LIST"
           } >> "$GITHUB_OUTPUT"
 
-  update:
+  # The only job that opens awbb.be. A push skips it, since new code does not bring new matches.
+  read:
     needs: requests
     if: github.event_name != 'issues' || needs.requests.outputs.clubs != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
-
+    concurrency: reading # they all write to data/, so they wait for each other
     steps:
       - uses: actions/checkout@v7
         with:
@@ -71,7 +68,14 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
-      - name: Read the calendars and build the website
+      # The names of the referees go from one run to the next this way, and never into the repository.
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache
+          key: referees-${{ github.run_id }}
+          restore-keys: referees-
+
+      - name: Read the calendars
         id: read
         continue-on-error: true
         env:
@@ -85,6 +89,12 @@ jobs:
           done <<< "$REQUESTS"
           python -m entredeux "${clubs[@]}"
 
+      - uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          path: .cache
+          key: referees-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Save what changed
         run: |
           git add clubs.toml data
@@ -94,6 +104,38 @@ jobs:
           git commit -m "Mise à jour des matchs"
           git pull --rebase
           git push
+
+      # GitHub sends an e-mail when a run fails. That is how we find out that the AWBB page changed.
+      - name: Report a failed reading
+        if: steps.read.outcome == 'failure'
+        run: exit 1
+
+  # After a reading, even a bad one, and after a push. It takes a minute and does not wait for a
+  # reading that is still going on: that one will publish its own matches when it is done.
+  publish:
+    needs: [requests, read]
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.read.result != 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: website
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache
+          key: referees-${{ github.run_id }}
+          restore-keys: referees-
+      - run: python -m entredeux --offline
 
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -131,8 +173,3 @@ jobs:
                 --body "Quelque chose a coincé, je réessaie à la prochaine lecture. Le détail : $RUN"
             fi
           done <<< "$REQUESTS"
-
-      # GitHub sends an e-mail when a run fails. That is how we find out that the AWBB page changed.
-      - name: Report a failed reading
-        if: steps.read.outcome == 'failure'
-        run: exit 1

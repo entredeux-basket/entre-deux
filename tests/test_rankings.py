@@ -7,7 +7,7 @@ from entredeux import rankings
 from entredeux.rankings import Championship, Row
 
 TODAY = date(2026, 12, 23)
-ROW = Row(1, "RBC Éghezée A", 13, 9, 4, 0, 821, 759, 31)
+ROW = Row(1, "RBC Éghezée A", 13, 9, 4, 0, 821, 759, 31, "G2")
 KNOWN = Championship(6148, "NA121", "Provincial 1 Dames", 2026, "2026-12-21", "2027-01-03", [ROW])
 
 
@@ -24,6 +24,31 @@ KNOWN = Championship(6148, "NA121", "Provincial 1 Dames", 2026, "2026-12-21", "2
 )
 def test_is_outdated(changes, today, outdated):
     assert rankings.is_outdated(replace(KNOWN, **changes), today) is outdated
+
+
+def test_reads_older_rankings_again_for_their_streaks():
+    before = replace(KNOWN, table=[replace(ROW, streak="")])
+    assert rankings.is_outdated(before, date(2026, 12, 23))
+    assert not rankings.is_outdated(before, date(2026, 12, 21)), "once a day is enough"
+    new_season = replace(before, table=[replace(ROW, streak="", played=0)])
+    assert not rankings.is_outdated(new_season, date(2026, 12, 23))
+
+
+@pytest.mark.parametrize(
+    ("played", "streak"), [(0, ""), (1, "P1"), (3, "G2"), (6, "P3"), (11, "G1")]
+)
+def test_streaks(matches, played, streak):
+    scored = [match for match in matches if match.number.startswith("NA121") and match.score]
+    latest_first = sorted(scored, key=lambda match: match.date)[:played][::-1]
+    table = rankings.with_streaks([replace(ROW, team="BC Fernelmont A")], latest_first)
+    assert table[0].streak == streak
+
+
+def test_a_draw_ends_a_streak(matches):
+    won = replace(matches[0], home="A", away="B", score="60-50", date="2026-10-01")
+    drawn = replace(won, score="55-55", date="2026-10-08")
+    table = rankings.with_streaks([replace(ROW, team="A")], [won, drawn])
+    assert table[0].streak == "N1"
 
 
 def test_first_due(matches):

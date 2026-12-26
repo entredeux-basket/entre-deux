@@ -19,6 +19,7 @@ def project(tmp_path, monkeypatch, local_page):
         "THEME": "theme.toml",
         "DATA": "data",
         "DIRECTORY": "data/directory.json",
+        "CACHE": ".cache",
         "DIST": "dist",
         "SQUADS": "teams",
     }
@@ -69,6 +70,11 @@ def test_reads_rankings_shirts_and_referees(project, monkeypatch):
     played = next(one for one in page["teams"][0]["matches"] if one["number"] == "NA121037")
     assert played["referees"] == ["Anne Van Loo", "Jean Marc Petit"]
     assert not any("Van Loo" in path.read_text("utf-8") for path in project.glob("data/**/*.json"))
+
+    # Building the website again does not lose them.
+    cli.main(["--offline"])
+    again = next(one for one in club_page(project)["teams"][0]["matches"] if one == played)
+    assert again["referees"] == played["referees"]
 
     # The stand-in does not have the other series. We remember it, to look again tomorrow.
     missing = json.loads((project / "data/rankings/na125.json").read_text(encoding="utf-8"))

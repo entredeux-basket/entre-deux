@@ -1,7 +1,6 @@
 import { setUpColours } from "./colours.js";
-import {
-  $, calm, choose, element, fill, formatDay, load, longDay, morph, today,
-} from "./common.js";
+import { $, calm, choose, element, fill, formatDay, load, longDay, today } from "./common.js";
+import { setUpCursor } from "./cursor.js";
 import { openMatch } from "./sheets.js";
 
 const search = new URLSearchParams(location.search);
@@ -192,8 +191,9 @@ if (cup) {
   $("state").textContent = state();
   $("source").href = cup.source;
   $("updated").textContent = `Dernière lecture le ${longDay(cup.read)}.`;
-  $("choices").hidden = $("hint").hidden = false;
-  const starts = cup.rounds.map((name, index) => [`Depuis ${/^\d/.test(name) ? "le" : "les"} ${name.toLowerCase()}`, index]);
+  $("tree").hidden = $("hint").hidden = false;
+  const short = (name) => name.toLowerCase().replace(" de finale", "");
+  const starts = cup.rounds.map((name, index) => [`Dès ${/^\d/.test(name) ? "le" : "les"} ${short(name)}`, index]);
   if (starts.length > 1) starts.pop(); // a final on its own is no tree
   fill(from, [["", starts]]);
   fill(follow, [["", teams.map((team) => [team, team])]], "Suivre une équipe");
@@ -202,6 +202,9 @@ if (cup) {
   reveal();
   draw();
 
+  // The browser moves the matches from their old place to the new one, when it knows how to.
+  const morph = (update) =>
+    document.startViewTransition && !calm.matches ? document.startViewTransition(update) : update();
   from.addEventListener("change", () => morph(() => { choose(from, from.value); draw(); }));
   follow.addEventListener("change", () => morph(() => { choose(follow, follow.value); reveal(); draw(); }));
   document.fonts.ready.then(connect);
@@ -217,3 +220,4 @@ if (search.get("club")) {
   $("back").hidden = false;
 }
 setUpColours();
+setUpCursor();

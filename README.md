@@ -25,6 +25,9 @@ Projet personnel, sans lien avec l'AWBB. En cas de doute, c'est son site qui fai
    salles, qui n'apparaissent qu'en ouvrant un match.
 7. Il écrit un fichier `.ics` par équipe et les pages web.
 
+Un push sur le dépôt ne relit rien : il remet seulement le site en ligne, en une minute environ, avec les
+matchs de la dernière lecture. Pour lire tout de suite, il y a **Actions > Agendas > Run workflow**.
+
 Si la page de l'AWBB est en panne ou change de forme, les agendas gardent les derniers matchs
 connus. GitHub envoie un e-mail au propriétaire du dépôt si la page a changé, ou si elle ne répond plus
 depuis un jour.
@@ -46,15 +49,15 @@ Tout se passe dans `theme.toml`. On y colle l'adresse d'une palette de [coolors.
 puis on dit quelle couleur va où, par son numéro dans la palette :
 
 ```toml
-palette = "https://coolors.co/8da7be-554640-cde6f5-87919e-707078"
-gradient = true    # false pour des couleurs unies
+palette = "https://coolors.co/fdc88f-c04c00-933a05-fef2dd-3d1c09"
+gradient = false    # true pour un mur en dégradé
 
 [colours]
 wall = 1    # le mur
-shade = 4   # ses coins à l'ombre
-light = 3   # la lumière de la fenêtre
-text = 2    # le texte
-ball = 2    # le ballon et le parcours de l'équipe
+card = 2    # le petit carré et les bulles choisies
+panel = 3   # le grand carré
+light = 4   # la lumière de la fenêtre et les bulles
+text = 5    # le texte sur le mur
 ```
 
 Pour essayer avant de choisir, il y a **Essayer d'autres couleurs** en bas du site. Rien ne change
@@ -73,8 +76,8 @@ Pour ne plus suivre un club, il faut retirer ses lignes de `clubs.toml`.
 
 ## Ajouter le staff et l'effectif d'une équipe
 
-L'AWBB ne publie pas les effectifs. Sur le site, **À propos de cette équipe** ouvre la fiche de
-l'équipe, et un lien crée le bon fichier sur GitHub, par exemple `teams/bc-fernelmont/dames-a.toml` :
+L'AWBB ne publie pas les effectifs. Sur le site, l'onglet **À propos** d'une équipe a un lien qui crée le
+bon fichier sur GitHub, par exemple `teams/bc-fernelmont/dames-a.toml` :
 
 ```toml
 season = "2026-2027"
@@ -129,6 +132,8 @@ pytest
 - **Tous les arbitres ne sont pas connus.** Les noms viennent de la page des désignations du comité de
   Namur et du fichier de l'AWBB pour les matchs régionaux. Ils n'apparaissent qu'à l'approche du match.
   Les autres provinces utilisent des fichiers trop différents.
+- **« Pour toi » reste dans le navigateur.** Le site n'a pas de serveur, donc il ne compte pas les visites
+  de tout le monde. Il retient seulement les clubs ouverts sur cet appareil.
 - **Un classement peut manquer.** Certains deuxièmes tours de jeunes n'ont pas de page à eux, et il n'y a
   pas de classement avant les U14.
 - **Le 3x3 n'a pas de calendrier par équipe.** Les dates annoncées sont notées à la main dans
@@ -144,8 +149,8 @@ ses visites. Il n'ouvre que les clubs que quelqu'un a choisis, et ne relit une c
 que lorsqu'un match a dû se jouer, ou une fois par semaine. Il n'ouvre un match que pour un maillot ou
 une salle qu'il ne connaît pas encore.
 
-Les comités remplacent les noms des arbitres au fil des semaines. Le site fait pareil, et ces noms ne
-sont jamais enregistrés dans le dépôt.
+Les comités remplacent les noms des arbitres au fil des semaines. Le site fait pareil. D'une lecture à
+l'autre, ces noms restent dans le cache de GitHub Actions, jamais dans le dépôt.
 
 Si l'AWBB préfère que ça s'arrête, une issue suffit.
 
@@ -163,7 +168,12 @@ Si l'AWBB préfère que ça s'arrête, une issue suffit.
 | `entredeux/squads.py` | Lire les fiches d'équipe de `teams/` |
 | `entredeux/ics.py` | Écrire les agendas |
 | `entredeux/theme.py` | Lire la palette |
-| `entredeux/website.py`, `web/` | Construire le site |
+| `entredeux/website.py` | Construire le site |
+| `web/app.js` | Passer de l'accueil à une équipe, et montrer ses matchs |
+| `web/home.js` | Choisir ou chercher un club |
+| `web/water.js` | Animer les bulles |
+| `web/shirts.js`, `tools/shirt.py` | Teindre les maillots, et dessiner celui qui sert de modèle |
 
-Code sous [licence MIT](LICENSE). La police Encode Sans est sous
-[licence OFL](web/fonts/LICENSE).
+Code sous [licence MIT](LICENSE). Les polices sont sous licence OFL :
+[Libre Baskerville](web/fonts/libre-baskerville.LICENSE.txt) pour les titres et
+[Poppins](web/fonts/poppins.LICENSE.txt) pour le reste.

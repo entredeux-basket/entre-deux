@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import date
 
 from conftest import NOW
@@ -53,6 +54,23 @@ def test_build(matches, cup, tmp_path):
     assert calendar.count("BEGIN:VEVENT") == len(women["matches"]) + 1
     assert "Coupe 3x3 de Namur" in calendar
     assert "3x3" not in (target / "bc-fernelmont/u10-b.ics").read_text(encoding="utf-8")
+
+
+def test_a_change_gives_every_link_a_new_version(tmp_path):
+    def links(theme):
+        build(tmp_path / "dist", [], {}, [], [], theme, "me/repo", NOW, Extras())
+        pages = [*(tmp_path / "dist").glob("*.html"), *(tmp_path / "dist").glob("*.js")]
+        found = [
+            re.findall(r'"([\w./-]+\.(?:css|js))(\?\w+)?"', page.read_text("utf-8"))
+            for page in pages
+        ]
+        return {link: version for page in found for link, version in page}
+
+    before = links(THEME)
+    assert {"app.js", "style.css", "theme.css", "./common.js"} <= before.keys()
+    assert len(set(before.values())) == 1, "they all go together"
+    assert before == links(THEME)
+    assert before["app.js"] != links({**THEME, "gradient": False})["app.js"]
 
 
 def test_a_calendar_for_each_match_to_come(matches, cup, tmp_path):

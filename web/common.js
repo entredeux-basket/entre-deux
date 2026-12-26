@@ -1,4 +1,4 @@
-// What the two pages share.
+// What the pages share.
 
 export const $ = (id) => document.getElementById(id);
 
@@ -17,11 +17,7 @@ export function element(tag, properties = {}, ...children) {
 
 export const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Let the browser animate from the old layout to the new one, when it knows how to.
-export function morph(update) {
-  if (!document.startViewTransition || calm.matches) update();
-  else document.startViewTransition(update);
-}
+export const sleep = (duration) => new Promise((done) => setTimeout(done, duration));
 
 // Menus look like plain text: the real menu lies on top of it, transparent.
 
@@ -40,6 +36,7 @@ export function choose(select, value) {
   select.value = value;
   if (select.selectedIndex < 0) select.selectedIndex = 0;
   select.previousElementSibling.textContent = select.selectedOptions[0]?.text ?? "";
+  select.parentElement.classList.toggle("chosen", Boolean(select.value));
 }
 
 // Dates

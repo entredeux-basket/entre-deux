@@ -2,8 +2,10 @@
 // lines it gives into theme.toml.
 
 import { element, load } from "./common.js";
+import { icon } from "./icons.js";
 
-const ROLES = { wall: "Mur", shade: "Ombre", light: "Lumière", text: "Texte", ball: "Ballon" };
+const ROLES = { wall: "Mur", card: "Petit carré", panel: "Grand carré", light: "Lumière", text: "Texte" };
+const KEY = "palette";
 
 const codes = (source) => source.toLowerCase().match(/(?<![0-9a-f])[0-9a-f]{6}(?![0-9a-f])/g) ?? [];
 
@@ -18,7 +20,7 @@ function apply({ palette, colours, gradient = true }) {
 
 function recall() {
   try {
-    return JSON.parse(localStorage.getItem("colours"));
+    return JSON.parse(localStorage.getItem(KEY));
   } catch {
     return null;
   }
@@ -26,8 +28,8 @@ function recall() {
 
 function keep(theme) {
   try {
-    if (theme) localStorage.setItem("colours", JSON.stringify(theme));
-    else localStorage.removeItem("colours");
+    if (theme) localStorage.setItem(KEY, JSON.stringify(theme));
+    else localStorage.removeItem(KEY);
   } catch {
     // Private browsing: the colours last until the page is closed.
   }
@@ -88,7 +90,7 @@ function open(original) {
   });
 
   const panel = element("dialog", { className: "colours" },
-    element("form", { method: "dialog" }, element("button", { ariaLabel: "Fermer" }, "×")),
+    element("form", { method: "dialog" }, element("button", { ariaLabel: "Fermer" }, icon("close", 22))),
     element("label", {}, "Colle une palette de coolors.co", source),
     grid,
     element("label", { className: "switch" }, "Dégradé", gradient),

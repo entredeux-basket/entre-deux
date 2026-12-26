@@ -13,6 +13,7 @@ import logging
 import os
 import time
 import tomllib
+from collections import ChainMap
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from functools import partial
@@ -35,6 +36,7 @@ THEME = ROOT / "theme.toml"
 DATA = ROOT / "data"
 DIRECTORY = DATA / "directory.json"
 SQUADS = ROOT / "teams"
+CACHE = ROOT / ".cache"  # kept from one run to the next, but never committed
 DIST = ROOT / "dist"
 
 # Set by GitHub Actions. The fallback only matters when running on another machine.
@@ -69,7 +71,6 @@ def main(arguments: list[str] | None = None) -> int:
     now = datetime.now(UTC)
     readings = load_readings()
     worries = 0
-    referees: dict[str, list[str]] = {}
     if not options.offline:
         with visit(f"https://github.com/{REPOSITORY}") as website:
             refresh_directory(website, now.date())
@@ -83,7 +84,7 @@ def main(arguments: list[str] | None = None) -> int:
                 elif not isinstance(error, Unreachable) or not last or now - last > LONG_SILENCE:
                     worries += 1
             save_readings(readings)
-            referees = read_referees(website)
+            refresh_referees(website)
             stop = time.monotonic() + SPARE_TIME
             for name, read in extra_readings(website, now.date()):
                 if time.monotonic() > stop:
@@ -106,7 +107,7 @@ def main(arguments: list[str] | None = None) -> int:
     extras = Extras(
         rankings={known.code: known for known in known_rankings if known and known.table},
         sheets=sheets.load(sheets_file()),
-        referees=referees,
+        referees=dict(ChainMap(*referees().values())),
         squads=SQUADS,
     )
     build(
@@ -151,6 +152,10 @@ def sheets_file() -> Path:
 
 def readings_file() -> Path:
     return DATA / "readings.json"
+
+
+def referees_file() -> Path:
+    return CACHE / "referees.json"
 
 
 def load_readings() -> dict[str, datetime]:
@@ -272,18 +277,28 @@ def read_sheets(website: Website, matches: list[Match]) -> None:
     sheets.save(sheets_file(), known)
 
 
-def read_referees(website: Website) -> dict[str, list[str]]:
+def referees() -> dict[str, dict[str, list[str]]]:
+    """Who referees which match, for each of the pages that say it."""
+    if not referees_file().exists():
+        return {}
+    return json.loads(referees_file().read_text(encoding="utf-8"))
+
+
+def refresh_referees(website: Website) -> None:
+    """A committee takes the names off its page after a while, and so do we."""
     organisers = {match.number[:2] for club in followed() for match in load(matches_file(club))}
-    found: dict[str, list[str]] = {}
+    known = referees()
     for organiser in organisers & REFEREES.keys():
         try:
-            found |= website.read_referees(REFEREES[organiser])
+            known[organiser] = website.read_referees(REFEREES[organiser])
         except Unreachable:
             continue
         except Exception:
             log.exception("%s: no referees", REFEREES[organiser])
-    log.info("referees of %d matches", len(found))
-    return found
+        else:
+            log.info("%s: referees of %d matches", organiser, len(known[organiser]))
+    CACHE.mkdir(exist_ok=True)
+    referees_file().write_text(json.dumps(known, ensure_ascii=False), encoding="utf-8")
 
 
 def refresh_ranking(website: Website, ours: list[Match], today: date) -> None:
@@ -305,6 +320,7 @@ def refresh_ranking(website: Website, ours: list[Match], today: date) -> None:
         log.warning("%s: the page shows another series", name)
         return
     due = rankings.first_due(matches, today)
+    table = rankings.with_streaks(table, matches)
     championship = Championship(series, code, name, season, today.isoformat(), due, table)
     rankings.save(ranking_file(code), championship)
     log.info("%s: %d teams", name, len(table))

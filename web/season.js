@@ -1,7 +1,7 @@
 // The "Saison" tab: where the team stands in one competition, and its last matches there.
 
 import { $, capitalize, choose, element, fill, formatDay, keepLetter, shortDate } from "./common.js";
-import { shirt } from "./icons.js";
+import { shirt } from "./shirts.js";
 
 const AROUND = 3; // teams shown around ours before asking for the whole ranking
 const LATEST = 5;
@@ -44,7 +44,13 @@ const more = (text, onclick) => element("button", { type: "button", className: "
 
 export const hasPoints = ({ played, scored }) => !played || scored > 0;
 
-const signed = (number) => (number > 0 ? `+${number}` : `${number}`.replace("-", "−"));
+const COLUMNS = [
+  ["J", "Matchs joués", ({ played }) => played],
+  ["V", "Victoires", ({ won }) => won],
+  ["D", "Défaites", ({ lost }) => lost],
+  ["STRK", "Série en cours : G3 pour trois victoires de suite, P4 pour quatre défaites", ({ streak }) => streak || "–"],
+  ["Pts", "Points au classement", (row) => (hasPoints(row) ? row.points : "–")],
+];
 
 function showRanking(ranking, ours, shirts, whole = false) {
   const head = element("h2", {}, "Classement");
@@ -57,26 +63,16 @@ function showRanking(ranking, ours, shirts, whole = false) {
   const first = Math.max(0, Math.min(place - 1, table.length - AROUND));
   const rows = whole ? table : table.slice(first, first + AROUND);
 
-  const cell = (text, className = "") => element("td", { className }, text);
   const line = (row) => element("tr", { className: row.team === ours ? "ours" : "" },
-    cell(hasPoints(row) ? row.rank : "–"),
-    element("th", { scope: "row" }, element("span", {}, shirt(shirts[row.team]?.[0], 22), keepLetter(row.team))),
-    cell(row.played),
-    cell(row.won, "extra"),
-    cell(row.lost, "extra"),
-    cell(hasPoints(row) ? signed(row.scored - row.conceded) : "–"),
-    cell(hasPoints(row) ? row.points : "–", "points"),
+    element("td", {}, hasPoints(row) ? row.rank : "–"),
+    element("th", { scope: "row" }, element("span", {}, shirt(shirts[row.team]?.[0], 34), keepLetter(row.team))),
+    ...COLUMNS.map(([, , value]) => element("td", {}, value(row))),
   );
-  const column = (text, title, className = "") => element("th", { scope: "col", title, className }, text);
   $("ranking").replaceChildren(
     element("table", {},
       element("thead", {}, element("tr", {},
         element("th", { scope: "col", colSpan: 2 }, head),
-        column("J", "Matchs joués"),
-        column("V", "Victoires", "extra"),
-        column("D", "Défaites", "extra"),
-        column("Diff.", "Points marqués moins points encaissés"),
-        column("Pts", "Points au classement"))),
+        ...COLUMNS.map(([name, title]) => element("th", { scope: "col", title }, name)))),
       element("tbody", {}, ...rows.map(line))),
     rows.every(hasPoints) ? "" : element("p", { className: "quiet" }, "Un tiret : l'AWBB ne donne pas de points à cette équipe."),
     more(whole ? "Réduire" : "Tout voir", () => showRanking(ranking, ours, shirts, !whole)),
@@ -95,7 +91,7 @@ function showLatest(matches, shirts, tools, whole = false) {
       const team = tools.opponent(match);
       const button = element("button", { type: "button", title: team, onclick: () => tools.show(match) },
         element("time", { dateTime: match.date }, match.date ? shortDate(match.date) : ""),
-        shirt(shirts[team]?.[0], 30),
+        shirt(shirts[team]?.[0], 58),
         element("span", {}, element("b", {}, ours), `–${theirs}`),
         element("small", {}, keepLetter(nickname(team))));
       button.setAttribute("aria-label", `${team}, ${word} ${points}`);
@@ -121,7 +117,7 @@ function showPath(matches, shirts, tools) {
     return element("tr", { className: tools.isOver(match) ? "" : "ours" },
       element("th", { scope: "row" },
         element("button", { type: "button", onclick: () => tools.show(match) },
-          shirt(shirts[team]?.[0], 22),
+          shirt(shirts[team]?.[0], 44),
           element("span", {}, keepLetter(team || "À désigner"), element("small", {}, capitalize(match.round))))),
       element("td", { className: `end ${word}` }, points || match.status || formatDay(match)));
   };

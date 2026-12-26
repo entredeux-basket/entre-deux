@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import astuple, dataclass, field
+from dataclasses import astuple, dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -28,6 +28,7 @@ class Row:
     scored: int
     conceded: int
     points: int
+    streak: str = ""  # G3 after three wins in a row, P2 after two defeats, N1 after a draw
 
     @classmethod
     def from_cells(cls, cells: dict[str, str]) -> Row:
@@ -73,6 +74,8 @@ def is_outdated(known: Championship | None, today: date) -> bool:
         return True
     if known.read == today.isoformat():
         return False
+    if known.table and not any(row.streak for row in known.table):
+        return any(row.played for row in known.table)  # from before we counted them
     if known.due:
         return known.due < today.isoformat()
     # Matches can still be added to a finished series, and a missing one may show up tomorrow.
@@ -89,6 +92,24 @@ def first_due(matches: list[Match], today: date) -> str:
         if match.date >= recent and not (match.score or match.status)
     ]
     return min(waiting, default="")
+
+
+def with_streaks(table: list[Row], matches: list[Match]) -> list[Row]:
+    """The AWBB does not say who is on a run, but it shows all the matches it takes to count."""
+    results: dict[str, str] = {}
+    for match in sorted(matches, key=lambda match: (match.date, match.time)):
+        if match.score:
+            home, away = map(int, match.score.split("-"))
+            for team, margin in ((match.home, home - away), (match.away, away - home)):
+                letter = "G" if margin > 0 else "P" if margin < 0 else "N"
+                results[team] = results.get(team, "") + letter
+    return [replace(row, streak=_last_run(results.get(row.team, ""))) for row in table]
+
+
+def _last_run(results: str) -> str:
+    """From PGGPGGG to G3."""
+    last = results[-1:]
+    return last and f"{last}{len(results) - len(results.rstrip(last))}"
 
 
 def load(path: Path) -> Championship | None:
