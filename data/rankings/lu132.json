@@ -1,8 +1,8 @@
 {"id": 6471, "code": "LU132", "name": "U14 Garçons C", "season": 2026, "read": "2026-12-26", "due": "", "table": [
-[1, "Royal BC Saint-Hubert A", 6, 4, 1, 1, 378, 354, 15, "G2"],
-[2, "Nuts Bastogne A", 6, 4, 2, 0, 345, 327, 14, "G2"],
-[3, "RBC Libramont B", 6, 2, 3, 1, 289, 306, 11, "P1"],
-[4, "BC Habay B", 6, 1, 4, 0, 267, 292, 7, "P3"],
+[1, "Royal BC Saint-Hubert A", 6, 4, 1, 1, 378, 354, 15, "V2"],
+[2, "Nuts Bastogne A", 6, 4, 2, 0, 345, 327, 14, "V2"],
+[3, "RBC Libramont B", 6, 2, 3, 1, 289, 306, 11, "D1"],
+[4, "BC Habay B", 6, 1, 4, 0, 267, 292, 7, "D3"],
 [5, "Bertrix Basket", 0, 0, 0, 0, 0, 0, 0, ""],
 [6, "BC Bomal", 0, 0, 0, 0, 0, 0, 0, ""]
 ]}

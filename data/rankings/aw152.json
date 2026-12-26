@@ -1,8 +1,8 @@
 {"id": 6335, "code": "AW152", "name": "U14 Dames Silver A", "season": 2026, "read": "2026-12-26", "due": "", "table": [
-[1, "RBC Libramont 1", 10, 10, 0, 0, 950, 410, 30, "G10"],
-[2, "East Belgium BCA B", 10, 6, 4, 0, 597, 618, 22, "G1"],
-[3, "BC Mons Capitale", 10, 4, 6, 0, 647, 679, 18, "G2"],
-[4, "Junior Arlonais 1", 10, 4, 6, 0, 494, 672, 18, "P2"],
-[5, "BC Malonne", 10, 3, 7, 0, 520, 646, 16, "P1"],
-[6, "RBC Alleur", 10, 3, 7, 0, 580, 763, 16, "P3"]
+[1, "RBC Libramont 1", 10, 10, 0, 0, 950, 410, 30, "V10"],
+[2, "East Belgium BCA B", 10, 6, 4, 0, 597, 618, 22, "V1"],
+[3, "BC Mons Capitale", 10, 4, 6, 0, 647, 679, 18, "V2"],
+[4, "Junior Arlonais 1", 10, 4, 6, 0, 494, 672, 18, "D2"],
+[5, "BC Malonne", 10, 3, 7, 0, 520, 646, 16, "D1"],
+[6, "RBC Alleur", 10, 3, 7, 0, 580, 763, 16, "D3"]
 ]}

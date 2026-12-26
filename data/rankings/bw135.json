@@ -1,8 +1,8 @@
 {"id": 6307, "code": "BW135", "name": "U14 Hommes C Elite", "season": 2026, "read": "2026-12-26", "due": "2027-01-09", "table": [
-[1, "RBC Auderghem A", 11, 9, 1, 1, 837, 504, 30, "G4"],
-[1, "Anderlecht BB A", 11, 9, 1, 1, 825, 506, 30, "G2"],
-[3, "Uccle Europe C", 10, 5, 5, 0, 632, 656, 20, "G1"],
-[4, "Royal Waterloo Basket A", 9, 4, 4, 1, 497, 529, 18, "P2"],
-[5, "BC École Européenne B", 11, 1, 9, 1, 426, 837, 14, "P1"],
-[6, "R. Rebond Ottignies-LLN", 10, 1, 8, 0, 478, 663, 11, "P8"]
+[1, "RBC Auderghem A", 11, 9, 1, 1, 837, 504, 30, "V4"],
+[1, "Anderlecht BB A", 11, 9, 1, 1, 825, 506, 30, "V2"],
+[3, "Uccle Europe C", 10, 5, 5, 0, 632, 656, 20, "V1"],
+[4, "Royal Waterloo Basket A", 9, 4, 4, 1, 497, 529, 18, "D2"],
+[5, "BC École Européenne B", 11, 1, 9, 1, 426, 837, 14, "D1"],
+[6, "R. Rebond Ottignies-LLN", 10, 1, 8, 0, 478, 663, 11, "D8"]
 ]}

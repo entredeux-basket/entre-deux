@@ -1,8 +1,8 @@
 {"id": 6332, "code": "AW149", "name": "U16 Dames Bronze B", "season": 2026, "read": "2026-12-26", "due": "", "table": [
-[1, "BC École Européenne A", 10, 9, 1, 0, 592, 403, 28, "G7"],
-[2, "RBBC Brainois", 10, 7, 3, 0, 609, 502, 24, "G1"],
-[3, "Nuts Bastogne", 10, 5, 5, 0, 601, 547, 20, "P1"],
-[4, "BC Belleflamme B", 10, 5, 4, 0, 529, 550, 19, "G1"],
-[5, "JS Dottignies", 10, 3, 7, 0, 449, 560, 16, "P1"],
-[6, "Floréal BCCA Neufchâteau A", 10, 1, 9, 0, 463, 681, 12, "P6"]
+[1, "BC École Européenne A", 10, 9, 1, 0, 592, 403, 28, "V7"],
+[2, "RBBC Brainois", 10, 7, 3, 0, 609, 502, 24, "V1"],
+[3, "Nuts Bastogne", 10, 5, 5, 0, 601, 547, 20, "D1"],
+[4, "BC Belleflamme B", 10, 5, 4, 0, 529, 550, 19, "V1"],
+[5, "JS Dottignies", 10, 3, 7, 0, 449, 560, 16, "D1"],
+[6, "Floréal BCCA Neufchâteau A", 10, 1, 9, 0, 463, 681, 12, "D6"]
 ]}

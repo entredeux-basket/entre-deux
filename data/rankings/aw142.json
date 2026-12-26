@@ -1,9 +1,9 @@
 {"id": 6325, "code": "AW142", "name": "U19 Dames Silver B", "season": 2026, "read": "2026-12-26", "due": "", "table": [
-[1, "Tournai Wapiti", 12, 12, 0, 0, 879, 467, 36, "G12"],
-[2, "Royal BC.Prayon A", 12, 9, 3, 0, 850, 707, 30, "P1"],
-[3, "RBC Libramont", 12, 7, 5, 0, 775, 766, 26, "G1"],
-[4, "Liège Panthers B", 12, 6, 6, 0, 807, 741, 24, "P1"],
-[5, "BC Belleflamme", 12, 6, 5, 0, 672, 680, 23, "G1"],
-[6, "BC Mons Capitale", 12, 1, 11, 0, 669, 992, 14, "P9"],
-[7, "Basket Namur Capitale B", 12, 1, 11, 0, 600, 899, 14, "P7"]
+[1, "Tournai Wapiti", 12, 12, 0, 0, 879, 467, 36, "V12"],
+[2, "Royal BC.Prayon A", 12, 9, 3, 0, 850, 707, 30, "D1"],
+[3, "RBC Libramont", 12, 7, 5, 0, 775, 766, 26, "V1"],
+[4, "Liège Panthers B", 12, 6, 6, 0, 807, 741, 24, "D1"],
+[5, "BC Belleflamme", 12, 6, 5, 0, 672, 680, 23, "V1"],
+[6, "BC Mons Capitale", 12, 1, 11, 0, 669, 992, 14, "D9"],
+[7, "Basket Namur Capitale B", 12, 1, 11, 0, 600, 899, 14, "D7"]
 ]}

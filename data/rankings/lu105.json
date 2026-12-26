@@ -1,10 +1,10 @@
 {"id": 6454, "code": "LU105", "name": "P3 Messieurs B", "season": 2026, "read": "2026-12-26", "due": "", "table": [
-[1, "Royal BC Saint-Hubert", 14, 14, 0, 0, 1073, 719, 42, "G14"],
-[2, "RB Alliance Arlon B", 14, 10, 4, 0, 1006, 697, 34, "P2"],
-[3, "Bertrix Basket A", 14, 9, 5, 0, 1040, 788, 32, "G2"],
-[4, "Nuts Bastogne", 14, 8, 6, 0, 939, 774, 30, "P1"],
-[5, "RBC Libramont C", 14, 6, 8, 0, 920, 808, 26, "P4"],
-[6, "BC Habay C", 14, 4, 10, 0, 680, 974, 22, "G1"],
-[7, "Rebond Musson B", 13, 4, 9, 0, 706, 876, 21, "G2"],
-[8, "Legacy BC", 13, 0, 13, 0, 539, 1267, 13, "P13"]
+[1, "Royal BC Saint-Hubert", 14, 14, 0, 0, 1073, 719, 42, "V14"],
+[2, "RB Alliance Arlon B", 14, 10, 4, 0, 1006, 697, 34, "D2"],
+[3, "Bertrix Basket A", 14, 9, 5, 0, 1040, 788, 32, "V2"],
+[4, "Nuts Bastogne", 14, 8, 6, 0, 939, 774, 30, "D1"],
+[5, "RBC Libramont C", 14, 6, 8, 0, 920, 808, 26, "D4"],
+[6, "BC Habay C", 14, 4, 10, 0, 680, 974, 22, "V1"],
+[7, "Rebond Musson B", 13, 4, 9, 0, 706, 876, 21, "V2"],
+[8, "Legacy BC", 13, 0, 13, 0, 539, 1267, 13, "D13"]
 ]}

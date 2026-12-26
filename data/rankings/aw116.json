@@ -1,8 +1,8 @@
 {"id": 6245, "code": "AW116", "name": "U18H Silver B", "season": 2026, "read": "2026-12-26", "due": "", "table": [
-[1, "BC Sprimont B", 10, 10, 0, 0, 1158, 504, 30, "G10"],
-[2, "Floréal BCCA Neufchâteau A", 10, 8, 2, 0, 868, 758, 26, "G4"],
-[3, "Royal Canter Schaerbeek A", 10, 5, 5, 0, 824, 797, 20, "P2"],
-[4, "Spirou Basket B", 10, 4, 6, 0, 813, 788, 18, "P2"],
-[5, "JSE Enghien", 10, 3, 7, 0, 715, 818, 16, "P1"],
-[6, "B55 Academy XL B", 10, 0, 10, 0, 516, 1229, 10, "P10"]
+[1, "BC Sprimont B", 10, 10, 0, 0, 1158, 504, 30, "V10"],
+[2, "Floréal BCCA Neufchâteau A", 10, 8, 2, 0, 868, 758, 26, "V4"],
+[3, "Royal Canter Schaerbeek A", 10, 5, 5, 0, 824, 797, 20, "D2"],
+[4, "Spirou Basket B", 10, 4, 6, 0, 813, 788, 18, "D2"],
+[5, "JSE Enghien", 10, 3, 7, 0, 715, 818, 16, "D1"],
+[6, "B55 Academy XL B", 10, 0, 10, 0, 516, 1229, 10, "D10"]
 ]}

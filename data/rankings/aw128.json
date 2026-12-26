@@ -1,8 +1,8 @@
 {"id": 6257, "code": "AW128", "name": "U16H Bronze B", "season": 2026, "read": "2026-12-26", "due": "", "table": [
-[1, "Olympic Mont Sur Marchienne", 10, 8, 2, 0, 859, 575, 26, "G4"],
-[2, "BSGU", 10, 8, 2, 0, 736, 546, 26, "G2"],
-[3, "Royal CS Natoye", 10, 6, 4, 0, 635, 580, 22, "P2"],
-[4, "East Belgium BCA B", 10, 5, 5, 0, 631, 654, 20, "P1"],
-[5, "RBC Libramont A", 10, 3, 7, 0, 628, 669, 16, "G1"],
-[6, "BC Sprimont B", 10, 0, 10, 0, 435, 900, 10, "P10"]
+[1, "Olympic Mont Sur Marchienne", 10, 8, 2, 0, 859, 575, 26, "V4"],
+[2, "BSGU", 10, 8, 2, 0, 736, 546, 26, "V2"],
+[3, "Royal CS Natoye", 10, 6, 4, 0, 635, 580, 22, "D2"],
+[4, "East Belgium BCA B", 10, 5, 5, 0, 631, 654, 20, "D1"],
+[5, "RBC Libramont A", 10, 3, 7, 0, 628, 669, 16, "V1"],
+[6, "BC Sprimont B", 10, 0, 10, 0, 435, 900, 10, "D10"]
 ]}

@@ -28,7 +28,7 @@ class Row:
     scored: int
     conceded: int
     points: int
-    streak: str = ""  # G3 after three wins in a row, P2 after two defeats, N1 after a draw
+    streak: str = ""  # V3 after three wins in a row, D2 after two defeats, N1 after a draw
 
     @classmethod
     def from_cells(cls, cells: dict[str, str]) -> Row:
@@ -107,7 +107,7 @@ def with_streaks(table: list[Row], matches: list[Match]) -> list[Row]:
 
 
 def _last_run(results: str) -> str:
-    """From PGGPGGG to G3."""
+    """From DVVDVVV to V3."""
     last = results[-1:]
     return last and f"{last}{len(results) - len(results.rstrip(last))}"
 

@@ -1,10 +1,10 @@
 {"id": 6297, "code": "BW125", "name": "U18 Hommes C", "season": 2026, "read": "2026-12-26", "due": "2027-01-09", "table": [
-[1, "Royal Canter Schaerbeek B", 7, 6, 1, 0, 513, 350, 19, "G4"],
-[1, "Anderlecht BB A", 7, 6, 1, 0, 590, 408, 19, "G5"],
-[3, "Royal Nivelles Basketball A", 8, 5, 3, 0, 441, 442, 18, "P1"],
-[4, "Royal Waterloo Basket B", 6, 3, 3, 0, 345, 305, 12, "P1"],
-[5, "BCD Wavre B", 8, 1, 7, 0, 401, 630, 10, "P3"],
-[5, "Royal Jodoigne Basket", 8, 1, 7, 0, 446, 601, 10, "P6"],
+[1, "Royal Canter Schaerbeek B", 7, 6, 1, 0, 513, 350, 19, "V4"],
+[1, "Anderlecht BB A", 7, 6, 1, 0, 590, 408, 19, "V5"],
+[3, "Royal Nivelles Basketball A", 8, 5, 3, 0, 441, 442, 18, "D1"],
+[4, "Royal Waterloo Basket B", 6, 3, 3, 0, 345, 305, 12, "D1"],
+[5, "BCD Wavre B", 8, 1, 7, 0, 401, 630, 10, "D3"],
+[5, "Royal Jodoigne Basket", 8, 1, 7, 0, 446, 601, 10, "D6"],
 [7, "B.C.U.Ganshoren", 0, 0, 0, 0, 0, 0, 1, ""],
 [8, "Berchem BBC", 0, 0, 0, 0, 0, 0, 1, ""]
 ]}
