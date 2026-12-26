@@ -48,7 +48,7 @@ const COLUMNS = [
   ["J", "Matchs joués", ({ played }) => played],
   ["V", "Victoires", ({ won }) => won],
   ["D", "Défaites", ({ lost }) => lost],
-  ["STRK", "Série en cours : G3 pour trois victoires de suite, P4 pour quatre défaites", ({ streak }) => streak || "–"],
+  ["STRK", "Série de victoires ou défaites en cours", ({ streak }) => streak || "–"],
   ["Pts", "Points au classement", (row) => (hasPoints(row) ? row.points : "–")],
 ];
 

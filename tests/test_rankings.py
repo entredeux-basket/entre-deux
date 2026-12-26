@@ -7,7 +7,7 @@ from entredeux import rankings
 from entredeux.rankings import Championship, Row
 
 TODAY = date(2026, 12, 23)
-ROW = Row(1, "RBC Éghezée A", 13, 9, 4, 0, 821, 759, 31, "G2")
+ROW = Row(1, "RBC Éghezée A", 13, 9, 4, 0, 821, 759, 31, "V2")
 KNOWN = Championship(6148, "NA121", "Provincial 1 Dames", 2026, "2026-12-21", "2027-01-03", [ROW])
 
 
@@ -35,7 +35,7 @@ def test_reads_older_rankings_again_for_their_streaks():
 
 
 @pytest.mark.parametrize(
-    ("played", "streak"), [(0, ""), (1, "P1"), (3, "G2"), (6, "P3"), (11, "G1")]
+    ("played", "streak"), [(0, ""), (1, "D1"), (3, "V2"), (6, "D3"), (11, "V1")]
 )
 def test_streaks(matches, played, streak):
     scored = [match for match in matches if match.number.startswith("NA121") and match.score]
