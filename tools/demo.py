@@ -42,7 +42,7 @@ def tour(film: Film) -> None:
     film.click("#ranking .more")
     film.wait(2)
     film.click(".brand")
-    film.wait(1.4)
+    film.wait(2.5)
 
 
 class Film:
