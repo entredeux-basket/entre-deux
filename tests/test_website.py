@@ -1,12 +1,15 @@
 import json
 import re
+from dataclasses import replace
 from datetime import date
 
+import pytest
 from conftest import NOW
 
 from entredeux.rankings import Championship, Row
 from entredeux.sheets import Sheet, Sheets
-from entredeux.website import Club, Extras, build
+from entredeux.teams import Fixture
+from entredeux.website import Club, Extras, _competitions, build
 
 EVENT = {
     "date": date(2027, 5, 15),
@@ -54,6 +57,17 @@ def test_build(matches, cup, tmp_path):
     assert calendar.count("BEGIN:VEVENT") == len(women["matches"]) + 1
     assert "Coupe 3x3 de Namur" in calendar
     assert "3x3" not in (target / "bc-fernelmont/u10-b.ics").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("today", "first"),
+    [("2026-12-26", "NA151"), ("2027-01-16", "NA151"), ("2027-01-17", "NA654")],
+)
+def test_the_championship_of_the_last_match_comes_first(matches, today, first):
+    autumn = replace(matches[0], number="NA151001", date="2026-12-13", score="60-50")
+    winter = replace(matches[0], number="NA654001", date="2027-01-16", score="")
+    fixtures = [Fixture(match, "championnat", True) for match in (autumn, winter)]
+    assert _competitions(fixtures, today)[0]["code"] == first
 
 
 def test_a_change_gives_every_link_a_new_version(tmp_path):

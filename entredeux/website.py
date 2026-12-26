@@ -153,7 +153,7 @@ def _write_club(
                 "young": team.age != SENIORS,
                 "season": season,
                 "squad": squads.load(extras.squads / club.folder / f"{name}.toml", team, season),
-                "competitions": _competitions(fixtures),
+                "competitions": _competitions(fixtures, today),
                 "matches": [_describe(fixture, rounds, extras) for fixture in fixtures],
                 "days": [{**day, "date": day["date"].isoformat()} for day in days],
             }
@@ -194,18 +194,21 @@ def _season(fixtures: list[Fixture]) -> str:
     return f"{year}-{year + 1}" if year else ""
 
 
-def _competitions(fixtures: list[Fixture]) -> list[dict]:
-    """Championships first, starting with the current one: young teams change halfway."""
+def _competitions(fixtures: list[Fixture], today: str) -> list[dict]:
+    """Championships first, starting with the one of the last match: young teams change halfway."""
     found = {}
+    latest: dict[str, str] = {}
     for fixture in fixtures:
-        if fixture.kind != "amical":
-            code = cups.code(fixture.match)
-            found[code] = {"code": code, "kind": fixture.kind, "name": level(fixture.match)}
-    kinds = {
-        kind: [one for one in found.values() if one["kind"] == kind]
-        for kind in ("championnat", "coupe")
-    }
-    return [*reversed(kinds["championnat"]), *kinds["coupe"]]
+        if fixture.kind == "amical":
+            continue
+        match = fixture.match
+        code = cups.code(match)
+        found[code] = {"code": code, "kind": fixture.kind, "name": level(match)}
+        if match.date < today or (match.date == today and match.score):
+            latest[code] = max(latest.get(code, ""), match.date)
+    championships = [one for one in found.values() if one["kind"] == "championnat"]
+    championships.sort(key=lambda one: latest.get(one["code"], ""), reverse=True)
+    return [*championships, *(one for one in found.values() if one["kind"] == "coupe")]
 
 
 def _place(match: Match, extras: Extras) -> str:
