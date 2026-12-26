@@ -1,178 +1,189 @@
-
 <p align="center">
-  <img src="web/icon.svg" width="200" height="200"> </img>
-</p>
-<p align="center">
-    <img alt="Website" src="https://img.shields.io/website?down_color=red&down_message=offline&label=Status%20&style=for-the badge&up_color=green&up_message=online&url=https%3A%2F%2Fentredeux-basket.me">
+  <a href="https://entredeux-basket.me/"><img src="docs/banniere.webp" alt="entre-deux : les matchs de ton équipe de basket, dans ton agenda"></a>
 </p>
 
-# entre-deux: Ajoute ton équipe préférée de Wallonie à ton calendrier
-
-[entre-deux](https://entredeux-basket.me/) permet d'ajouter tous les matchs d'une équipe de basket 
-de l'AWBB dans Google Agenda ou Apple Calendrier, toujours à jour : championnat, coupe, amicaux et
-scores. Le site montre aussi le classement, le tableau complet de chaque coupe et, pour chaque
-match, la salle, les maillots et les arbitres (ce qui est accessible pour l'instant sur le site de l'AWBB).
-
-Le site répond à une problématique: l'AWBB propose des calendriers auxquels on peut s'abonner via
-Google ou Apple : Événements AWBB, 3x3, Arbitrage ou date de détection/sélection AWBB. Mais rien 
-pour les équipes de basket en elle-même. Il faut donc retrouver le championnat dans lequel elle 
-joue, retrouver la coupe dans laquelle elle joue et noter les prochains matchs pour trouver où sera
-jouer ce dernier. De plus il faut régulièrement check la page à chaque tirage de coupe et à 
-chaque match déplacé. Cet outil permet de faire tout ça de façon automatisée et accessible depuis votre agenda digital préféré (Google ou Apple).
-
-Ceci est un projet personnel, motivé par l'absence de réels outils pour le suivi d'une équipe en 
-Wallonie. Tout est mis à jour 4 fois par jour mais en cas de doute, vérifiez sur le site officiel. 
-
-Ce site pourrait être grandement amélioré si les données inscrites sur les feuilles de matchs se 
-retrouvaient en ligne. C'est une voie à explorer pour la suite tout en réfléchissant à ce qu'on
-veut bien partager sur le web et ce qu'on veut garder privée et donc hors internet.
-
 <p align="center">
-  <img src="docs/illustration_accueil.png" width="32%" alt="Photo 1">
-  <img src="docs/illustration_avenir.png" width="32%" alt="Photo 2">
-  <img src="docs/illustration_coupe.png" width="32%" alt="Photo 3">
+  <a href="https://entredeux-basket.me/"><img src="docs/bouton.svg" height="48" alt="Ouvrir entre-deux"></a>
 </p>
 
-## Comment ça marche
+<p align="center">
+  <a href="https://entredeux-basket.me/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fentredeux-basket.me&label=site&up_message=en%20ligne&down_message=hors%20ligne&up_color=c04c00&down_color=3d1c09&labelColor=3d1c09&style=flat-square" alt="État du site"></a>
+  <a href="https://github.com/entredeux-basket/entre-deux/actions"><img src="https://img.shields.io/badge/mise%20%C3%A0%20jour-4%20fois%20par%20jour-c04c00?labelColor=3d1c09&style=flat-square" alt="Mise à jour 4 fois par jour"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-c04c00?labelColor=3d1c09&style=flat-square" alt="Licence MIT"></a>
+</p>
 
-1. Quatre fois par jour, GitHub Actions lance le programme.
-2. Le programme ouvre dans Chrome la page publique de chaque club suivi, sur
-   [awbb.be](https://www.awbb.be/competitions-awbb/), et lit le tableau des matchs.
-3. Il retrouve l'équipe concernée.
-4. Il compare avec la lecture précédente, gardée dans `data/`.
-5. Il lit en entier les coupes que jouent ces clubs et reconstitue le tableau, que l'AWBB ne publie
-   que sous forme de liste.
-6. Avec le temps qui reste, il lit les classements, puis les couleurs des maillots et les adresses des
-   salles.
-7. Il écrit un fichier `.ics` par équipe et les pages web.
+[entre-deux](https://entredeux-basket.me/) met tous les matchs d'une équipe de basket de Wallonie ou
+de Bruxelles dans ton agenda : championnat, coupe et amicaux. Tu t'abonnes une seule fois, dans Google
+Agenda ou Apple Calendrier. Quand un match est déplacé ou qu'une coupe avance, ton agenda suit.
 
-Si la page de l'AWBB est en panne ou change de forme, les agendas gardent les derniers matchs
-connus. GitHub envoie un e-mail au propriétaire du dépôt si la page a changé, ou si elle ne répond plus
-depuis un jour.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/entredeux-basket/entre-deux/main/docs/demonstration-fixe.webp">
+    <img src="docs/demonstration.webp" alt="On cherche BC Fernelmont, on ouvre l'équipe, puis son classement">
+  </picture>
+</p>
 
-## Installer sa propre version
+> [!NOTE]
+> C'est un projet personnel et non officiel. En cas de doute, c'est le
+> [site de l'AWBB](https://www.awbb.be/competitions-awbb/) qui a raison.
 
-1. Copier ce dépôt avec **Fork**, puis activer les issues dans **Settings > General**.
-2. Dans **Settings > Pages**, choisir **GitHub Actions** comme source.
-3. Dans l'onglet **Actions**, autoriser les workflows, ouvrir **Agendas** et cliquer sur
-   **Run workflow**.
+## Pourquoi ce site
 
-Le site apparaît sur `https://<compte>.github.io/entre-deux/`. Les premières lectures prennent une
-vingtaine de minutes. Les classements, les maillots et les adresses arrivent petit à petit, en un ou
-deux jours. Ensuite, une lecture dure quelques minutes.
+Pour suivre une équipe, il faut retrouver son championnat, puis sa coupe, noter les dates et les
+salles, et revenir voir à chaque tirage et à chaque match déplacé.
 
-## Suivre un autre club
+L'AWBB propose déjà [des calendriers auxquels s'abonner](https://www.awbb.be/calendriers-awbb/) : ses
+événements, le 3x3, le mini-basket, l'arbitrage et les sélections. Il n'y en a aucun pour les équipes.
+Je n'ai pas trouvé d'outil qui le faisait, alors je l'ai créé.
 
-Le plus simple est de le choisir sur le site et de cliquer sur **Demander ce club**. Une issue déjà
-remplie s'ouvre, il suffit de l'envoyer. L'ajout est automatique pour ceux qui peuvent écrire dans
-le dépôt. Les demandes des autres restent ouvertes, et le propriétaire peut les accepter avec **Actions > Agendas > Run workflow**, en indiquant le nom du club.
+## Ce que le site de l'AWBB ne fait pas (encore)
 
-## Ajouter le staff et l'effectif d'une équipe
+Presque tout ce que tu vois ici est déjà public. entre-deux le rassemble autour de ton équipe.
 
-L'AWBB ne publie pas les effectifs. Sur le site, l'onglet **À propos** d'une équipe a un lien qui crée le
-bon fichier sur GitHub, par exemple `teams/bc-blabla/dames-a.toml` :
+### Un agenda par équipe
 
-```toml
-season = "2026-2027"
+Chaque équipe a le sien, avec l'heure, la salle et l'adresse. Un match déplacé change de place tout
+seul, et le score s'ajoute une fois le match joué. Tu peux t'abonner à autant d'équipes que tu veux.
 
-[[staff]]
-role = "Coach"
-name = "..."
+<img src="docs/agenda.webp" alt="Un mois d'agenda avec les matchs des Dames A et des Messieurs A du BC Fernelmont">
 
-[[players]]
-number = 7
-name = "..."
-position = "Meneuse"
-```
+### Le tableau complet des coupes
 
-Une fiche n'est montrée que pendant sa saison. Le site et le dépôt sont publics, donc il faut l'accord
-des personnes citées. Pour les équipes de jeunes, seul le staff sera affiché, même si le fichier contient
-des joueurs.
+L'AWBB publie ses coupes sous forme de listes. Ici, tu vois le tableau jusqu'à la finale, avec le
+parcours de ton équipe en évidence.
 
-## Sur son ordinateur
+<img src="docs/coupe.webp" alt="Le tableau de la Coupe du Luxembourg Messieurs, des quarts à la finale">
 
-Il faut Python 3.11 ou plus récent, et Google Chrome.
+### La saison en un coup d'œil
 
-```sh
-pip install -r requirements.txt
-python -m entredeux                     # lit les clubs suivis et construit le site dans dist/
-python -m entredeux --add "RBC Ciney"   # suit un club de plus
-python -m entredeux --offline           # reconstruit le site sans rien lire
-python -m http.server -d dist           # l'ouvre sur http://localhost:8000
-```
+Le classement, les séries de victoires ou de défaites et les derniers résultats sont sur le même écran.
+Pour une coupe, c'est le parcours de l'équipe qui s'affiche.
 
-Les tests utilisent une copie locale de la page, ils ne contactent jamais l'AWBB :
+<img src="docs/saison.webp" alt="Le classement et les cinq derniers matchs des Dames A du BC Fernelmont">
 
-```sh
-pip install pytest ruff
-pytest
-```
+### Tout pour le jour du match
+
+Une fiche par match : la salle et son itinéraire, la couleur des maillots, et les arbitres quand ils
+sont publiés. Si un seul match t'intéresse, tu peux n'ajouter que celui-là à ton agenda.
+
+<img src="docs/match.webp" alt="La fiche d'un match avec les maillots, la salle et le lien vers l'agenda">
+
+### Sur ton téléphone aussi
+
+Il n'y a rien à installer et pas de compte à créer. Le site n'a pas de publicité et ne suit pas ses
+visiteurs.
+
+<img src="docs/telephone.webp" alt="Le classement, la page d'une équipe et la fiche d'un match sur téléphone">
+
+## S'abonner
+
+1. Ouvre [entredeux-basket.me](https://entredeux-basket.me/) et cherche ton club.
+2. Choisis l'équipe, puis clique sur **S'abonner à leur agenda**.
+3. Prends **Google** ou **Apple**. Pour une autre application, utilise **Copier le lien**.
+
+**Ton club n'est pas encore suivi ?** Choisis-le quand même sur le site et clique sur
+**Demander ce club**. Une demande déjà remplie s'ouvre sur GitHub, tu n'as plus qu'à l'envoyer. Je les
+accepte à la main, et le club apparaît quelques minutes après. Les clubs déjà suivis sont dans
+[cette liste](clubs.toml).
 
 ## Bon à savoir
 
-- **Google Agenda est lent.** Il relit les abonnements une à deux fois par jour, sans réglage
-  possible. Apple Calendrier laisse choisir la fréquence.
-- **Les amicaux sont parfois ambigus.** La fédération ne dit pas si « Amicaux Seniors » concerne les
-  dames ou les messieurs. Quand deux équipes portent la même lettre, le match apparaît chez les deux
-  avec la mention « à vérifier ».
-- **Une date de coupe peut être provisoire.** Tant qu'un match n'est pas fixé, l'AWBB le place au
-  lundi qui précède, à minuit ou à 18 h. Le site et l'agenda indiquent alors la semaine entière.
-- **Certaines coupes n'ont pas de tableau.** La Coupe de Belgique est publiée autrement, et les
-  poules de la Coupe AWBB sont de petits championnats. Leurs matchs sont bien dans l'agenda.
-- **Une lecture peut échouer sans raison visible.** GitHub prête une machine différente à chaque fois, et
-  le site de l'AWBB ne répond pas à certaines d'entre elles. Le programme n'insiste pas et réessaie à la
-  lecture suivante. Le bas de page donne la date de la dernière lecture réussie.
-- **Tous les arbitres ne sont pas connus.** Les noms viennent de la page des désignations du comité de
-  Namur et du fichier de l'AWBB pour les matchs régionaux. Ils n'apparaissent qu'à l'approche du match.
-  Les autres provinces utilisent des fichiers trop différents.
-- **« Pour toi » reste dans le navigateur.** Le site n'a pas de serveur, donc il ne compte pas les visites
-  de tout le monde. Il retient seulement les clubs ouverts sur cet appareil.
-- **Un classement peut manquer.** Certains deuxièmes tours de jeunes n'ont pas de page à eux, et il n'y a
-  pas de classement avant les U14.
-- **Le 3x3 n'a pas de calendrier par équipe.** Les dates annoncées sont notées à la main dans
-  `events.toml`.
-- **GitHub endort les dépôts inactifs.** Après 60 jours sans changement, par exemple en été, il
-  suspend la lecture automatique. Un bouton dans l'onglet **Actions** la relance.
+<details>
+<summary><b>Pourquoi mon Google Agenda est-il en retard ?</b></summary>
+<br>
+
+Google relit les abonnements une à deux fois par jour, et ça ne se règle pas. Apple Calendrier laisse
+choisir la fréquence. Pour un changement de dernière minute, regarde plutôt le site.
+
+</details>
+
+<details>
+<summary><b>Pourquoi un match de coupe dure-t-il toute une semaine ?</b></summary>
+<br>
+
+Sa date n'est pas encore fixée. En attendant, l'AWBB le place au lundi qui précède, à minuit ou à 18 h.
+Le site et l'agenda bloquent alors la semaine entière.
+
+</details>
+
+<details>
+<summary><b>Que veut dire « à vérifier » à côté d'un amical ?</b></summary>
+<br>
+
+La fédération ne dit pas si « Amicaux Seniors » concerne les dames ou les messieurs. Quand deux équipes
+portent la même lettre, le match apparaît chez les deux.
+
+</details>
+
+<details>
+<summary><b>Pourquoi n'y a-t-il pas d'arbitres pour mon match ?</b></summary>
+<br>
+
+Ils n'apparaissent qu'à l'approche du match, et seulement pour les matchs régionaux et ceux du comité de
+Namur. Les autres provinces les publient dans des fichiers trop différents.
+
+</details>
+
+<details>
+<summary><b>Pourquoi manque-t-il un classement ou un tableau de coupe ?</b></summary>
+<br>
+
+Il n'y a pas de classement avant les U14, et certains deuxièmes tours de jeunes n'ont pas de page à eux.
+Du côté des coupes, celle de Belgique est publiée autrement, et les poules de la Coupe AWBB sont de
+petits championnats. Leurs matchs sont quand même dans l'agenda.
+
+</details>
+
+<details>
+<summary><b>Et le 3x3 ?</b></summary>
+<br>
+
+Il n'a pas de calendrier par équipe. J'ajoute à la main les dates annoncées, et elles arrivent dans
+l'agenda des équipes concernées.
+
+</details>
+
+<details>
+<summary><b>Peut-on ajouter le staff et l'effectif d'une équipe ?</b></summary>
+<br>
+
+Oui, avec le lien dans l'onglet **À propos** de l'équipe. L'AWBB ne les publie pas, donc c'est au club de
+remplir la fiche. Elle est publique : il faut l'accord des personnes citées. Pour les équipes de jeunes,
+seul le staff est affiché.
+
+</details>
+
+## Comment ça marche
+
+Quatre fois par jour, un programme hébergé par GitHub ouvre les pages publiques de l'AWBB et des comités
+provinciaux. Il compare avec sa lecture précédente, puis met à jour les agendas et le site. Si une page
+est en panne, les derniers matchs connus restent en place. Le bas du site donne la date de la dernière
+lecture.
 
 ## Par respect pour l'AWBB
 
-Je ne cherche pas à concurrencer ou nuire à l'AWBB au contraire, je serais ravi d'être contacté pour
-promouvoir et discuter d'une futur cohabitation de cet outil sur le site de l'AWBB. Pour me contacter
-soit vous trouvez mon identité en bidouillant sur GitHub et via vos contacts, soit vous pouvez passer 
-par les "Issues" de GitHub que je regarde fréquemment. Voici une liste de ce qui est mis en place pour 
-respecter au mieux les conditions d'utilisation du site.
+Je ne cherche ni à concurrencer l'AWBB ni à lui nuire. Je serais même ravi de discuter avec elle d'une
+place pour cet outil sur son site. Pour me joindre, il suffit
+[d'ouvrir une issue](https://github.com/entredeux-basket/entre-deux/issues), je les regarde souvent.
 
-Le programme ne lit que ce que tout visiteur peut voir. Il laisse dix secondes entre deux pages,
-comme le demande `robots.txt`, ne charge pas les images et indique l'adresse de ce dépôt dans
-ses visites. Il n'ouvre que les clubs que quelqu'un a choisis, et ne relit une coupe ou un classement
-que lorsqu'un match a dû se jouer, ou une fois par semaine. Il n'ouvre un match que pour un maillot ou
-une salle qu'il ne connaît pas encore.
-
-Les comités remplacent les noms des arbitres au fil des semaines. Le site fait pareil. D'une lecture à
-l'autre, ces noms restent dans le cache de GitHub Actions, jamais dans le dépôt.
+- Le programme ne lit que ce que tout visiteur peut voir, et seulement pour les clubs demandés.
+- Il laisse dix secondes entre deux pages, comme le demande `robots.txt`, et ne charge pas les images.
+- Il se présente : ses visites indiquent l'adresse de ce dépôt.
+- Les noms des arbitres ne sont jamais gardés dans le dépôt, et changent en même temps que chez les comités.
+- Le site demande aux moteurs de recherche de ne pas l'afficher.
 
 Si l'AWBB préfère que ça s'arrête, une issue suffit.
 
-## Dans le code
+## La suite
 
-| Fichier | Rôle |
-| --- | --- |
-| `entredeux/awbb.py`, `read_*.js` | Ouvrir les pages et lire ce qu'elles montrent |
-| `entredeux/matches.py` | Comparer avec la lecture précédente |
-| `entredeux/teams.py` | Attribuer chaque match à la bonne équipe |
-| `entredeux/cups.py` | Reconstituer le tableau des coupes |
-| `entredeux/rankings.py` | Suivre les classements |
-| `entredeux/sheets.py` | Retenir les maillots et les adresses |
-| `entredeux/referees.py` | Trouver les arbitres de la semaine |
-| `entredeux/squads.py` | Lire les fiches d'équipe de `teams/` |
-| `entredeux/ics.py` | Écrire les agendas |
-| `entredeux/theme.py` | Lire la palette |
-| `entredeux/website.py` | Construire le site |
-| `web/app.js` | Passer de l'accueil à une équipe, et montrer ses matchs |
-| `web/home.js` | Choisir ou chercher un club |
-| `web/water.js` | Animer les bulles |
-| `web/shirts.js`, `tools/shirt.py` | Teindre les maillots, et dessiner celui qui sert de modèle |
+Le site gagnerait beaucoup à montrer ce qui est noté sur les feuilles de match, mais elles ne sont pas en
+ligne. C'est une piste à explorer, en réfléchissant d'abord à ce qu'on veut bien partager sur le web et à
+ce qui doit rester privé.
 
-Code sous [licence MIT](LICENSE). Les polices sont sous licence OFL :
-[Libre Baskerville](web/fonts/libre-baskerville.LICENSE.txt) pour les titres et
-[Poppins](web/fonts/poppins.LICENSE.txt) pour le reste.
+Une idée ou une erreur à signaler ? [Écris-moi ici](https://github.com/entredeux-basket/entre-deux/issues/new).
+
+## Licence
+
+Le code est sous [licence MIT](LICENSE), et son entretien est décrit [dans cette page](docs/entretien.md).
+Les polices [Libre Baskerville](web/fonts/libre-baskerville.LICENSE.txt) et
+[Poppins](web/fonts/poppins.LICENSE.txt) sont sous licence OFL.

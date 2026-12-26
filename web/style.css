@@ -510,7 +510,8 @@ tbody th span { display: flex; align-items: center; gap: 0.8rem; }
 
 .path button { display: flex; align-items: center; gap: 0.9rem; width: 100%; }
 
-.path th span { display: block; }
+.path th span,
+.path small { display: block; }
 
 .columns { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 0.9rem; }
 
