@@ -33,7 +33,7 @@ QUALITY = 82  # up to 100, for a heavier file
 def tour(film: Film) -> None:
     film.wait(0.6)
     film.click("#query")
-    film.type("ferne")
+    film.type("libra")
     film.wait(0.3)
     film.click("#found li button")
     film.wait(3)
@@ -41,6 +41,8 @@ def tour(film: Film) -> None:
     film.wait(1.6)
     film.click("#ranking .more")
     film.wait(2)
+    film.click(".brand")
+    film.wait(1.4)
 
 
 class Film:

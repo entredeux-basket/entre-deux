@@ -3,7 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://entredeux-basket.me/"><img src="docs/bouton.svg" height="48" alt="Ouvrir entre-deux"></a>
+  <a href="https://entredeux-basket.me/">entre-deux</a> met tous les matchs d'une équipe de basket de
+  Wallonie ou de Bruxelles dans ton agenda : championnat, coupe et amicaux. Tu t'abonnes une seule fois,
+  dans Google Agenda ou Apple Calendrier. Quand un match est déplacé ou qu'une coupe avance, ton agenda
+  se met à jour aussi.
 </p>
 
 <p align="center">
@@ -12,9 +15,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-c04c00?labelColor=3d1c09&style=flat-square" alt="Licence MIT"></a>
 </p>
 
-[entre-deux](https://entredeux-basket.me/) met tous les matchs d'une équipe de basket de Wallonie ou
-de Bruxelles dans ton agenda : championnat, coupe et amicaux. Tu t'abonnes une seule fois, dans Google
-Agenda ou Apple Calendrier. Quand un match est déplacé ou qu'une coupe avance, ton agenda suit.
+## Aperçu
 
 <p align="center">
   <picture>
@@ -24,17 +25,16 @@ Agenda ou Apple Calendrier. Quand un match est déplacé ou qu'une coupe avance,
 </p>
 
 > [!NOTE]
-> C'est un projet personnel et non officiel. En cas de doute, c'est le
-> [site de l'AWBB](https://www.awbb.be/competitions-awbb/) qui a raison.
+> C'est un projet personnel et non officiel. En cas de doute, vérifiez toujours le
+> [site officiel de l'AWBB](https://www.awbb.be/competitions-awbb/).
 
 ## Pourquoi ce site
 
-Pour suivre une équipe, il faut retrouver son championnat, puis sa coupe, noter les dates et les
+Pour suivre une équipe, il faut retrouver la page son championnat, puis sa coupe, noter les dates et les
 salles, et revenir voir à chaque tirage et à chaque match déplacé.
 
 L'AWBB propose déjà [des calendriers auxquels s'abonner](https://www.awbb.be/calendriers-awbb/) : ses
-événements, le 3x3, le mini-basket, l'arbitrage et les sélections. Il n'y en a aucun pour les équipes.
-Je n'ai pas trouvé d'outil qui le faisait, alors je l'ai créé.
+événements, le 3x3, le mini-basket, l'arbitrage et les sélections. Mais il n'y en a rien pour les équipes en soit.
 
 ## Ce que le site de l'AWBB ne fait pas (encore)
 
@@ -75,7 +75,7 @@ visiteurs.
 
 <img src="docs/telephone.webp" alt="Le classement, la page d'une équipe et la fiche d'un match sur téléphone">
 
-## S'abonner
+## S'abonner : comment rajouter l'agenda de l'équipe à son calendrier
 
 1. Ouvre [entredeux-basket.me](https://entredeux-basket.me/) et cherche ton club.
 2. Choisis l'équipe, puis clique sur **S'abonner à leur agenda**.
@@ -157,13 +157,13 @@ Pour les équipes de jeunes, seul le staff est affiché.
 
 Quatre fois par jour, un programme hébergé par GitHub ouvre les pages publiques de l'AWBB et des comités
 provinciaux. Il compare avec sa lecture précédente, puis met à jour les agendas et le site. Si une page
-est en panne, les derniers matchs connus restent en place. Le bas du site donne la date de la dernière
+est en panne, les derniers matchs connus restent en place. La note en bas de page donne la date de la dernière
 lecture.
 
 ## Par respect pour l'AWBB
 
 Je ne cherche ni à concurrencer l'AWBB ni à lui nuire. Je serais même ravi de discuter avec elle d'une
-place pour cet outil sur son site. Pour me joindre, il suffit
+place pour cet outil sur son site. Pour me joindre, il suffit de me contacter via contact@entredeux-basket.me ou 
 [d'ouvrir une issue](https://github.com/entredeux-basket/entre-deux/issues), je les regarde souvent.
 
 - Le programme ne lit que ce que tout visiteur peut voir, et seulement pour les clubs demandés.
@@ -175,7 +175,7 @@ Si l'AWBB préfère que ça s'arrête, une issue suffit.
 
 ## La suite
 
-Le site gagnerait beaucoup à montrer ce qui est noté sur les feuilles de match, mais elles ne sont pas en
+Le site tout comme les équipes elles-même gagnerait beaucoup à montrer ce qui est noté sur les feuilles de match, mais elles ne sont pas en
 ligne. C'est une piste à explorer, en réfléchissant d'abord à ce qu'on veut bien partager sur le web et à
 ce qui doit rester privé.
 
