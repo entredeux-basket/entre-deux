@@ -39,13 +39,9 @@ jobs:
         run: |
           {
             echo "clubs<<END_OF_LIST"
-            gh api --paginate "$API/issues?state=open" --jq '
+            gh api --paginate "$API/issues?state=open&direction=asc" --jq '
               .[] | select(.pull_request == null and (.title | startswith("Ajouter ")))
-                  | [.number, .user.login, .title[8:]] | @tsv' |
-            while IFS=$'\t' read -r issue author club; do
-              role=$(gh api "$API/collaborators/$author/permission" --jq .permission < /dev/null || true)
-              if [ "$role" = admin ] || [ "$role" = write ]; then printf '%s\t%s\n' "$issue" "$club"; fi
-            done
+                  | [.number, .title[8:]] | @tsv' | head -n 3
             echo "END_OF_LIST"
           } >> "$GITHUB_OUTPUT"
 
