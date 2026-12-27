@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // Runs inside the AWBB calendar page, on one of its two lists: "series" or "dates". The list by
 // series is made of blocks that start with the full name of a series, where the list by date only
 // has a column with a code.

@@ -1,7 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Keep the calendars of a few AWBB clubs up to date.
 
 python -m entredeux                     read the clubs we follow, then build the website
 python -m entredeux --add "RBC Ciney"   follow one more club first
+python -m entredeux --only-new          only read the clubs that were never read
 python -m entredeux --offline           only build the website, from the last reading
 """
 
@@ -42,9 +44,16 @@ DIST = ROOT / "dist"
 # Set by GitHub Actions. The fallback only matters when running on another machine.
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "entredeux-basket/entre-deux")
 
+# Seconds for the calendars. A club takes about twelve, nearly all of it spent waiting between two
+# pages, so this is enough for some 200 clubs. The others go first in the next run.
+CALENDAR_TIME = 40 * 60
+
 # Seconds for everything but the calendars. What does not fit waits for the next run, so a club
 # with many teams takes a day or two to get all its rankings and shirts.
 SPARE_TIME = 10 * 60
+
+# The same when someone is waiting for a new club.
+SHORT_SPARE_TIME = 3 * 60
 
 # The AWBB does not answer every time. We only worry when it lasts.
 LONG_SILENCE = timedelta(days=1)
@@ -64,6 +73,9 @@ def main(arguments: list[str] | None = None) -> int:
         default=[],
         help="follow this club, named as on awbb.be (can be repeated)",
     )
+    parser.add_argument(
+        "--only-new", action="store_true", help="only read the clubs that were never read"
+    )
     parser.add_argument("--offline", action="store_true", help="do not read anything")
     options = parser.parse_args(arguments)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -76,7 +88,12 @@ def main(arguments: list[str] | None = None) -> int:
             refresh_directory(website, now.date())
             for name in options.add:
                 follow(website, name.strip())
-            for club in followed():
+            clubs = to_read(readings, options.only_new)
+            stop = time.monotonic() + CALENDAR_TIME
+            for done, club in enumerate(clubs):
+                if time.monotonic() > stop:
+                    log.info("%d clubs wait for the next run", len(clubs) - done)
+                    break
                 error = refresh(website, club, now)
                 last = readings.get(club["name"])
                 if not error:
@@ -84,9 +101,10 @@ def main(arguments: list[str] | None = None) -> int:
                 elif not isinstance(error, Unreachable) or not last or now - last > LONG_SILENCE:
                     worries += 1
             save_readings(readings)
-            refresh_referees(website)
-            stop = time.monotonic() + SPARE_TIME
-            for name, read in extra_readings(website, now.date()):
+            if not options.only_new:
+                refresh_referees(website)
+            stop = time.monotonic() + (SHORT_SPARE_TIME if options.only_new else SPARE_TIME)
+            for name, read in extra_readings(website, clubs, now.date()):
                 if time.monotonic() > stop:
                     log.info("the rest waits for the next run")
                     break
@@ -102,8 +120,8 @@ def main(arguments: list[str] | None = None) -> int:
         Club(**club, matches=load(matches_file(club)), read=readings.get(club["name"]))
         for club in followed()
     ]
-    known_cups = [cup for code in cup_matches() if (cup := cups.load(cup_file(code)))]
-    known_rankings = [rankings.load(ranking_file(code)) for code in ranked_matches()]
+    known_cups = [cup for code in cup_matches(followed()) if (cup := cups.load(cup_file(code)))]
+    known_rankings = [rankings.load(ranking_file(code)) for code in ranked_matches(followed())]
     extras = Extras(
         rankings={known.code: known for known in known_rankings if known and known.table},
         sheets=sheets.load(sheets_file()),
@@ -132,6 +150,15 @@ def read_toml(path: Path) -> dict:
 
 def followed() -> list[dict]:
     return read_toml(FOLLOWED).get("club", [])
+
+
+def to_read(readings: dict[str, datetime], only_new: bool) -> list[dict]:
+    """The new clubs, then the ones we have not read for the longest time."""
+    new = [club for club in followed() if club["name"] not in readings]
+    if only_new:
+        return new
+    known = [club for club in followed() if club["name"] in readings]
+    return new + sorted(known, key=lambda club: readings[club["name"]])
 
 
 def matches_file(club: dict) -> Path:
@@ -167,9 +194,13 @@ def load_readings() -> dict[str, datetime]:
 
 
 def save_readings(readings: dict[str, datetime]) -> None:
-    """Once a day is precise enough, and spares the history a commit for each reading."""
+    """Once a day is precise enough, and spares the history a commit for each reading.
+
+    Unless some clubs had to wait: the next run needs to know which ones.
+    """
     known = load_readings()
-    if {club: read.date() for club, read in known.items()} == {
+    everyone = len({readings.get(club["name"]) for club in followed()}) <= 1
+    if everyone and {club: read.date() for club, read in known.items()} == {
         club: read.date() for club, read in readings.items()
     }:
         return
@@ -178,20 +209,20 @@ def save_readings(readings: dict[str, datetime]) -> None:
     readings_file().write_text(text + "\n", encoding="utf-8")
 
 
-def cup_matches() -> dict[str, list[Match]]:
-    """The matches of our clubs in each cup we can follow as a whole."""
+def cup_matches(clubs: list[dict]) -> dict[str, list[Match]]:
+    """The matches of these clubs in each cup we can follow as a whole."""
     found: dict[str, list[Match]] = {}
-    for club in followed():
+    for club in clubs:
         for match in load(matches_file(club)):
             if match.number[:2] in CUPS and cups.has_tree(match):
                 found.setdefault(cups.code(match), []).append(match)
     return found
 
 
-def ranked_matches() -> dict[str, list[Match]]:
+def ranked_matches(clubs: list[dict]) -> dict[str, list[Match]]:
     """The same for the championships with a ranking."""
     found: dict[str, list[Match]] = {}
-    for club in followed():
+    for club in clubs:
         for match in load(matches_file(club)):
             if match.number[:2] in RANKINGS:
                 found.setdefault(match.number[:-3], []).append(match)
@@ -219,11 +250,13 @@ def refresh(website: Website, club: dict, now: datetime) -> Exception | None:
             return None
 
 
-def extra_readings(website: Website, today: date) -> list[tuple[str, Callable[[], None]]]:
+def extra_readings(
+    website: Website, clubs: list[dict], today: date
+) -> list[tuple[str, Callable[[], None]]]:
     """What we can do with the time that is left, the most useful first."""
     known_sheets = sheets.load(sheets_file())
     news, bare = [], []
-    for code, ours in cup_matches().items():
+    for code, ours in cup_matches(clubs).items():
         known = known_cup(code, ours)
         reading = (ours[0].series, partial(refresh_cup, website, ours, today))
         if not known or cups.is_outdated(known, ours, today):
@@ -232,7 +265,7 @@ def extra_readings(website: Website, today: date) -> list[tuple[str, Callable[[]
             bare.append(reading)
 
     old = []
-    for code, ours in ranked_matches().items():
+    for code, ours in ranked_matches(clubs).items():
         known = known_ranking(code, ours)
         if rankings.is_outdated(known, today):
             reading = (ours[0].series, partial(refresh_ranking, website, ours, today))

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Turn theme.toml into the colours of the website.
 
 A palette gives the hues. How light or dark each of them gets on the page is up to style.css, so

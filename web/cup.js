@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 import { setUpColours } from "./colours.js";
 import { $, calm, choose, element, fill, formatDay, introduce, load, longDay, today } from "./common.js";
 import { setUpCursor } from "./cursor.js";

@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://entredeux-basket.me/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fentredeux-basket.me&label=site&up_message=en%20ligne&down_message=hors%20ligne&up_color=c04c00&down_color=3d1c09&labelColor=3d1c09&style=flat-square" alt="État du site"></a>
   <a href="https://github.com/entredeux-basket/entre-deux/actions"><img src="https://img.shields.io/badge/mise%20%C3%A0%20jour-4%20fois%20par%20jour-c04c00?labelColor=3d1c09&style=flat-square" alt="Mise à jour 4 fois par jour"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-c04c00?labelColor=3d1c09&style=flat-square" alt="Licence MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL-c04c00?labelColor=3d1c09&style=flat-square" alt="Licence AGPL"></a>
 </p>
 
 ## Aperçu
@@ -82,8 +82,8 @@ visiteurs.
 3. Prends **Google** ou **Apple**. Pour une autre application, utilise **Copier le lien**.
 
 **Ton club n'est pas encore suivi ?** Choisis-le quand même sur le site et clique sur
-**Demander ce club**. Une demande déjà remplie s'ouvre sur GitHub, tu n'as plus qu'à l'envoyer. Je les
-accepte à la main, et le club apparaît quelques minutes après. Les clubs déjà suivis sont dans
+**Demander ce club**. Une demande déjà remplie s'ouvre sur GitHub, tu n'as plus qu'à l'envoyer. Le
+club est ajouté automatiquement, en général en quelques minutes. Les clubs déjà suivis sont dans
 [cette liste](clubs.toml).
 
 ## Bon à savoir
@@ -186,6 +186,10 @@ Une idée ou une erreur à signaler ? [Écris-moi ici](https://github.com/entred
 
 ## Licence
 
-Le code est sous [licence MIT](LICENSE), et son entretien est décrit [dans cette page](docs/entretien.md).
+Le code est sous [licence AGPL](LICENSE). Tu peux l'utiliser et le modifier, à condition de citer
+[l'auteur](NOTICE) et de publier ton code sous la même licence, même si tu en fais seulement un site. Pour
+d'autres conditions, écris-moi à contact@entredeux-basket.me.
+
+L'entretien du site est décrit [dans cette page](docs/entretien.md).
 Les polices [Libre Baskerville](web/fonts/libre-baskerville.LICENSE.txt) et
 [Poppins](web/fonts/poppins.LICENSE.txt) sont sous licence OFL.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // Try other palettes on the live page. Nothing changes for anyone else: to keep one, copy the
 // lines it gives into theme.toml.
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Who referees the matches of the week.
 
 The committees publish these names for a few weeks and then replace them. We do the same: they go

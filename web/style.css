@@ -1,3 +1,5 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE. */
+
 @font-face { font-family: "Libre Baskerville"; src: url("fonts/libre-baskerville.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: Poppins; src: url("fonts/poppins-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Poppins; src: url("fonts/poppins-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
@@ -650,8 +652,6 @@ footer p + p { margin-top: 1rem; }
 
 footer button { margin-left: 1rem; text-decoration: underline color-mix(in srgb, currentcolor 40%, transparent); text-underline-offset: 0.2em; }
 
-footer button:first-child { margin-left: 0; }
-
 /* The sheet of a match */
 
 .sheet {
@@ -767,6 +767,7 @@ footer button:first-child { margin-left: 0; }
   .panel .tabs { position: fixed; top: auto; bottom: calc(1rem + env(safe-area-inset-bottom)); left: 50%; margin: 0; translate: -50% 0; background: oklch(from var(--pill) l c h / 0.92); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); }
   .panel .tabs.wet { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   #team ~ footer { padding-bottom: 7rem; }
+  footer button { display: block; margin: 0.5rem 0 0; }
 }
 
 /* Phones */

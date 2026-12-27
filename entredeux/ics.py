@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Write calendars that Google, Apple and Outlook can subscribe to (RFC 5545)."""
 
 from __future__ import annotations

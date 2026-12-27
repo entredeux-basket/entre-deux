@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Film docs/demonstration.webp, the visit of the website that opens the README.
 
 Chrome plays the visit below on the pages of dist/, with a clock that only moves when we tell it

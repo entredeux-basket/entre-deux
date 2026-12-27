@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // The "À propos" tab: where the team plays, and who it is made of.
 
 import { $, element } from "./common.js";

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Work out which team plays which match.
 
 The federation names teams after their club and a letter, but a club can have a "BC Fernelmont A"

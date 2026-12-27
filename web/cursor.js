@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // The pointer is a drop of water: it stretches when it moves fast and spreads over the buttons.
 // Only for a mouse. A finger does not need it, and neither does someone who prefers less motion.
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Staff and players, which clubs fill in themselves: no federation page has them.
 
 Each team has its own file, for instance teams/bc-fernelmont/dames-a.toml:

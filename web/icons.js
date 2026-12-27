@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // Drawings. Each one says its size: without it, Safari stretches them.
 
 const SVG = "http://www.w3.org/2000/svg";

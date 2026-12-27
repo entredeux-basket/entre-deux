@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // The sheet of a match, which opens over the page.
 
 import { element, formatLongDay, formatMoment, keepLetter, today } from "./common.js";

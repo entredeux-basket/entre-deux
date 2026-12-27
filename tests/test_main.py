@@ -1,6 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 import json
 import tomllib
-from datetime import date
+from datetime import UTC, date, datetime
 
 import pytest
 from playwright.sync_api import Error as BrowserError
@@ -90,6 +92,40 @@ def test_leaves_the_rest_for_the_next_run(project, monkeypatch):
     assert cli.main(["--add", "BC Fernelmont"]) == 0
     assert not (project / "data/cups").exists()
     assert (project / "dist/bc-fernelmont/dames-a.ics").exists()
+
+
+def test_only_reads_the_new_clubs_when_someone_waits(project, monkeypatch):
+    cli.main(["--add", "BC Fernelmont"])
+    asked = []
+    monkeypatch.setattr(cli, "refresh", lambda website, club, now: asked.append(club["name"]))
+    with (project / "clubs.toml").open("a", encoding="utf-8") as file:
+        file.write('\n[[club]]\nid = 1\nname = "RBC Ciney"\nprovince = "namur"\n')
+    assert cli.main(["--only-new"]) == 0
+    assert asked == ["RBC Ciney"]
+
+
+def test_the_clubs_that_had_to_wait_go_first(project, monkeypatch):
+    names = ["A", "B", "C"]
+    clubs = [
+        f'[[club]]\nid = {id}\nname = "{name}"\nprovince = "namur"\n'
+        for id, name in enumerate(names)
+    ]
+    (project / "clubs.toml").write_text("\n".join(clubs), encoding="utf-8")
+    today = datetime.now(UTC).replace(hour=0, minute=0).isoformat(timespec="minutes")
+    (project / "data").joinpath("readings.json").write_text(json.dumps(dict.fromkeys(names, today)))
+    asked = []
+
+    def refresh(website, club, now):
+        asked.append(club["name"])
+        clock.append(cli.CALENDAR_TIME * 0.6)
+
+    clock = [0]
+    monkeypatch.setattr(cli, "refresh", refresh)
+    monkeypatch.setattr(cli.time, "monotonic", lambda: sum(clock))
+    cli.main([])
+    assert asked == ["A", "B"], "C does not fit"
+    cli.main([])
+    assert asked[2:] == ["C", "A"]
 
 
 def test_an_unknown_club_does_not_stop_the_others(project):

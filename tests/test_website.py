@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 import json
 import re
 from dataclasses import replace

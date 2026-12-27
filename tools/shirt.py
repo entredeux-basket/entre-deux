@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Draw web/shirt.webp, the shirt that the website dyes in the colours of each team.
 
 Two panels of cloth are cut, sewn around a body and left to fall, which gives the folds. A few

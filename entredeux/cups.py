@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Follow a whole cup, and put its matches back into a tree.
 
 The federation publishes a cup as a flat list. The draw has to be read between the lines: a team

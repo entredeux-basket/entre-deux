@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // Shirts in the colours of each team. The light, the folds and the seams come from a shirt that was
 // sewn and draped in 3D (see tools/shirt.py). The picture has them side by side in shades of grey,
 // and what is left to do here is to dye the cloth.

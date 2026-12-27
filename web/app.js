@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 import { showAbout } from "./about.js";
 import { setUpColours } from "./colours.js";
 import {

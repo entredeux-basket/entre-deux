@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """The matches of a club, and what changed since the last time we looked."""
 
 from __future__ import annotations

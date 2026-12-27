@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // Runs inside the page of a series. It holds a short ranking and a full one: only the full one
 // has the points scored and conceded, under "+" and "-".
 () => {

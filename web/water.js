@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // From the home page to a team, the two pills melt into one drop, which runs to where the pills go
 // next and sets again. Each pill is a string of beads held by springs, and a shader draws the
 // surface of the water around them.

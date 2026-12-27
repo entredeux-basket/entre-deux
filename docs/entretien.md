@@ -6,10 +6,16 @@ Un aide-mémoire pour s'occuper d'[entre-deux](../README.md).
 
 Une demande envoyée depuis le site arrive dans les issues, avec un titre du type « Ajouter RBC Ciney ».
 
-- Si son auteur peut écrire dans le dépôt, le club est ajouté tout seul.
-- Sinon, ouvrir **Actions > Agendas > Run workflow** et indiquer le nom exact du club.
+Le club est ajouté tout seul, trois demandes à la fois, et l'issue se ferme quand il est en ligne. Pour en
+ajouter un sans issue : **Actions > Agendas > Run workflow**, avec son nom exact.
 
-L'issue se ferme quand le club est en ligne.
+Ces ajouts ne lisent que les nouveaux clubs. Les autres attendent la prochaine lecture complète.
+
+## Suivre beaucoup de clubs
+
+Une lecture prend une douzaine de secondes par club, presque toutes passées à attendre : les sites
+demandent dix secondes entre deux pages. Elle s'arrête après 40 minutes, soit environ 200 clubs. Ceux qui
+restent passent en premier la fois suivante. Ces limites sont au début de `entredeux/__main__.py`.
 
 ## Quand quelque chose coince
 
@@ -56,6 +62,7 @@ Il faut Python 3.11 ou plus récent, et Google Chrome.
 pip install -r requirements.txt
 python -m entredeux                     # lit les clubs suivis et construit le site dans dist/
 python -m entredeux --add "RBC Ciney"   # suit un club de plus
+python -m entredeux --only-new          # ne lit que les clubs jamais lus
 python -m entredeux --offline           # reconstruit le site sans rien lire
 python -m http.server -d dist           # l'ouvre sur http://localhost:8000
 ```

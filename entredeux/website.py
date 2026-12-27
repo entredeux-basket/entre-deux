@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Build the website: the pages, the matches of each club, and a calendar for each team."""
 
 from __future__ import annotations

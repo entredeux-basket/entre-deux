@@ -21,8 +21,8 @@ permissions:
   id-token: write
 
 jobs:
-  # Anyone can ask for a club with an issue. It is only automatic for those who can write to this
-  # repository. We look at all the open requests, because GitHub drops runs that wait for too long.
+  # Anyone can ask for a club with an issue. We take the three oldest requests at a time, so that
+  # nobody can fill a whole reading, and because GitHub drops runs that wait for too long.
   requests:
     if: >-
       github.event_name != 'push' &&
@@ -50,7 +50,7 @@ jobs:
     needs: requests
     if: github.event_name != 'issues' || needs.requests.outputs.clubs != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     concurrency: reading # they all write to data/, so they wait for each other
     steps:
       - uses: actions/checkout@v7
@@ -75,15 +75,18 @@ jobs:
         id: read
         continue-on-error: true
         env:
+          EVENT: ${{ github.event_name }}
           CLUB: ${{ inputs.club }}
           REQUESTS: ${{ needs.requests.outputs.clubs }}
         run: |
-          clubs=()
-          if [ -n "$CLUB" ]; then clubs+=("--add=$CLUB"); fi
+          options=()
+          # Someone is waiting for a club: the others can do without this reading.
+          if [ "$EVENT" = issues ] || [ -n "$CLUB" ]; then options+=(--only-new); fi
+          if [ -n "$CLUB" ]; then options+=("--add=$CLUB"); fi
           while IFS=$'\t' read -r _ club; do
-            if [ -n "$club" ]; then clubs+=("--add=$club"); fi
+            if [ -n "$club" ]; then options+=("--add=$club"); fi
           done <<< "$REQUESTS"
-          python -m entredeux "${clubs[@]}"
+          python -m entredeux "${options[@]}"
 
       - uses: actions/cache/save@v6
         continue-on-error: true

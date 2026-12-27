@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // The "Saison" tab: where the team stands in one competition, and its last matches there.
 
 import { $, capitalize, choose, element, fill, formatDay, keepLetter, shortDate } from "./common.js";

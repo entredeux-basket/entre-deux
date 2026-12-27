@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // Runs once the sheet of a match is open: the colours of both teams, and the address of the venue.
 () => {
   const text = (node) => (node ? node.textContent.replace(/\s+/g, " ").trim() : "");

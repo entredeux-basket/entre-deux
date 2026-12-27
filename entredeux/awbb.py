@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """Read clubs and matches from the AWBB website.
 
 The calendar data is only served to the website's own pages. So we open those pages in a real

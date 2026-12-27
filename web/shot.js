@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // The season is a shot: it leaves the floor in August and reaches the hoop with the last match.
 
 import { $, calm, month } from "./common.js";

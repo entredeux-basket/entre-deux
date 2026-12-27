@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
 """What the federation only shows after a click on a match: shirts and addresses.
 
 Every click is one more request for them, so we open as few matches as we can and never ask for

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Mateo Bauvir, see NOTICE.
+
 // Runs inside a page with plain tables. Gives their rows by the names of the columns, which come
 // in another order from one table to the next.
 () => {
