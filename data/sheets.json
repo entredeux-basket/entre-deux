@@ -1617,6 +1617,22 @@
    "Rebond Musson B": ["maillot bleu et short bleu", ""],
    "Royal BC Saint-Hubert": ["maillot orange et short orange", ""]
   },
+  "LU107": {
+   "BC Centre Gaume Tintigny": ["maillot vert et short vert", ""],
+   "BC Messancy B": ["maillot noir et short noir", "(Jeu de réserve : maillot blanc et short blanc)"],
+   "Bertrix Basket A": ["maillot bleu et short bleu", ""],
+   "Lorrain Saint Mard": ["maillot bleu et short bleu", ""],
+   "Nuts Bastogne": ["maillot rouge et short rouge", ""],
+   "RB Alliance Arlon B": ["maillot rose et short rose", ""],
+   "RBC Libramont D": ["maillot mauve et short mauve", ""],
+   "Royal BC Saint-Hubert": ["maillot orange et short orange", ""]
+  },
+  "LU108": {
+   "BC Florenville": ["maillot jaune ou bleu (réversible) et short jaune", ""],
+   "Junior Arlonais B": ["maillot noir et short noir", ""],
+   "RBC Libramont C": ["maillot mauve et short mauve", ""],
+   "Rus Centre Gaume Fratin C": ["maillot vert et short vert", ""]
+  },
   "LU110": {
    "BC Centre Gaume Tintigny": ["maillot vert et short vert", ""],
    "BC E St-Léger A": ["maillot rouge et short rouge", ""],
