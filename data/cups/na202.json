@@ -1,4 +1,4 @@
-{"id": 6450, "code": "NA202", "name": "Coupe Dames Namur", "read": "2026-12-23", "matches": [
+{"id": 6450, "code": "NA202", "name": "Coupe Dames Namur", "read": "2026-12-29", "matches": [
 {"number": "NA202016", "series": "Coupe Dames Namur", "home": "BC Ohey", "away": "BC Marche A", "round": "1", "date": "2026-08-19", "time": "19:15", "venue": "Salle Communale", "score": "62-31"},
 {"number": "NA202008", "series": "Coupe Dames Namur", "home": "BC Fernelmont B", "away": "Ramillies BC", "round": "1", "date": "2026-08-29", "time": "17:00", "venue": "Hall Sportif de Fernelmont", "score": "49-67"},
 {"number": "NA202010", "series": "Coupe Dames Namur", "home": "NBCLB B", "away": "Royal CS Natoye E", "round": "1", "date": "2026-08-29", "time": "17:00", "venue": "Hall Sportif de La Bruyère", "score": "38-50"},
@@ -32,9 +32,9 @@
 {"number": "NA202053", "series": "Coupe Dames Namur", "home": "BC Boninne C", "away": "Profondeville Sharks A", "round": "3", "date": "2026-11-01", "time": "12:00", "venue": "CS de Beez", "score": "50-65"},
 {"number": "NA202051", "series": "Coupe Dames Namur", "home": "BC Malonne A", "away": "RBC Erpent A", "round": "3", "date": "2026-11-01", "time": "15:00", "venue": "CS Malonne", "score": "66-72"},
 {"number": "NA202059", "series": "Coupe Dames Namur", "home": "Royal BC Maillen B (+5)", "away": "RBC Erpent A", "round": "4", "date": "2027-01-16", "time": "20:30", "venue": "CS Maillen"},
-{"number": "NA202057", "series": "Coupe Dames Namur", "home": "Basket Namur Capitale D", "away": "J.S.La Plante B (+8)", "round": "4", "date": "2027-01-18", "venue": "Hall Octave Henry"},
 {"number": "NA202058", "series": "Coupe Dames Namur", "home": "RBC Ciney C", "away": "Profondeville Sharks A", "round": "4", "date": "2027-01-18", "venue": "Salle Joseph Laloux"},
 {"number": "NA202060", "series": "Coupe Dames Namur", "home": "BC Fernelmont A", "away": "J.S.La Plante A", "round": "4", "date": "2027-01-22", "time": "19:00", "venue": "Hall Sportif de Fernelmont"},
+{"number": "NA202057", "series": "Coupe Dames Namur", "home": "Basket Namur Capitale D", "away": "J.S.La Plante B (+8)", "round": "4", "date": "2027-01-23", "time": "17:00", "venue": "Hall Octave Henry"},
 {"number": "NA202061", "series": "Coupe Dames Namur", "home": "Vainqueur NA202057", "away": "Vainqueur NA202058", "round": "5", "date": "2027-03-08"},
 {"number": "NA202062", "series": "Coupe Dames Namur", "home": "Vainqueur NA202059", "away": "Vainqueur NA202060", "round": "5", "date": "2027-03-08"}
 ]}
