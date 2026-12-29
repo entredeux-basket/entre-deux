@@ -522,7 +522,6 @@
 {"number": "LU134036", "series": "U14G Tour Final A2", "home": "RBC Libramont B", "away": "Floréal BCCA Neufchâteau B", "round": "8", "date": "2027-04-03", "time": "13:30", "venue": "Hall des Sports", "changed": "2026-12-22T23:09:34Z"},
 {"number": "LU177003", "series": "U10 Mixtes Tour 2 C", "home": "RBC Libramont A", "away": "BC Sarrasins Chantemelle", "round": "1", "date": "2027-04-03", "time": "13:30", "venue": "Hall des Sports", "changed": "2026-12-22T23:09:34Z"},
 {"number": "NA178056", "series": "Provincial U12 filles", "home": "BC Marche", "away": "RBC Libramont", "date": "2027-04-03", "time": "14:00", "venue": "AR de Marche", "changed": "2026-12-22T23:09:34Z"},
-{"number": "AW185009", "series": "U19 Dames Electrum B", "home": "Royal Castors Braine A", "away": "RBC Libramont", "round": "3", "date": "2027-04-03", "time": "15:00", "venue": "Gaston Reiff", "changed": "2026-12-22T23:09:34Z"},
 {"number": "LU190218", "series": "U08 mixte", "home": "RBC Libramont B", "away": "BC Centre Gaume Tintigny", "round": "20", "date": "2027-04-03", "time": "15:30", "venue": "Hall des Sports", "changed": "2026-12-22T23:09:34Z"},
 {"number": "AW173009", "series": "U16H Bronze 2 A", "home": "RBC Libramont A", "away": "BC Centre Gaume B", "round": "3", "date": "2027-04-03", "time": "18:00", "venue": "Hall des Sports", "changed": "2026-12-22T23:09:34Z"},
 {"number": "LU190216", "series": "U08 mixte", "home": "Bertrix Basket", "away": "RBC Libramont A", "round": "20", "date": "2027-04-04", "time": "09:30", "venue": "CS Communal Bertrix", "changed": "2026-12-22T23:09:34Z"},
@@ -562,6 +561,7 @@
 {"number": "LU134024", "series": "U14G Tour Final A2", "home": "BC Centre Gaume C", "away": "RBC Libramont B", "round": "5", "date": "2027-04-18", "time": "09:00", "venue": "Salle des Sports Rulles", "changed": "2026-12-22T23:09:34Z"},
 {"number": "NA178070", "series": "Provincial U12 filles", "home": "BC Boninne B", "away": "RBC Libramont", "date": "2027-04-18", "time": "11:00", "venue": "CS de Beez", "changed": "2026-12-22T23:09:34Z"},
 {"number": "LU141028", "series": "U16 Dames Tour2", "home": "Rebond Musson", "away": "RBC Libramont 2", "round": "10", "date": "2027-04-18", "time": "15:30", "venue": "CS et Culturel Baranzy", "moved_from": "2027-04-17 13:00", "revision": 2, "changed": "2026-12-29T00:41:38Z"},
+{"number": "AW185009", "series": "U19 Dames Electrum B", "home": "Royal Castors Braine A", "away": "RBC Libramont", "round": "3", "date": "2027-04-24", "time": "11:00", "venue": "Gaston Reiff", "moved_from": "2027-04-03 15:00", "revision": 1, "changed": "2026-12-29T12:50:44Z"},
 {"number": "NA178062", "series": "Provincial U12 filles", "home": "Basket Namur Capitale A", "away": "RBC Libramont", "date": "2027-04-25", "time": "11:00", "venue": "Hall Octave Henry", "changed": "2026-12-22T23:09:34Z"},
 {"number": "AW106105", "series": "R2 Dames B", "home": "Royal Canter Schaerbeek A", "away": "RBC Libramont A", "round": "18", "date": "2027-04-25", "time": "13:00", "venue": "SO Kinetix", "changed": "2026-12-22T23:09:34Z"}
 ]
