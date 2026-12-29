@@ -1,4 +1,4 @@
-{"id": 6462, "code": "LU250", "name": "Coupe U12H", "read": "2026-12-23", "matches": [
+{"id": 6462, "code": "LU250", "name": "Coupe U12H", "read": "2026-12-29", "matches": [
 {"number": "LU250016", "series": "Coupe U12H", "home": "RBC Libramont A", "away": "Rebond Musson A", "round": "1", "date": "2026-08-29", "time": "09:30", "venue": "Hall des Sports", "score": "31-75"},
 {"number": "LU250017", "series": "Coupe U12H", "home": "BC Florenville A", "away": "BC E St-Léger A", "round": "2", "date": "2026-10-10", "time": "13:00", "venue": "CS Florenville", "score": "38-34"},
 {"number": "LU250019", "series": "Coupe U12H", "home": "Junior Arlonais A", "away": "Floréal BCCA Neufchâteau A", "round": "2", "date": "2026-10-10", "time": "13:00", "venue": "Salle ITELA", "score": "27-41"},
@@ -12,7 +12,7 @@
 {"number": "LU250025", "series": "Coupe U12H", "home": "BC Florenville A", "away": "RB Alliance Arlon A", "round": "3", "date": "2026-12-12", "time": "09:30", "score": "22-85"},
 {"number": "LU250026", "series": "Coupe U12H", "home": "Floréal BCCA Neufchâteau A", "away": "Royal BC Saint-Hubert B", "round": "3", "date": "2026-12-12", "time": "15:45", "score": "51-65"},
 {"number": "LU250028", "series": "Coupe U12H", "home": "Rebond Musson A", "away": "BC Centre Gaume Tintigny A", "round": "3", "date": "2026-12-13", "time": "11:00", "venue": "CS et Culturel Baranzy", "score": "39-54"},
-{"number": "LU250029", "series": "Coupe U12H", "home": "Royal BC Saint-Hubert B", "away": "RB Alliance Arlon A", "round": "4", "date": "2027-02-08", "time": "18:00", "venue": "Hall des Sports Michaël Paquay"},
-{"number": "LU250030", "series": "Coupe U12H", "home": "BC Habay A", "away": "BC Centre Gaume Tintigny A", "round": "4", "date": "2027-02-08", "time": "18:00"},
+{"number": "LU250030", "series": "Coupe U12H", "home": "BC Habay A", "away": "BC Centre Gaume Tintigny A", "round": "4", "date": "2027-02-14", "time": "09:00"},
+{"number": "LU250029", "series": "Coupe U12H", "home": "Royal BC Saint-Hubert B", "away": "RB Alliance Arlon A", "round": "4", "date": "2027-02-14", "time": "13:30", "venue": "Hall des Sports Michaël Paquay"},
 {"number": "LU250031", "series": "Coupe U12H", "date": "2027-03-21"}
 ]}
