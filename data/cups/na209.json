@@ -1,4 +1,4 @@
-{"id": 6497, "code": "NA209", "name": "Coupe U14 Messieurs", "read": "2026-12-23", "matches": [
+{"id": 6497, "code": "NA209", "name": "Coupe U14 Messieurs", "read": "2026-12-30", "matches": [
 {"number": "NA209007", "series": "Coupe U14 Messieurs", "home": "RBB Gembloux B", "away": "NBCLB B", "round": "1", "date": "2026-09-26", "time": "09:00", "venue": "CS de l'Orneau", "score": "38-70"},
 {"number": "NA209005", "series": "Coupe U14 Messieurs", "home": "RBC Ciney B", "away": "Cerfontaine B.C. A", "round": "1", "date": "2026-09-26", "time": "11:00", "venue": "Salle Joseph Laloux", "score": "78-46"},
 {"number": "NA209006", "series": "Coupe U14 Messieurs", "home": "RBB Gembloux A", "away": "BC Fernelmont A", "round": "1", "date": "2026-09-26", "time": "11:00", "venue": "CS de l'Orneau", "score": "20-0", "status": "forfait"},
@@ -22,8 +22,8 @@
 {"number": "NA209018", "series": "Coupe U14 Messieurs", "home": "Royal BC Maillen", "away": "BC Rochefort", "round": "2", "date": "2026-10-31", "time": "16:30", "venue": "CS Maillen", "score": "63-78"},
 {"number": "NA209017", "series": "Coupe U14 Messieurs", "home": "BC Miavoye GH", "away": "RBC Erpent A", "round": "2", "date": "2026-11-01", "time": "13:00", "venue": "CS Miavoye", "score": "35-86"},
 {"number": "NA209025", "series": "Coupe U14 Messieurs", "home": "R.B.C. Belgrade B", "away": "BC Rochefort", "round": "3", "date": "2027-01-18", "venue": "CS José Tyssaen"},
-{"number": "NA209026", "series": "Coupe U14 Messieurs", "home": "Andenne Basket A", "away": "RBC Erpent A", "round": "3", "date": "2027-01-18", "venue": "Andenne Arena"},
 {"number": "NA209027", "series": "Coupe U14 Messieurs", "home": "Royal Gallia BC Beez", "away": "RBB Gembloux A", "round": "3", "date": "2027-01-18", "venue": "CS de Beez"},
+{"number": "NA209026", "series": "Coupe U14 Messieurs", "home": "Andenne Basket A", "away": "RBC Erpent A", "round": "3", "date": "2027-01-23", "time": "16:00", "venue": "Andenne Arena"},
 {"number": "NA209028", "series": "Coupe U14 Messieurs", "home": "Jeunesse Basket Hotton A", "away": "R.B.C. Belgrade A", "round": "3", "date": "2027-01-24", "time": "12:00", "venue": "Centre des Sports d'Hotton"},
 {"number": "NA209029", "series": "Coupe U14 Messieurs", "home": "Vainqueur NA209025", "away": "Vainqueur NA209026", "round": "4", "date": "2027-03-08"},
 {"number": "NA209030", "series": "Coupe U14 Messieurs", "home": "Vainqueur NA209027", "away": "Vainqueur NA209028", "round": "4", "date": "2027-03-08"}
