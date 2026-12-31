@@ -131,6 +131,9 @@
   "CS Tassin": {
    "BC Givet-Doische": "Rue Berthelot, 12, F - 08600 Givet"
   },
+  "CS Vaulx-Le Pas du Roc": {
+   "Tournai Wapiti": "Rue de la Dondaine 6, 7536 Vaulx"
+  },
   "CS Vaux-sur-Sûre": {
    "Legacy BC": "Chemin des Lauriers, 6640 Vaux-sur-Sûre"
   },
@@ -149,6 +152,7 @@
   },
   "CS de Fratin": {
    "BC Centre Gaume": "Zoning du Magenot 38, 6740 Fratin",
+   "BC Sarrasins Chantemelle": "Zoning du Magenot 38, 6740 Fratin",
    "Rus Centre Gaume Fratin": "Zoning du Magenot 38, 6740 Fratin"
   },
   "CS de Seilles": {
